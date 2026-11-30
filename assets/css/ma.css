@@ -162,3 +162,21 @@ svg.diag text { font-family: inherit; }
 .diag-ex .dx-ajuda-txt:empty { display: none; }
 .diag-ex .dx-ajuda-txt p, .diag-ex .dx-ajuda-txt ul { margin: 0.4em 0; }
 .diag-ex .dx-seg { margin-top: 10px; text-align: right; }
+
+/* Geradores de exercícios (funções) — mesmo aspeto do exercício de diagonalização */
+:is(.gerador-diagrama, .gerador-trig-inv) .dx-opts { display: grid; gap: 8px; }
+:is(.gerador-diagrama, .gerador-trig-inv) .opt { border: 2px solid #c9d2df; border-radius: 8px; padding: 6px 10px; cursor: pointer; background: #fff; text-align: center; }
+:is(.gerador-diagrama, .gerador-trig-inv) .opt:hover { border-color: var(--mcazul); }
+:is(.gerador-diagrama, .gerador-trig-inv) .opt.certo { background: #e3f3ee; border-color: var(--mcverde); }
+:is(.gerador-diagrama, .gerador-trig-inv) .opt.errado { background: #fbe8e8; border-color: var(--vermelho); }
+:is(.gerador-diagrama, .gerador-trig-inv) .dx-q { margin-bottom: 8px; }
+:is(.gerador-diagrama, .gerador-trig-inv) .dx-fb { margin: 8px 0; min-height: 1.2em; }
+:is(.gerador-diagrama, .gerador-trig-inv) .dx-ajudas { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8em; }
+:is(.gerador-diagrama, .gerador-trig-inv) .dx-ajuda-txt { margin-top: 8px; background: #fff8e8; border-left: 4px solid var(--mclaranja); padding: 4px 10px; font-size: 0.9em; }
+:is(.gerador-diagrama, .gerador-trig-inv) .dx-ajuda-txt:empty { display: none; }
+:is(.gerador-diagrama, .gerador-trig-inv) .dx-seg { margin-top: 10px; text-align: right; }
+.gerador-diagrama .dx-passo { font-size: 0.8em; }
+.widget .sv { display: inline-block; min-width: 2.6em; font-variant-numeric: tabular-nums; }
+.widget select.btn { padding: 3px 6px; }
+
+.circulo-trig canvas { max-height: 360px; }
