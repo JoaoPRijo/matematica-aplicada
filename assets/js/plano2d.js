@@ -12,10 +12,11 @@
  *   t:        valor inicial da animação (0 = identidade, 1 = A)
  */
 (function () {
-  const COR = {
-    azul: '#003e74', verde: '#007660', laranja: '#cc5c00', roxo: '#683a8c',
-    teal: '#007896', cinza: '#5a5a5a', vermelho: '#c0182b', ouro: '#d99a00'
-  };
+  const CV = (n, d) => { try { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d; } catch (e) { return d; } };
+  const CA = (n, a, d) => { let h = CV(n, d).replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join('');
+    return 'rgba(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16) + ',' + a + ')'; };
+  const MAPA = { azul: '--blue', verde: '--green', laranja: '--accent', roxo: '--purple', teal: '--teal', cinza: '--muted', vermelho: '--red', ouro: '--gold' };
+  const COR = new Proxy({}, { get: (_, k) => (k in MAPA ? CV(MAPA[k], '#1F4E8C') : undefined) });
 
   const PRESETS2D = {
     'Exemplo da aula': [3, 1, -2, 0],
@@ -205,7 +206,7 @@
       c.lineTo(b[0] - ux * h + uy * h * 0.45, b[1] - uy * h - ux * h * 0.45);
       c.closePath(); c.fill();
       if (rotulo) {
-        c.font = 'italic 600 21px "Times New Roman", serif';
+        c.font = 'italic 600 21px "STIX Two Text", "Times New Roman", serif';
         c.fillText(rotulo, b[0] + ux * 8 + 4, b[1] + uy * 8 - 4);
       }
       c.restore();
@@ -215,12 +216,12 @@
       const c = this.ctx, W = this.W, H = this.H, R = this.R, Rx = R * W / H;
       const M = this.Mt();
       c.clearRect(0, 0, W, H);
-      c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+      c.fillStyle = CV('--surface', '#fff'); c.fillRect(0, 0, W, H);
 
       // grelha original
-      for (let k = -Math.ceil(Rx); k <= Math.ceil(Rx); k++) this.linha([k, -R], [k, R], '#eceff3');
-      for (let k = -Math.ceil(R); k <= Math.ceil(R); k++) this.linha([-Rx, k], [Rx, k], '#eceff3');
-      this.linha([-Rx, 0], [Rx, 0], '#9aa3ad', 1.2); this.linha([0, -R], [0, R], '#9aa3ad', 1.2);
+      for (let k = -Math.ceil(Rx); k <= Math.ceil(Rx); k++) this.linha([k, -R], [k, R], CV('--grid', '#eceff3'));
+      for (let k = -Math.ceil(R); k <= Math.ceil(R); k++) this.linha([-Rx, k], [Rx, k], CV('--grid', '#eceff3'));
+      this.linha([-Rx, 0], [Rx, 0], CV('--axis', '#9aa3ad'), 1.2); this.linha([0, -R], [0, R], CV('--axis', '#9aa3ad'), 1.2);
 
       const ep = proprios2(this.A);
 
@@ -228,13 +229,13 @@
       if (this.camadas.has('grelha')) {
         const N = 8;
         for (let k = -N; k <= N; k++) {
-          const cor = k === 0 ? 'rgba(0,62,116,.55)' : 'rgba(0,120,150,.28)';
+          const cor = k === 0 ? CA('--blue', .55, '#1F4E8C') : CA('--teal', .28, '#0B6F7E');
           this.linha(this.ap(M, [k, -N]), this.ap(M, [k, N]), cor, k === 0 ? 1.6 : 1.1);
           this.linha(this.ap(M, [-N, k]), this.ap(M, [N, k]), cor, k === 0 ? 1.6 : 1.1);
         }
         // quadrado unitário
         const q = [[0, 0], [1, 0], [1, 1], [0, 1]].map(p => this.px(this.ap(M, p)));
-        c.save(); c.fillStyle = 'rgba(204,92,0,.13)'; c.beginPath(); q.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill(); c.restore();
+        c.save(); c.fillStyle = CA('--accent', .13, '#C8521F'); c.beginPath(); q.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill(); c.restore();
         // rótulos: e₁, e₂ no início; nenhum durante a animação; T(e₁), T(e₂) no fim
         const r1 = this.t < 0.001 ? 'e₁' : this.t > 0.999 ? 'T(e₁)' : null;
         const r2 = this.t < 0.001 ? 'e₂' : this.t > 0.999 ? 'T(e₂)' : null;
@@ -252,7 +253,7 @@
           // rótulo E(λ)
           const k = R * 0.85, p = this.px([k * e.v[0], k * e.v[1]]);
           let pp = p; if (p[1] < 20 || p[1] > H - 10 || p[0] < 10 || p[0] > W - 60) pp = this.px([-k * e.v[0], -k * e.v[1]]);
-          c.save(); c.fillStyle = cores[i]; c.font = '600 19px "Source Sans 3", Arial, sans-serif';
+          c.save(); c.fillStyle = cores[i]; c.font = '600 19px "IBM Plex Sans", system-ui, sans-serif';
           c.fillText('E(' + fmt(e.l) + ')', pp[0] + 6, pp[1] - 6); c.restore();
         });
       }
@@ -260,7 +261,7 @@
       // vários vetores (círculo -> elipse)
       if (this.camadas.has('circulo')) {
         const n = 24, r = Math.min(1.6, R * 0.4);
-        c.save(); c.strokeStyle = 'rgba(90,90,90,.35)'; c.setLineDash([4, 4]); c.beginPath();
+        c.save(); c.strokeStyle = CA('--muted', .35, '#4F5D73'); c.setLineDash([4, 4]); c.beginPath();
         for (let i = 0; i <= 120; i++) { const a = 2 * Math.PI * i / 120; const p = this.px(this.ap(M, [r * Math.cos(a), r * Math.sin(a)])); i ? c.lineTo(...p) : c.moveTo(...p); }
         c.stroke(); c.restore();
         for (let i = 0; i < n; i++) {
@@ -281,7 +282,7 @@
         const proprio = nv > 0.05 && (Math.abs(cr) < 0.01 || nAv < 1e-6);
         if (proprio) { // linha de suporte
           const u = [v[0] / nv, v[1] / nv]; const L = 3 * R;
-          this.linha([-L * u[0], -L * u[1]], [L * u[0], L * u[1]], 'rgba(217,154,0,.6)', 6);
+          this.linha([-L * u[0], -L * u[1]], [L * u[0], L * u[1]], CA('--gold', .6, '#A86B00'), 6);
         }
         this.seta(v, COR.azul, 4, 'v');
         if (this.t > 0.001) this.seta(Av, proprio ? COR.verde : COR.laranja, 4, this.t > 0.999 ? 'Av' : null);

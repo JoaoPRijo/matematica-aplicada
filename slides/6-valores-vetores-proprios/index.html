@@ -2,15 +2,24 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valores e Vetores Próprios</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Aplicada, Iscte Sintra: revisão de transformações lineares, valores e vetores próprios e diagonalização. Slides interativos com animações 2D e 3D, perguntas rápidas e flashcards.">
+<title>Valores e vetores próprios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="../../assets/css/ma.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script>
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['html']},
+    macros:{R:'\\mathbb{R}',N:'\\mathbb{N}',Q:'\\mathbb{Q}',Z:'\\mathbb{Z}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',imagem:'\\operatorname{Im}',col:'\\operatorname{col}',ger:'\\operatorname{L}'}},
+  svg:{fontCache:'global'},
+  options:{enableMenu:false},
+  startup:{typeset:true,pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){document.documentElement.classList.add('mj-ok');var l=document.getElementById('loading');if(l)l.classList.add('off');});}}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -19,616 +28,757 @@
 </script>
 </head>
 <body>
-<div class="reveal"><div class="slides">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
 
-<!-- ===================== TÍTULO ===================== -->
-<section class="titulo">
-  <div><img src="../../assets/img/iscte_sintra_logo.png" alt="Iscte Sintra" style="height:90px;margin-bottom:30px" onerror="this.remove()"></div>
-  <div class="tema">Tema 6</div>
-  <h1>Valores e Vetores Próprios</h1>
-  <p class="autor">João Rijo</p>
-  <p class="inst">Iscte Sintra</p>
-</section>
+<header class="topbar">
+  <div class="tb-in"><span class="brand">Matemática Aplicada <i>·</i> 2026/2027</span><span class="sec" id="secLbl"></span><span class="ttl" id="ttlLbl"></span></div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
 
-<!-- ===================== REVISÃO ===================== -->
-<section class="seccao">
-  <h1>Revisão: transformações lineares</h1>
-  <p>Operações, composição, núcleo, imagem, teorema da dimensão e invertibilidade</p>
-</section>
+<main class="stage" id="stage">
 
-<section>
-  <h2 class="ft">Transformações lineares</h2>
-  <div class="cols c46">
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
     <div>
-      <div class="bloco"><div class="bt">Transformação linear</div><div class="bc">
-        <p>\(T\colon V\to W\) é <strong>linear</strong> se, para quaisquer \(u,v\in V\) e \(\alpha\in\R\),</p>
-        <p class="center">\(T(u+v)=T(u)+T(v)\)<br>\(T(\alpha u)=\alpha\,T(u)\)</p>
-      </div></div>
-      <div class="bloco obs fragment"><div class="bt">Relembrar</div><div class="bc small">
-        <p>Se \(T\colon\R^2\to\R^2\), então \(T(x)=Ax\), onde as colunas de \(A\) são \(T(e_1)\) e \(T(e_2)\).</p>
-        <p>Experimenta: muda as entradas de \(A\) e vê como a grelha é deformada.</p>
-      </div></div>
+      <p class="kicker">Tema 6 · Matemática Aplicada</p>
+      <h1>Valores e vetores próprios</h1>
+      <p class="lead">Que direções ficam inalteradas numa transformação linear?</p>
+      <p class="date">João Rijo · Iscte Sintra · 2026/2027</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
     </div>
-    <div class="plano2d" data-config='{"matriz":[2,1,-1,1],"modo":["grelha"],"editavel":true,"t":1,"alcance":4,"mostrarValores":false}'></div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="O plano a ser deformado pela matriz A: primeiro os vetores da base canónica, depois os vetores sobre as retas tracejadas, que não mudam de direção"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span>\(A=\begin{bmatrix}3&1\\-2&0\end{bmatrix}\)</figcaption>
+    </figure>
   </div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Operações algébricas e composição</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco obs"><div class="bt">Notação</div><div class="bc small">
+<section class="slide secslide" data-id="sec-revisao-transformacoes-lineares" data-title="Revisão: transformações lineares" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <p class="kicker">Parte 1</p>
+  <h1>Revisão: transformações lineares</h1>
+  <p class="lead">Operações, composição, núcleo, imagem, teorema da dimensão e invertibilidade</p>
+</div>
+</section>
+
+<section class="slide" data-id="transformacoes-lineares" data-title="Transformações lineares" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <h2>Transformações lineares</h2>
+<div class="cols c46">
+<div>
+<div class="box def"><span class="k">Transformação linear</span><div class="bc">
+<p>\(T\colon V\to W\) é <strong>linear</strong> se, para quaisquer \(u,v\in V\) e \(\alpha\in\R\),</p>
+<p class="center">\(T(u+v)=T(u)+T(v)\)<br/>\(T(\alpha u)=\alpha\,T(u)\)</p>
+</div></div>
+<div class="box nota step"><span class="k">Relembrar</span><div class="bc small">
+<p>Se \(T\colon\R^2\to\R^2\), então \(T(x)=Ax\), onde as colunas de \(A\) são \(T(e_1)\) e \(T(e_2)\).</p>
+<p>Experimenta: muda as entradas de \(A\) e vê como a grelha é deformada.</p>
+</div></div>
+</div>
+<div class="plano2d" data-config='{"matriz":[2,1,-1,1],"modo":["grelha"],"editavel":true,"t":1,"alcance":4,"mostrarValores":false}'></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes-algebricas-e-composicao" data-title="Operações algébricas e composição" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <h2>Operações algébricas e composição</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Notação</span><div class="bc small">
         Usando as bases canónicas, representamos a matriz de \(T\) também por \(T\).
       </div></div>
-      <div class="bloco"><div class="bt">Soma e produto por escalar</div><div class="bc small">
-        <p>Sejam \(T,S\colon V\to W\) lineares e \(\alpha\in\R\). Então \(T+S\) e \(\alpha T\) são lineares e as suas matrizes são</p>
-        <p class="center">\(T+S \qquad\text{e}\qquad \alpha\, T\)</p>
-      </div></div>
-      <div class="bloco"><div class="bt">Composição</div><div class="bc small">
-        <p>Sejam \(T\colon V\to U\) e \(S\colon U\to W\) lineares. A composição \((S\circ T)(v)=S(T(v))\) é linear e a sua matriz é o <strong>produto</strong></p>
-        <p class="center">\(S\circ T = S\,T\)</p>
-      </div></div>
-    </div>
-    <div>
-      <div class="bloco exemplo"><div class="bt">Exemplo</div><div class="bc small">
-        <p>\(T(x,y)=(x+y,\,x-y)\) e \(S(x,y)=(2x,\,3y)\).</p>
-        <p class="center">\(T=\begin{bmatrix}1&1\\1&-1\end{bmatrix},\quad S=\begin{bmatrix}2&0\\0&3\end{bmatrix}\)</p>
-        <p class="fragment">Matriz de \(2T-S\): <span class="revelar">\(2T-S=\begin{bmatrix}0&2\\2&-5\end{bmatrix}\)</span></p>
-        <p class="fragment">Matriz de \(S\circ T\): <span class="revelar">\(S\,T=\begin{bmatrix}2&2\\3&-3\end{bmatrix}\)</span></p>
-        <p class="fragment">Matriz de \(T\circ S\): <span class="revelar">\(T\,S=\begin{bmatrix}2&3\\2&-3\end{bmatrix}\)</span></p>
-        <p class="fragment">Em geral \(S\circ T\neq T\circ S\)!</p>
-      </div></div>
-      <p class="tiny muted">Clica nas caixas laranja para revelar a resposta.</p>
-    </div>
-  </div>
+<div class="box def"><span class="k">Soma e produto por escalar</span><div class="bc small">
+<p>Sejam \(T,S\colon V\to W\) lineares e \(\alpha\in\R\). Então \(T+S\) e \(\alpha T\) são lineares e as suas matrizes são</p>
+<p class="center">\(T+S \qquad\text{e}\qquad \alpha\, T\)</p>
+</div></div>
+<div class="box def"><span class="k">Composição</span><div class="bc small">
+<p>Sejam \(T\colon V\to U\) e \(S\colon U\to W\) lineares. A composição \((S\circ T)(v)=S(T(v))\) é linear e a sua matriz é o <strong>produto</strong></p>
+<p class="center">\(S\circ T = S\,T\)</p>
+</div></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Exemplo</span><div class="bc small">
+<p>\(T(x,y)=(x+y,\,x-y)\) e \(S(x,y)=(2x,\,3y)\).</p>
+<p class="center">\(T=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix},\quad S=\begin{bmatrix}2&amp;0\\0&amp;3\end{bmatrix}\)</p>
+<p class="step">Matriz de \(2T-S\): <span class="revelar">\(2T-S=\begin{bmatrix}0&amp;2\\2&amp;-5\end{bmatrix}\)</span></p>
+<p class="step">Matriz de \(S\circ T\): <span class="revelar">\(S\,T=\begin{bmatrix}2&amp;2\\3&amp;-3\end{bmatrix}\)</span></p>
+<p class="step">Matriz de \(T\circ S\): <span class="revelar">\(T\,S=\begin{bmatrix}2&amp;3\\2&amp;-3\end{bmatrix}\)</span></p>
+<p class="step">Em geral \(S\circ T\neq T\circ S\)!</p>
+</div></div>
+<p class="tiny muted">Clica nas caixas laranja para revelar a resposta.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Núcleo e imagem</h2>
-  <div class="cols c64">
-    <div>
-      <div class="bloco"><div class="bt">Núcleo e imagem de \(T\colon V\to W\)</div><div class="bc small">
-        <p>\(\mathcal{N}(T)=\{v\in V\colon T(v)=0\}\) &nbsp;(núcleo)</p>
-        <p>\(\imagem(T)=\{w\in W\colon w=T(v)\text{ para algum } v\in V\}\) &nbsp;(imagem)</p>
-      </div></div>
-      <div class="bloco fragment"><div class="bt">Teorema e definição</div><div class="bc small">
-        <ul>
-          <li>\(\mathcal{N}(T)\) é subespaço de \(V\) e \(\imagem(T)\) é subespaço de \(W\)</li>
-          <li><strong>Nulidade:</strong> \(\nul(T)=\dim\mathcal{N}(T)\)</li>
-          <li><strong>Característica:</strong> \(\car(T)=\dim\imagem(T)\)</li>
-        </ul>
-      </div></div>
-    </div>
-    <svg class="diag" viewBox="0 0 420 300" style="width:100%">
-      <defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#003e74"/></marker>
-            <marker id="pt2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
-      <text x="40" y="40" font-size="26" font-style="italic">V</text>
-      <text x="360" y="40" font-size="26" font-style="italic">W</text>
-      <circle cx="105" cy="160" r="90" fill="#f4f6f9" stroke="#333" stroke-width="2"/>
-      <circle cx="315" cy="160" r="90" fill="#f4f6f9" stroke="#333" stroke-width="2"/>
-      <path d="M160,40 Q210,10 260,40" fill="none" stroke="#333" stroke-width="2" marker-end="url(#pt2)"/>
-      <text x="203" y="22" font-size="22" font-style="italic">T</text>
-      <ellipse cx="90" cy="165" rx="38" ry="30" fill="rgba(0,62,116,.15)" stroke="#003e74" stroke-width="2"/>
-      <text x="65" y="172" font-size="18" fill="#003e74">𝒩(T)</text>
-      <ellipse cx="320" cy="150" rx="55" ry="45" fill="rgba(0,118,96,.15)" stroke="#007660" stroke-width="2"/>
-      <text x="290" y="135" font-size="18" fill="#007660">Im(T)</text>
-      <circle cx="322" cy="168" r="4" fill="#003e74"/><text x="330" y="175" font-size="16">0</text>
-      <path d="M100,140 Q210,120 316,165" fill="none" stroke="#003e74" stroke-width="1.6" marker-end="url(#pt)"/>
-      <path d="M95,192 Q210,215 316,171" fill="none" stroke="#003e74" stroke-width="1.6" marker-end="url(#pt)"/>
-      <path d="M60,90 Q190,40 290,108" fill="none" stroke="#007660" stroke-width="1.4" stroke-dasharray="5 4"/>
-      <path d="M70,235 Q200,260 290,190" fill="none" stroke="#007660" stroke-width="1.4" stroke-dasharray="5 4"/>
-    </svg>
-  </div>
+<section class="slide" data-id="nucleo-e-imagem" data-title="Núcleo e imagem" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <h2>Núcleo e imagem</h2>
+<div class="cols c64">
+<div>
+<div class="box def"><span class="k">Núcleo e imagem de \(T\colon V\to W\)</span><div class="bc small">
+<p>\(\mathcal{N}(T)=\{v\in V\colon T(v)=0\}\)  (núcleo)</p>
+<p>\(\imagem(T)=\{w\in W\colon w=T(v)\text{ para algum } v\in V\}\)  (imagem)</p>
+</div></div>
+<div class="box def step"><span class="k">Teorema e definição</span><div class="bc small">
+<ul>
+<li>\(\mathcal{N}(T)\) é subespaço de \(V\) e \(\imagem(T)\) é subespaço de \(W\)</li>
+<li><strong>Nulidade:</strong> \(\nul(T)=\dim\mathcal{N}(T)\)</li>
+<li><strong>Característica:</strong> \(\car(T)=\dim\imagem(T)\)</li>
+</ul>
+</div></div>
+</div>
+<svg class="diag fig" style="width:100%" viewbox="0 0 420 300">
+<defs><marker id="pt" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"></path></marker>
+<marker id="pt2" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"></path></marker></defs>
+<text font-size="26" font-style="italic" x="40" y="40">V</text>
+<text font-size="26" font-style="italic" x="360" y="40">W</text>
+<circle cx="105" cy="160" r="90" stroke-width="2" style="fill:var(--soft);stroke:var(--ink)"></circle>
+<circle cx="315" cy="160" r="90" stroke-width="2" style="fill:var(--soft);stroke:var(--ink)"></circle>
+<path d="M160,40 Q210,10 260,40" fill="none" marker-end="url(#pt2)" stroke-width="2" style="stroke:var(--ink)"></path>
+<text font-size="22" font-style="italic" x="203" y="22">T</text>
+<ellipse cx="90" cy="165" fill="rgba(0,62,116,.15)" rx="38" ry="30" stroke-width="2" style="stroke:var(--blue)"></ellipse>
+<text font-size="18" style="fill:var(--blue)" x="65" y="172">𝒩(T)</text>
+<ellipse cx="320" cy="150" fill="rgba(0,118,96,.15)" rx="55" ry="45" stroke-width="2" style="stroke:var(--green)"></ellipse>
+<text font-size="18" style="fill:var(--green)" x="290" y="135">Im(T)</text>
+<circle cx="322" cy="168" r="4" style="fill:var(--blue)"></circle><text font-size="16" x="330" y="175">0</text>
+<path d="M100,140 Q210,120 316,165" fill="none" marker-end="url(#pt)" stroke-width="1.6" style="stroke:var(--blue)"></path>
+<path d="M95,192 Q210,215 316,171" fill="none" marker-end="url(#pt)" stroke-width="1.6" style="stroke:var(--blue)"></path>
+<path d="M60,90 Q190,40 290,108" fill="none" stroke-dasharray="5 4" stroke-width="1.4" style="stroke:var(--green)"></path>
+<path d="M70,235 Q200,260 290,190" fill="none" stroke-dasharray="5 4" stroke-width="1.4" style="stroke:var(--green)"></path>
+</svg>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Teorema da dimensão</h2>
-  <div class="bloco"><div class="bt">Teorema da dimensão</div><div class="bc center">
+<section class="slide" data-id="teorema-da-dimensao" data-title="Teorema da dimensão" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <h2>Teorema da dimensão</h2>
+<div class="box def"><span class="k">Teorema da dimensão</span><div class="bc center">
     Seja \(T\colon V\to W\) uma transformação linear. Então \(\quad\dim(V)=\nul(T)+\car(T)\)
   </div></div>
-  <div class="bloco exercicio"><div class="bt">Exercício — completa a tabela (clica para verificar)</div><div class="bc">
-    <table class="tab">
-      <tr><th></th><th>\(\dim(V)\)</th><th>\(\nul(T)\)</th><th>\(\car(T)\)</th></tr>
-      <tr><td>\(T\colon\R^6\to\R^3\)</td><td>\(6\)</td><td><span class="revelar">\(4\)</span></td><td>\(2\)</td></tr>
-      <tr><td>\(T\colon M_{3\times3}\to P_4\)</td><td><span class="revelar">\(9\)</span></td><td>\(5\)</td><td><span class="revelar">\(4\)</span></td></tr>
-      <tr><td>\(T\colon\R^8\to P_3\)</td><td><span class="revelar">\(8\)</span></td><td><span class="revelar">\(4\)</span></td><td>\(4\)</td></tr>
-      <tr><td>\(T\colon P_9\to M_{2\times4}\)</td><td><span class="revelar">\(10\)</span></td><td>\(6\)</td><td><span class="revelar">\(4\)</span></td></tr>
-      <tr><td>\(T\colon M_{4\times4}\to M_{3\times5}\)</td><td><span class="revelar">\(16\)</span></td><td><span class="revelar">\(5\)</span></td><td>\(11\)</td></tr>
-    </table>
-  </div></div>
+<div class="box exr"><span class="k">Exercício — completa a tabela (clica para verificar)</span><div class="bc">
+<table class="tab">
+<tr><th></th><th>\(\dim(V)\)</th><th>\(\nul(T)\)</th><th>\(\car(T)\)</th></tr>
+<tr><td>\(T\colon\R^6\to\R^3\)</td><td>\(6\)</td><td><span class="revelar">\(4\)</span></td><td>\(2\)</td></tr>
+<tr><td>\(T\colon M_{3\times3}\to P_4\)</td><td><span class="revelar">\(9\)</span></td><td>\(5\)</td><td><span class="revelar">\(4\)</span></td></tr>
+<tr><td>\(T\colon\R^8\to P_3\)</td><td><span class="revelar">\(8\)</span></td><td><span class="revelar">\(4\)</span></td><td>\(4\)</td></tr>
+<tr><td>\(T\colon P_9\to M_{2\times4}\)</td><td><span class="revelar">\(10\)</span></td><td>\(6\)</td><td><span class="revelar">\(4\)</span></td></tr>
+<tr><td>\(T\colon M_{4\times4}\to M_{3\times5}\)</td><td><span class="revelar">\(16\)</span></td><td><span class="revelar">\(5\)</span></td><td>\(11\)</td></tr>
+</table>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Invertibilidade</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco"><div class="bt">Teorema</div><div class="bc small">
-        <p>Seja \(T\colon V\to W\) linear. São equivalentes:</p>
-        <ol>
-          <li>\(T\) é invertível</li>
-          <li>\(T\) é injetiva (pontos distintos de \(V\) vão para pontos distintos de \(W\))</li>
-          <li>\(\mathcal{N}(T)=\{0\}\)</li>
-        </ol>
-      </div></div>
-      <div class="bloco fragment"><div class="bt">Proposição</div><div class="bc small">
+<section class="slide" data-id="invertibilidade" data-title="Invertibilidade" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <h2>Invertibilidade</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Teorema</span><div class="bc small">
+<p>Seja \(T\colon V\to W\) linear. São equivalentes:</p>
+<ol>
+<li>\(T\) é invertível</li>
+<li>\(T\) é injetiva (pontos distintos de \(V\) vão para pontos distintos de \(W\))</li>
+<li>\(\mathcal{N}(T)=\{0\}\)</li>
+</ol>
+</div></div>
+<div class="box def step"><span class="k">Proposição</span><div class="bc small">
         Se \(A\) representa \(T\) em relação a bases de \(V\) e de \(T(V)\), então \(T\) é invertível se e só se \(A\) é invertível, e \(T^{-1}\) é representada por \(A^{-1}\).
       </div></div>
-    </div>
-    <div>
-      <div class="bloco obs fragment"><div class="bt">Consequência do teorema da dimensão</div><div class="bc small">
-        <p>Se \(\dim(W)<\dim(V)\), então \(T\colon V\to W\) <strong>não pode ser invertível</strong>.</p>
-        <p>Por exemplo, para \(T\colon\R^3\to\R^2\): \(\car(T)\le 2\), logo</p>
-        <p class="center">\(\nul(T)=3-\car(T)\ge 1\)</p>
-        <p>e \(\mathcal{N}(T)\neq\{0\}\).</p>
-      </div></div>
-    </div>
-  </div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Consequência do teorema da dimensão</span><div class="bc small">
+<p>Se \(\dim(W)&lt;\dim(V)\), então \(T\colon V\to W\) <strong>não pode ser invertível</strong>.</p>
+<p>Por exemplo, para \(T\colon\R^3\to\R^2\): \(\car(T)\le 2\), logo</p>
+<p class="center">\(\nul(T)=3-\car(T)\ge 1\)</p>
+<p>e \(\mathcal{N}(T)\neq\{0\}\).</p>
+</div></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Invertibilidade — exemplo</h2>
-  <div class="bloco exemplo"><div class="bt">Exemplo</div><div class="bc">
-    <p>\(T\colon\R^2\to\R^2\), \(T(x,y)=(x+y,\,x-y)\). \(T\) é invertível? Se sim, qual é \(T^{-1}\)?</p>
-    <p class="fragment">\(T(x,y)=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=A\begin{bmatrix}x\\y\end{bmatrix}\). Invertemos \(A\) pelo método de Gauss-Jordan:</p>
-    <p class="fragment center" style="font-size:0.86em;margin:0.4em -10px">\(\def\arraystretch{1.45}\left[\begin{array}{cc|cc}1&1&1&0\\1&-1&0&1\end{array}\right]
-      \xrightarrow{L_2-L_1}\left[\begin{array}{cc|cc}1&1&1&0\\0&-2&-1&1\end{array}\right]
-      \xrightarrow{-\frac12L_2}\left[\begin{array}{cc|cc}1&1&1&0\\0&1&\frac12&-\frac12\end{array}\right]
-      \xrightarrow{L_1-L_2}\left[\begin{array}{cc|cc}1&0&\frac12&\frac12\\0&1&\frac12&-\frac12\end{array}\right]\)</p>
-    <div class="cols">
-      <div>
-        <p class="fragment">\(A\) é invertível, logo \(T\) é invertível e</p>
-        <p class="fragment">\(T^{-1}(x,y)=A^{-1}\begin{bmatrix}x\\y\end{bmatrix}={\def\arraystretch{1.5}\begin{bmatrix}\frac12&\frac12\\\frac12&-\frac12\end{bmatrix}}\begin{bmatrix}x\\y\end{bmatrix}\)</p>
-      </div>
-      <div>
-        <p class="fragment center" style="margin-top:1.6em">\(T^{-1}(x,y)=\left(\dfrac{x}{2}+\dfrac{y}{2},\ \dfrac{x}{2}-\dfrac{y}{2}\right)\)</p>
-      </div>
-    </div>
-  </div></div>
+<section class="slide" data-id="invertibilidade-exemplo" data-title="Invertibilidade — exemplo" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <h2>Invertibilidade — exemplo</h2>
+<div class="box ex"><span class="k">Exemplo</span><div class="bc">
+<p>\(T\colon\R^2\to\R^2\), \(T(x,y)=(x+y,\,x-y)\). \(T\) é invertível? Se sim, qual é \(T^{-1}\)?</p>
+<p class="step">\(T(x,y)=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=A\begin{bmatrix}x\\y\end{bmatrix}\). Invertemos \(A\) pelo método de Gauss-Jordan:</p>
+<p class="center step" style="font-size:0.86em;margin:0.4em -10px">\(\def\arraystretch{1.45}\left[\begin{array}{cc|cc}1&amp;1&amp;1&amp;0\\1&amp;-1&amp;0&amp;1\end{array}\right]
+      \xrightarrow{L_2-L_1}\left[\begin{array}{cc|cc}1&amp;1&amp;1&amp;0\\0&amp;-2&amp;-1&amp;1\end{array}\right]
+      \xrightarrow{-\frac12L_2}\left[\begin{array}{cc|cc}1&amp;1&amp;1&amp;0\\0&amp;1&amp;\frac12&amp;-\frac12\end{array}\right]
+      \xrightarrow{L_1-L_2}\left[\begin{array}{cc|cc}1&amp;0&amp;\frac12&amp;\frac12\\0&amp;1&amp;\frac12&amp;-\frac12\end{array}\right]\)</p>
+<div class="cols">
+<div>
+<p class="step">\(A\) é invertível, logo \(T\) é invertível e</p>
+<p class="step">\(T^{-1}(x,y)=A^{-1}\begin{bmatrix}x\\y\end{bmatrix}={\def\arraystretch{1.5}\begin{bmatrix}\frac12&amp;\frac12\\\frac12&amp;-\frac12\end{bmatrix}}\begin{bmatrix}x\\y\end{bmatrix}\)</p>
+</div>
+<div>
+<p class="center step" style="margin-top:1.6em">\(T^{-1}(x,y)=\left(\dfrac{x}{2}+\dfrac{y}{2},\ \dfrac{x}{2}-\dfrac{y}{2}\right)\)</p>
+</div>
+</div>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Perguntas rápidas</h2>
-  <div class="cols">
-    <div class="quiz" data-certo="2" data-explica="Como \(\dim(\R^3)=3>2\), temos \(\nul(T)\ge1\).">
-      <div class="q">1. Uma transformação linear \(T\colon\R^3\to\R^2\) pode ser invertível?</div>
-      <div class="opts">
-        <div class="opt">Sim, sempre</div><div class="opt">Depende de \(T\)</div>
-        <div class="opt">Nunca</div><div class="opt">Só se \(\car(T)=3\)</div>
-      </div>
-      <div class="fb"></div>
-    </div>
-    <div class="quiz" data-certo="3" data-explica="\(\nul(T)=0\), logo \(\car(T)=4-0=4\) e \(T\) é invertível.">
-      <div class="q">2. \(T\colon\R^4\to\R^4\) tem \(\mathcal{N}(T)=\{0\}\). Quanto vale \(\car(T)\)?</div>
-      <div class="opts">
-        <div class="opt">\(0\)</div><div class="opt">\(1\)</div>
-        <div class="opt">\(3\)</div><div class="opt">\(4\)</div>
-      </div>
-      <div class="fb"></div>
-    </div>
-  </div>
-  <div class="quiz" style="margin-top:22px" data-certo="1" data-explica="As colunas de \(A\) são \(T(e_1)=(1,0)\) e \(T(e_2)=(2,0)\), que geram só o eixo dos \(x\): \(\car(T)=1\) e \(\nul(T)=1\).">
-    <div class="q">3. \(T(x,y)=(x+2y,\,0)\). Qual é a nulidade de \(T\)?</div>
-    <div class="opts" style="grid-template-columns:repeat(4,1fr)">
-      <div class="opt">\(0\)</div><div class="opt">\(1\)</div><div class="opt">\(2\)</div><div class="opt">\(3\)</div>
-    </div>
-    <div class="fb"></div>
-  </div>
+<section class="slide" data-id="perguntas-rapidas" data-title="Perguntas rápidas" data-sec="Revisão: transformações lineares">
+<div class="wrap">
+  <h2>Perguntas rápidas</h2>
+<div class="cols">
+<div class="quiz" data-certo="2" data-explica="Como \(\dim(\R^3)=3&gt;2\), temos \(\nul(T)\ge1\).">
+<div class="q">1. Uma transformação linear \(T\colon\R^3\to\R^2\) pode ser invertível?</div>
+<div class="opts">
+<button class="opt" type="button">Sim, sempre</button><button class="opt" type="button">Depende de \(T\)</button>
+<button class="opt" type="button">Nunca</button><button class="opt" type="button">Só se \(\car(T)=3\)</button>
+</div>
+<div class="fb"></div>
+</div>
+<div class="quiz" data-certo="3" data-explica="\(\nul(T)=0\), logo \(\car(T)=4-0=4\) e \(T\) é invertível.">
+<div class="q">2. \(T\colon\R^4\to\R^4\) tem \(\mathcal{N}(T)=\{0\}\). Quanto vale \(\car(T)\)?</div>
+<div class="opts">
+<button class="opt" type="button">\(0\)</button><button class="opt" type="button">\(1\)</button>
+<button class="opt" type="button">\(3\)</button><button class="opt" type="button">\(4\)</button>
+</div>
+<div class="fb"></div>
+</div>
+</div>
+<div class="quiz" data-certo="1" data-explica="As colunas de \(A\) são \(T(e_1)=(1,0)\) e \(T(e_2)=(2,0)\), que geram só o eixo dos \(x\): \(\car(T)=1\) e \(\nul(T)=1\)." style="margin-top:22px">
+<div class="q">3. \(T(x,y)=(x+2y,\,0)\). Qual é a nulidade de \(T\)?</div>
+<div class="opts" style="grid-template-columns:repeat(4,1fr)">
+<button class="opt" type="button">\(0\)</button><button class="opt" type="button">\(1\)</button><button class="opt" type="button">\(2\)</button><button class="opt" type="button">\(3\)</button>
+</div>
+<div class="fb"></div>
+</div>
+</div>
 </section>
 
-<!-- ===================== VALORES E VETORES PRÓPRIOS ===================== -->
-<section class="seccao">
+<section class="slide secslide" data-id="sec-valores-e-vetores-proprios" data-title="Valores e vetores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <p class="kicker">Parte 2</p>
   <h1>Valores e vetores próprios</h1>
-  <p>Que vetores mantêm a direção quando aplicamos \(T\)?</p>
+  <p class="lead">Que vetores mantêm a direção quando aplicamos \(T\)?</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Motivação</h2>
-  <div class="cols c46">
-    <div>
-      <p>Seja \(T(x,y)=(3x+y,\,-2x)\), isto é,</p>
-      <p class="center">\(A=\begin{bmatrix}3&1\\-2&0\end{bmatrix}\)</p>
-      <p>Arrasta o vetor <b class="blue">\(v\)</b> e observa <b class="orange">\(Av\)</b>.</p>
-      <ul class="small">
-        <li class="fragment">Em geral, \(Av\) aponta para uma <strong>direção diferente</strong> de \(v\).</li>
-        <li class="fragment">Mas há direções especiais em que \(Av\) fica <strong>na mesma reta</strong> que \(v\): \(Av=\lambda v\).</li>
-        <li class="fragment">Consegues encontrar duas?</li>
-      </ul>
-    </div>
-    <div class="plano2d" data-config='{"matriz":[3,1,-2,0],"modo":["vetor"],"botoes":["proprios","grelha"],"t":1,"alcance":4.5,"vetor":[1,0.5],"mostrarValores":false}'></div>
-  </div>
+<section class="slide" data-id="motivacao" data-title="Motivação" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Motivação</h2>
+<div class="cols c46">
+<div>
+<p>Seja \(T(x,y)=(3x+y,\,-2x)\), isto é,</p>
+<p class="center">\(A=\begin{bmatrix}3&amp;1\\-2&amp;0\end{bmatrix}\)</p>
+<p>Arrasta o vetor <b class="blue">\(v\)</b> e observa <b class="orange">\(Av\)</b>.</p>
+<ul class="small">
+<li class="step">Em geral, \(Av\) aponta para uma <strong>direção diferente</strong> de \(v\).</li>
+<li class="step">Mas há direções especiais em que \(Av\) fica <strong>na mesma reta</strong> que \(v\): \(Av=\lambda v\).</li>
+<li class="step">Consegues encontrar duas?</li>
+</ul>
+</div>
+<div class="plano2d" data-config='{"matriz":[3,1,-2,0],"modo":["vetor"],"botoes":["proprios","grelha"],"t":1,"alcance":4.5,"vetor":[1,0.5],"mostrarValores":false}'></div>
+</div>
+</div>
 </section>
 
-<section data-visibility="hidden">
-  <h2 class="ft">Muitos vetores ao mesmo tempo</h2>
-  <div class="cols c46">
-    <div>
-      <p>Aplicamos \(A\) a vetores em todas as direções (carrega em <b>▶ Aplicar A</b>).</p>
-      <ul class="small">
-        <li>O círculo transforma-se numa elipse.</li>
-        <li>Os vetores a <b style="color:#d99a00">dourado</b> não mudam de reta: são <strong>vetores próprios</strong>.</li>
-        <li class="fragment">Liga <i>Direções próprias</i>: as retas não se mexem durante toda a animação.</li>
-      </ul>
-      <div class="bloco obs fragment"><div class="bt">Observação</div><div class="bc tiny">
+<section class="slide" data-id="muitos-vetores-ao-mesmo-tempo" data-title="Muitos vetores ao mesmo tempo" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Muitos vetores ao mesmo tempo</h2>
+<div class="cols c46">
+<div>
+<p>Aplicamos \(A\) a vetores em todas as direções (carrega em <b>▶ Aplicar A</b>).</p>
+<ul class="small">
+<li>O círculo transforma-se numa elipse.</li>
+<li>Os vetores a <b style="color:#d99a00">dourado</b> não mudam de reta: são <strong>vetores próprios</strong>.</li>
+<li class="step">Liga <i>Direções próprias</i>: as retas não se mexem durante toda a animação.</li>
+</ul>
+<div class="box nota step"><span class="k">Observação</span><div class="bc tiny">
         A animação usa \((1-t)I+tA\), com \(t\) de \(0\) a \(1\). Se \(Av=\lambda v\), então \(\big((1-t)I+tA\big)v=(1-t+t\lambda)v\): as direções próprias são sempre as mesmas.
       </div></div>
-    </div>
-    <div class="plano2d" data-config='{"matriz":[3,1,-2,0],"modo":["circulo"],"botoes":["circulo","proprios","grelha"],"t":0,"alcance":4,"mostrarValores":false}'></div>
-  </div>
+</div>
+<div class="plano2d" data-config='{"matriz":[3,1,-2,0],"modo":["circulo"],"botoes":["circulo","proprios","grelha"],"t":0,"alcance":4,"mostrarValores":false}'></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Definição</h2>
-  <div class="bloco"><div class="bt">Valor próprio e vetor próprio</div><div class="bc small">
-    <p>Seja \(T\colon V\to V\) linear. Um número real \(\lambda\) é um <strong>valor próprio</strong> de \(T\) se existe um vetor <span class="red">\(v\neq 0\)</span> em \(V\) tal que</p>
-    <p class="center"><span class="caixa">\(T(v)=\lambda\, v\)</span></p>
-    <p>Neste caso, \(v\) diz-se um <strong>vetor próprio</strong> associado ao valor próprio \(\lambda\).</p>
-  </div></div>
-  <div class="bloco fragment"><div class="bt">Espaço próprio</div><div class="bc small">
-    <p>Dado um valor próprio \(\lambda\), o conjunto \(\quad E(\lambda)=\{v\in V\colon T(v)=\lambda v\}\quad\) é um subespaço de \(V\), o <strong>espaço próprio</strong> associado a \(\lambda\).</p>
-    <p>A dimensão de \(E(\lambda)\) é a <strong>multiplicidade geométrica</strong> de \(\lambda\): \(\ m_g(\lambda)=\dim E(\lambda)\).</p>
-  </div></div>
-  <div class="bloco obs fragment"><div class="bt">Observação</div><div class="bc small">
+<section class="slide" data-id="definicao" data-title="Definição" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Definição</h2>
+<div class="box def"><span class="k">Valor próprio e vetor próprio</span><div class="bc small">
+<p>Seja \(T\colon V\to V\) linear. Um número real \(\lambda\) é um <strong>valor próprio</strong> de \(T\) se existe um vetor <span class="red">\(v\neq 0\)</span> em \(V\) tal que</p>
+<p class="center"><span class="caixa">\(T(v)=\lambda\, v\)</span></p>
+<p>Neste caso, \(v\) diz-se um <strong>vetor próprio</strong> associado ao valor próprio \(\lambda\).</p>
+</div></div>
+<div class="box def step"><span class="k">Espaço próprio</span><div class="bc small">
+<p>Dado um valor próprio \(\lambda\), o conjunto \(\quad E(\lambda)=\{v\in V\colon T(v)=\lambda v\}\quad\) é um subespaço de \(V\), o <strong>espaço próprio</strong> associado a \(\lambda\).</p>
+<p>A dimensão de \(E(\lambda)\) é a <strong>multiplicidade geométrica</strong> de \(\lambda\): \(\ m_g(\lambda)=\dim E(\lambda)\).</p>
+</div></div>
+<div class="box nota step"><span class="k">Observação</span><div class="bc small">
     \(E(\lambda)\) contém os vetores próprios associados a \(\lambda\) e o vetor nulo. Se \(\lambda=0\) é valor próprio, então \(E(0)=\mathcal{N}(T)\).
   </div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Pergunta rápida: será vetor próprio? (2×2)</h2>
-  <p class="small">Calcula \(Av\) e decide. Carrega em <b>Nova pergunta</b> para gerar outra matriz.</p>
-  <div class="gerador-vp" data-n="2" style="margin-top:20px"></div>
+<section class="slide" data-id="pergunta-rapida-sera-vetor-proprio-2x2" data-title="Pergunta rápida: será vetor próprio? (2×2)" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Pergunta rápida: será vetor próprio? (2×2)</h2>
+<p class="small">Calcula \(Av\) e decide. Carrega em <b>Nova pergunta</b> para gerar outra matriz.</p>
+<div class="gerador-vp" data-n="2" style="margin-top:20px"></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Pergunta rápida: será vetor próprio? (3×3)</h2>
-  <p class="small">Calcula \(Av\) e decide. Carrega em <b>Nova pergunta</b> para gerar outra matriz.</p>
-  <div class="gerador-vp" data-n="3" style="margin-top:20px"></div>
+<section class="slide" data-id="pergunta-rapida-sera-vetor-proprio-3x3" data-title="Pergunta rápida: será vetor próprio? (3×3)" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Pergunta rápida: será vetor próprio? (3×3)</h2>
+<p class="small">Calcula \(Av\) e decide. Carrega em <b>Nova pergunta</b> para gerar outra matriz.</p>
+<div class="gerador-vp" data-n="3" style="margin-top:20px"></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercício de exame (2025/26)</h2>
-  <div class="bloco exercicio"><div class="bt">Exercício</div><div class="bc small">
-    <p>Seja \(T\colon\R^2\to\R^2\) a transformação linear cuja representação matricial na base canónica é \(\ A=\begin{bmatrix}0&2\\3&-1\end{bmatrix}\)</p>
-    <p>Verifique se os seguintes vetores são vetores próprios de \(T\). Em caso afirmativo, indique o valor próprio associado.</p>
-    <p class="center">\(u=(3,1),\qquad v=(1,1),\qquad w=(2,-3)\)</p>
-  </div></div>
-  <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
-    <div class="bloco exemplo fragment"><div class="bt">\(u\)</div><div class="bc small">\(Au=(2,8)\), que não é múltiplo de \(u\): <b>não</b> é vetor próprio</div></div>
-    <div class="bloco exemplo fragment"><div class="bt">\(v\)</div><div class="bc small">\(Av=(2,2)=2v\): vetor próprio associado a \(\lambda=2\)</div></div>
-    <div class="bloco exemplo fragment"><div class="bt">\(w\)</div><div class="bc small">\(Aw=(-6,9)=-3w\): vetor próprio associado a \(\lambda=-3\)</div></div>
-  </div>
+<section class="slide" data-id="exercicio-de-exame-2025-26" data-title="Exercício de exame (2025/26)" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exercício de exame (2025/26)</h2>
+<div class="box exr"><span class="k">Exercício</span><div class="bc small">
+<p>Seja \(T\colon\R^2\to\R^2\) a transformação linear cuja representação matricial na base canónica é \(\ A=\begin{bmatrix}0&amp;2\\3&amp;-1\end{bmatrix}\)</p>
+<p>Verifique se os seguintes vetores são vetores próprios de \(T\). Em caso afirmativo, indique o valor próprio associado.</p>
+<p class="center">\(u=(3,1),\qquad v=(1,1),\qquad w=(2,-3)\)</p>
+</div></div>
+<div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+<div class="box ex step"><span class="k">\(u\)</span><div class="bc small">\(Au=(2,8)\), que não é múltiplo de \(u\): <b>não</b> é vetor próprio</div></div>
+<div class="box ex step"><span class="k">\(v\)</span><div class="bc small">\(Av=(2,2)=2v\): vetor próprio associado a \(\lambda=2\)</div></div>
+<div class="box ex step"><span class="k">\(w\)</span><div class="bc small">\(Aw=(-6,9)=-3w\): vetor próprio associado a \(\lambda=-3\)</div></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Como determinar os valores próprios?</h2>
-  <p>Seja \(\lambda\) um valor próprio de \(T\) e \(v\neq0\) um vetor próprio associado a \(\lambda\):</p>
-  <div class="center" style="font-size:1.05em;line-height:2.1">
-    <span class="fragment">\(T(v)=\lambda v\)</span>
-    <span class="fragment">\(\ \Leftrightarrow\ T(v)-\lambda I(v)=0\)</span>
-    <span class="fragment">\(\ \Leftrightarrow\ (T-\lambda I)(v)=0\)</span><br>
-    <span class="fragment">\(\ \Leftrightarrow\ \mathcal{N}(T-\lambda I)\neq\{0\}\)</span>
-    <span class="fragment">\(\ \Leftrightarrow\ \) <span class="caixa">\(\det(T-\lambda I)=0\)</span></span>
-  </div>
-  <div class="bloco fragment" style="margin-top:18px"><div class="bt">Definição</div><div class="bc small">
-    <p>Seja \(T\) uma matriz \(n\times n\) (ou a matriz de uma transformação linear \(T\colon\R^n\to\R^n\)).</p>
-    <ul>
-      <li>\(p(\lambda)=\det(T-\lambda I)\) é um polinómio de grau \(n\) em \(\lambda\), chamado <strong>polinómio característico</strong> de \(T\)</li>
-      <li>\(\det(T-\lambda I)=0\) chama-se <strong>equação característica</strong> de \(T\)</li>
-    </ul>
-  </div></div>
-  <div class="bloco obs fragment"><div class="bt">Conclusão</div><div class="bc small">
+<section class="slide" data-id="como-determinar-os-valores-proprios" data-title="Como determinar os valores próprios?" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Como determinar os valores próprios?</h2>
+<p>Seja \(\lambda\) um valor próprio de \(T\) e \(v\neq0\) um vetor próprio associado a \(\lambda\):</p>
+<div class="center" style="font-size:1.05em;line-height:2.1">
+<span class="step">\(T(v)=\lambda v\)</span>
+<span class="step">\(\ \Leftrightarrow\ T(v)-\lambda I(v)=0\)</span>
+<span class="step">\(\ \Leftrightarrow\ (T-\lambda I)(v)=0\)</span><br/>
+<span class="step">\(\ \Leftrightarrow\ \mathcal{N}(T-\lambda I)\neq\{0\}\)</span>
+<span class="step">\(\ \Leftrightarrow\ \) <span class="caixa">\(\det(T-\lambda I)=0\)</span></span>
+</div>
+<div class="box def step" style="margin-top:18px"><span class="k">Definição</span><div class="bc small">
+<p>Seja \(T\) uma matriz \(n\times n\) (ou a matriz de uma transformação linear \(T\colon\R^n\to\R^n\)).</p>
+<ul>
+<li>\(p(\lambda)=\det(T-\lambda I)\) é um polinómio de grau \(n\) em \(\lambda\), chamado <strong>polinómio característico</strong> de \(T\)</li>
+<li>\(\det(T-\lambda I)=0\) chama-se <strong>equação característica</strong> de \(T\)</li>
+</ul>
+</div></div>
+<div class="box nota step"><span class="k">Conclusão</span><div class="bc small">
     Os valores próprios de \(T\) são exatamente as soluções da equação característica.
   </div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Método: dois passos</h2>
-  <p>Juntando tudo, o método tem <strong>dois passos</strong>:</p>
-  <div class="bloco" style="margin-top:14px"><div class="bt">1.º passo — determinar os valores próprios</div><div class="bc small">
+<section class="slide" data-id="metodo-dois-passos" data-title="Método: dois passos" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Método: dois passos</h2>
+<p>Juntando tudo, o método tem <strong>dois passos</strong>:</p>
+<div class="box def" style="margin-top:14px"><span class="k">1.º passo — determinar os valores próprios</span><div class="bc small">
     Calcular o polinómio característico \(\det(T-\lambda I)\) e resolver a equação característica
     \[\det(T-\lambda I)=0\]
     As soluções \(\lambda_1,\dots,\lambda_k\) são os valores próprios.
   </div></div>
-  <div class="bloco fragment"><div class="bt">2.º passo — determinar os vetores próprios</div><div class="bc small">
+<div class="box def step"><span class="k">2.º passo — determinar os vetores próprios</span><div class="bc small">
     Para <strong>cada</strong> valor próprio \(\lambda_i\), resolver o sistema homogéneo \((T-\lambda_i I)v=0\) por eliminação de Gauss:
     \[E(\lambda_i)=\mathcal{N}(T-\lambda_i I)\]
     Os vetores próprios associados a \(\lambda_i\) são os vetores não nulos de \(E(\lambda_i)\).
   </div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplo — 1.º passo: valores próprios</h2>
-  <div class="bloco exemplo"><div class="bt">Exemplo</div><div class="bc">
-    <p>\(T\colon\R^2\to\R^2\), \(\ T(x,y)=(3x+y,\,-2x)\), \(\quad T(x,y)=\begin{bmatrix}3&1\\-2&0\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}\)</p>
-    <div class="cols c64">
-      <div>
-        <p class="fragment">\(T-\lambda I=\begin{bmatrix}3&1\\-2&0\end{bmatrix}-\lambda\begin{bmatrix}1&0\\0&1\end{bmatrix}=\begin{bmatrix}3-\lambda&1\\-2&-\lambda\end{bmatrix}\)</p>
-        <p class="fragment">\(\det(T-\lambda I)=0\ \Leftrightarrow\ (3-\lambda)(-\lambda)+2=0\)</p>
-        <p class="fragment">\(\Leftrightarrow\ \underbrace{\lambda^2-3\lambda+2}_{\text{polinómio característico}}=0\)</p>
-      </div>
-      <div>
-        <p class="fragment">\(\Leftrightarrow\ \lambda=\dfrac{3\pm\sqrt{9-8}}{2}=\dfrac{3\pm1}{2}\)</p>
-        <p class="fragment center" style="font-size:1.15em">\(\Leftrightarrow\ \) <span class="caixa">\(\lambda_1=1\)</span> \(\ \vee\ \) <span class="caixa">\(\lambda_2=2\)</span></p>
-      </div>
-    </div>
-  </div></div>
+<section class="slide" data-id="exemplo-1-o-passo-valores-proprios" data-title="Exemplo — 1.º passo: valores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo — 1.º passo: valores próprios</h2>
+<div class="box ex"><span class="k">Exemplo</span><div class="bc">
+<p>\(T\colon\R^2\to\R^2\), \(\ T(x,y)=(3x+y,\,-2x)\), \(\quad T(x,y)=\begin{bmatrix}3&amp;1\\-2&amp;0\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}\)</p>
+<div class="cols c64">
+<div>
+<p class="step">\(T-\lambda I=\begin{bmatrix}3&amp;1\\-2&amp;0\end{bmatrix}-\lambda\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}=\begin{bmatrix}3-\lambda&amp;1\\-2&amp;-\lambda\end{bmatrix}\)</p>
+<p class="step">\(\det(T-\lambda I)=0\ \Leftrightarrow\ (3-\lambda)(-\lambda)+2=0\)</p>
+<p class="step">\(\Leftrightarrow\ \underbrace{\lambda^2-3\lambda+2}_{\text{polinómio característico}}=0\)</p>
+</div>
+<div>
+<p class="step">\(\Leftrightarrow\ \lambda=\dfrac{3\pm\sqrt{9-8}}{2}=\dfrac{3\pm1}{2}\)</p>
+<p class="center step" style="font-size:1.15em">\(\Leftrightarrow\ \) <span class="caixa">\(\lambda_1=1\)</span> \(\ \vee\ \) <span class="caixa">\(\lambda_2=2\)</span></p>
+</div>
+</div>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">2.º passo — determinar os vetores próprios</h2>
-  <p>Para cada valor próprio \(\lambda\) encontrado no 1.º passo:</p>
-  <ol>
-    <li class="fragment">Calcular a matriz \(T-\lambda I\) (subtrair \(\lambda\) à diagonal de \(T\))</li>
-    <li class="fragment">Resolver \((T-\lambda I)v=0\) pelo método de eliminação de Gauss</li>
-    <li class="fragment">Escrever a solução em função das variáveis livres: os vetores que aparecem formam uma <strong>base</strong> de \(E(\lambda)\)</li>
-    <li class="fragment">\(m_g(\lambda)=\dim E(\lambda)=\) número de variáveis livres</li>
-  </ol>
-  <div class="bloco obs fragment" style="margin-top:20px"><div class="bt">Observação</div><div class="bc small">
+<section class="slide" data-id="2-o-passo-determinar-os-vetores-proprios" data-title="2.º passo — determinar os vetores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>2.º passo — determinar os vetores próprios</h2>
+<p>Para cada valor próprio \(\lambda\) encontrado no 1.º passo:</p>
+<ol>
+<li class="step">Calcular a matriz \(T-\lambda I\) (subtrair \(\lambda\) à diagonal de \(T\))</li>
+<li class="step">Resolver \((T-\lambda I)v=0\) pelo método de eliminação de Gauss</li>
+<li class="step">Escrever a solução em função das variáveis livres: os vetores que aparecem formam uma <strong>base</strong> de \(E(\lambda)\)</li>
+<li class="step">\(m_g(\lambda)=\dim E(\lambda)=\) número de variáveis livres</li>
+</ol>
+<div class="box nota step" style="margin-top:20px"><span class="k">Observação</span><div class="bc small">
     Se \(\lambda\) é mesmo um valor próprio, o sistema \((T-\lambda I)v=0\) é sempre <strong>possível e indeterminado</strong> (há pelo menos uma variável livre).
     Se só obtivermos a solução \(v=0\), houve um erro no 1.º passo!
   </div></div>
-  <div class="bloco obs fragment"><div class="bt">Verificação</div><div class="bc small">
+<div class="box nota step"><span class="k">Verificação</span><div class="bc small">
     No fim, confirma que \(Tv=\lambda v\) para os vetores encontrados.
   </div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplo — 2.º passo: vetores próprios</h2>
-  <div class="cols">
-    <div class="bloco exemplo"><div class="bt">\(E(\lambda_1)=\mathcal{N}(T-1\cdot I)\)</div><div class="bc small">
-      <p>\(T-1\cdot I=\begin{bmatrix}2&1\\-2&-1\end{bmatrix}\)</p>
-      <p class="fragment">\(\left[\begin{array}{cc|c}2&1&0\\-2&-1&0\end{array}\right]\to\left[\begin{array}{cc|c}2&1&0\\0&0&0\end{array}\right]\)</p>
-      <p class="fragment">\(\Leftrightarrow 2x+y=0\Leftrightarrow x=-\dfrac{y}{2}\)</p>
-      <p class="fragment">\(\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-\frac{y}{2}\\y\end{bmatrix}=y\begin{bmatrix}-\frac12\\1\end{bmatrix}\)</p>
-      <p class="fragment">\(E(1)\) é gerado por \(v_1=\left(-\tfrac12,1\right)\)</p>
-    </div></div>
-    <div class="bloco exemplo"><div class="bt">\(E(\lambda_2)=\mathcal{N}(T-2\cdot I)\)</div><div class="bc small">
-      <p>\(T-2\cdot I=\begin{bmatrix}1&1\\-2&-2\end{bmatrix}\)</p>
-      <p class="fragment">\(\left[\begin{array}{cc|c}1&1&0\\-2&-2&0\end{array}\right]\to\left[\begin{array}{cc|c}1&1&0\\0&0&0\end{array}\right]\)</p>
-      <p class="fragment">\(\Leftrightarrow x+y=0\Leftrightarrow x=-y\)</p>
-      <p class="fragment">\(\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-y\\y\end{bmatrix}=y\begin{bmatrix}-1\\1\end{bmatrix}\)</p>
-      <p class="fragment">\(E(2)\) é gerado por \(v_2=(-1,1)\)</p>
-    </div></div>
-  </div>
-  <p class="fragment small center">\(m_g(1)=m_g(2)=1\). Verificação: \(A v_1=\left(-\tfrac32+1,\,1\right)=\left(-\tfrac12,1\right)=1\cdot v_1\) e \(Av_2=(-2,2)=2\,v_2\). ✓</p>
+<section class="slide" data-id="exemplo-2-o-passo-vetores-proprios" data-title="Exemplo — 2.º passo: vetores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo — 2.º passo: vetores próprios</h2>
+<div class="cols">
+<div class="box ex"><span class="k">\(E(\lambda_1)=\mathcal{N}(T-1\cdot I)\)</span><div class="bc small">
+<p>\(T-1\cdot I=\begin{bmatrix}2&amp;1\\-2&amp;-1\end{bmatrix}\)</p>
+<p class="step">\(\left[\begin{array}{cc|c}2&amp;1&amp;0\\-2&amp;-1&amp;0\end{array}\right]\to\left[\begin{array}{cc|c}2&amp;1&amp;0\\0&amp;0&amp;0\end{array}\right]\)</p>
+<p class="step">\(\Leftrightarrow 2x+y=0\Leftrightarrow x=-\dfrac{y}{2}\)</p>
+<p class="step">\(\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-\frac{y}{2}\\y\end{bmatrix}=y\begin{bmatrix}-\frac12\\1\end{bmatrix}\)</p>
+<p class="step">\(E(1)\) é gerado por \(v_1=\left(-\tfrac12,1\right)\)</p>
+</div></div>
+<div class="box ex"><span class="k">\(E(\lambda_2)=\mathcal{N}(T-2\cdot I)\)</span><div class="bc small">
+<p>\(T-2\cdot I=\begin{bmatrix}1&amp;1\\-2&amp;-2\end{bmatrix}\)</p>
+<p class="step">\(\left[\begin{array}{cc|c}1&amp;1&amp;0\\-2&amp;-2&amp;0\end{array}\right]\to\left[\begin{array}{cc|c}1&amp;1&amp;0\\0&amp;0&amp;0\end{array}\right]\)</p>
+<p class="step">\(\Leftrightarrow x+y=0\Leftrightarrow x=-y\)</p>
+<p class="step">\(\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-y\\y\end{bmatrix}=y\begin{bmatrix}-1\\1\end{bmatrix}\)</p>
+<p class="step">\(E(2)\) é gerado por \(v_2=(-1,1)\)</p>
+</div></div>
+</div>
+<p class="small center step">\(m_g(1)=m_g(2)=1\). Verificação: \(A v_1=\left(-\tfrac32+1,\,1\right)=\left(-\tfrac12,1\right)=1\cdot v_1\) e \(Av_2=(-2,2)=2\,v_2\). ✓</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplo — o que fazem os vetores próprios?</h2>
-  <div class="cols c46">
-    <div>
-      <p>\(A=\begin{bmatrix}3&1\\-2&0\end{bmatrix}\)</p>
-      <ul class="small">
-        <li>Na reta <b class="purple">\(E(1)\)</b> os vetores <strong>não se alteram</strong>: \(Av=v\).</li>
-        <li>Na reta <b style="color:#d99a00">\(E(2)\)</b> os vetores são <strong>multiplicados por 2</strong>: \(Av=2v\).</li>
-        <li>Os restantes vetores mudam de direção.</li>
-      </ul>
-      <p class="small">Arrasta \(v\) para cima de uma das retas (o vetor “cola-se” a elas) e carrega em <b>▶ Aplicar A</b>.</p>
-    </div>
-    <div class="plano2d" data-config='{"matriz":[3,1,-2,0],"modo":["grelha","proprios","vetor"],"botoes":["grelha","proprios","vetor","circulo"],"t":1,"alcance":4,"vetor":[-1,1],"mostrarValores":true}'></div>
-  </div>
+<section class="slide" data-id="exemplo-o-que-fazem-os-vetores-proprios" data-title="Exemplo — o que fazem os vetores próprios?" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo — o que fazem os vetores próprios?</h2>
+<div class="cols c46">
+<div>
+<p>\(A=\begin{bmatrix}3&amp;1\\-2&amp;0\end{bmatrix}\)</p>
+<ul class="small">
+<li>Na reta <b class="purple">\(E(1)\)</b> os vetores <strong>não se alteram</strong>: \(Av=v\).</li>
+<li>Na reta <b style="color:#d99a00">\(E(2)\)</b> os vetores são <strong>multiplicados por 2</strong>: \(Av=2v\).</li>
+<li>Os restantes vetores mudam de direção.</li>
+</ul>
+<p class="small">Arrasta \(v\) para cima de uma das retas (o vetor “cola-se” a elas) e carrega em <b>▶ Aplicar A</b>.</p>
+</div>
+<div class="plano2d" data-config='{"matriz":[3,1,-2,0],"modo":["grelha","proprios","vetor"],"botoes":["grelha","proprios","vetor","circulo"],"t":1,"alcance":4,"vetor":[-1,1],"mostrarValores":true}'></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Galeria de transformações do plano</h2>
-  <div class="cols c64">
-    <div class="plano2d" data-config='{"matriz":[0,-1,1,0],"modo":["circulo","proprios"],"botoes":["grelha","circulo","proprios","vetor"],"presets":true,"editavel":true,"t":1,"alcance":3.5,"mostrarValores":true}'></div>
-    <div class="small">
-      <p>Escolhe um exemplo e tenta prever antes de animar:</p>
-      <ul class="small" style="line-height:1.4">
-        <li><b>Rotação 90°</b>: nenhum vetor mantém a direção → sem valores próprios reais.</li>
-        <li class="fragment"><b>Reflexão</b>: \(\lambda=1\) (a reta \(y=x\)) e \(\lambda=-1\) (a reta \(y=-x\)).</li>
-        <li class="fragment"><b>Cisalhamento</b>: \(\lambda=1\) é raiz dupla mas só há uma direção própria (\(m_g=1\)).</li>
-        <li class="fragment"><b>Escala 2I</b>: todos os vetores são vetores próprios (\(\lambda=2\)).</li>
-        <li class="fragment"><b>Projeção</b>: \(\lambda=0\) e \(E(0)=\mathcal{N}(T)\).</li>
-      </ul>
-    </div>
-  </div>
+<section class="slide" data-id="galeria-de-transformacoes-do-plano" data-title="Galeria de transformações do plano" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Galeria de transformações do plano</h2>
+<div class="cols c64">
+<div class="plano2d" data-config='{"matriz":[0,-1,1,0],"modo":["circulo","proprios"],"botoes":["grelha","circulo","proprios","vetor"],"presets":true,"editavel":true,"t":1,"alcance":3.5,"mostrarValores":true}'></div>
+<div class="small">
+<p>Escolhe um exemplo e tenta prever antes de animar:</p>
+<ul class="small" style="line-height:1.4">
+<li><b>Rotação 90°</b>: nenhum vetor mantém a direção → sem valores próprios reais.</li>
+<li class="step"><b>Reflexão</b>: \(\lambda=1\) (a reta \(y=x\)) e \(\lambda=-1\) (a reta \(y=-x\)).</li>
+<li class="step"><b>Cisalhamento</b>: \(\lambda=1\) é raiz dupla mas só há uma direção própria (\(m_g=1\)).</li>
+<li class="step"><b>Escala 2I</b>: todos os vetores são vetores próprios (\(\lambda=2\)).</li>
+<li class="step"><b>Projeção</b>: \(\lambda=0\) e \(E(0)=\mathcal{N}(T)\).</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">A ideia da diagonalização</h2>
-  <div class="cols">
-    <div>
-      <p class="small">No exemplo, \(T(x,y)=(3x+y,-2x)\) tem valores próprios \(\lambda_1=1\), \(\lambda_2=2\) e vetores próprios \(v_1=\left(-\frac12,1\right)\), \(v_2=(-1,1)\).</p>
-      <div class="bloco ideia fragment"><div class="bt">Ideia</div><div class="bc small">
-        <p>Se usarmos a base \(B=\{v_1,v_2\}\), como \(T(v_1)=\lambda_1v_1\) e \(T(v_2)=\lambda_2 v_2\), a matriz de \(T\) nesta base é</p>
-        <p class="center">\(T_{BB}=\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}\) &nbsp; (diagonal!)</p>
-      </div></div>
-    </div>
-    <div>
-      <p class="fragment small">\(Av_1=\lambda_1v_1,\ Av_2=\lambda_2v_2\) \(\ \Leftrightarrow\ \)</p>
-      <p class="fragment small">\(A\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}=\begin{bmatrix}|&|\\\lambda_1v_1&\lambda_2v_2\\|&|\end{bmatrix}=\begin{bmatrix}|&|\\v_1&v_2\\|&|\end{bmatrix}\begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}\)</p>
-      <p class="fragment center" style="font-size:1.1em"><span class="caixa">\(A=PDP^{-1}\)</span></p>
-      <p class="fragment small">\(\begin{bmatrix}3&1\\-2&0\end{bmatrix}=\begin{bmatrix}-\frac12&-1\\1&1\end{bmatrix}\begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}2&2\\-2&-1\end{bmatrix}\)</p>
-    </div>
-  </div>
+<section class="slide" data-id="a-ideia-da-diagonalizacao" data-title="A ideia da diagonalização" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>A ideia da diagonalização</h2>
+<div class="cols">
+<div>
+<p class="small">No exemplo, \(T(x,y)=(3x+y,-2x)\) tem valores próprios \(\lambda_1=1\), \(\lambda_2=2\) e vetores próprios \(v_1=\left(-\frac12,1\right)\), \(v_2=(-1,1)\).</p>
+<div class="box ideia step"><span class="k">Ideia</span><div class="bc small">
+<p>Se usarmos a base \(B=\{v_1,v_2\}\), como \(T(v_1)=\lambda_1v_1\) e \(T(v_2)=\lambda_2 v_2\), a matriz de \(T\) nesta base é</p>
+<p class="center">\(T_{BB}=\begin{bmatrix}\lambda_1&amp;0\\0&amp;\lambda_2\end{bmatrix}\)   (diagonal!)</p>
+</div></div>
+</div>
+<div>
+<p class="small step">\(Av_1=\lambda_1v_1,\ Av_2=\lambda_2v_2\) \(\ \Leftrightarrow\ \)</p>
+<p class="small step">\(A\begin{bmatrix}|&amp;|\\v_1&amp;v_2\\|&amp;|\end{bmatrix}=\begin{bmatrix}|&amp;|\\\lambda_1v_1&amp;\lambda_2v_2\\|&amp;|\end{bmatrix}=\begin{bmatrix}|&amp;|\\v_1&amp;v_2\\|&amp;|\end{bmatrix}\begin{bmatrix}\lambda_1&amp;0\\0&amp;\lambda_2\end{bmatrix}\)</p>
+<p class="center step" style="font-size:1.1em"><span class="caixa">\(A=PDP^{-1}\)</span></p>
+<p class="small step">\(\begin{bmatrix}3&amp;1\\-2&amp;0\end{bmatrix}=\begin{bmatrix}-\frac12&amp;-1\\1&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0\\0&amp;2\end{bmatrix}\begin{bmatrix}2&amp;2\\-2&amp;-1\end{bmatrix}\)</p>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Matrizes semelhantes e diagonalizáveis</h2>
-  <div class="bloco"><div class="bt">Definição</div><div class="bc">
-    <ul>
-      <li>Duas matrizes \(A\) e \(B\) dizem-se <strong>semelhantes</strong> se existe uma matriz invertível \(P\) tal que \(\ A=PBP^{-1}\).</li>
-      <li class="fragment">Uma matriz \(A\) diz-se <strong>diagonalizável</strong> se for semelhante a uma matriz diagonal.</li>
-    </ul>
-  </div></div>
-  <div class="bloco fragment"><div class="bt">Proposição</div><div class="bc">
-    Uma matriz \(A\) \(n\times n\) é diagonalizável se e só se existe uma base de \(\R^n\) formada por vetores próprios de \(A\).<br>
+<section class="slide" data-id="matrizes-semelhantes-e-diagonalizaveis" data-title="Matrizes semelhantes e diagonalizáveis" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Matrizes semelhantes e diagonalizáveis</h2>
+<div class="box def"><span class="k">Definição</span><div class="bc">
+<ul>
+<li>Duas matrizes \(A\) e \(B\) dizem-se <strong>semelhantes</strong> se existe uma matriz invertível \(P\) tal que \(\ A=PBP^{-1}\).</li>
+<li class="step">Uma matriz \(A\) diz-se <strong>diagonalizável</strong> se for semelhante a uma matriz diagonal.</li>
+</ul>
+</div></div>
+<div class="box def step"><span class="k">Proposição</span><div class="bc">
+    Uma matriz \(A\) \(n\times n\) é diagonalizável se e só se existe uma base de \(\R^n\) formada por vetores próprios de \(A\).<br/>
     Nesse caso \(A=PDP^{-1}\), onde as colunas de \(P\) são os vetores próprios e \(D\) tem os valores próprios na diagonal (pela mesma ordem).
   </div></div>
-  <div class="bloco obs fragment"><div class="bt">Pergunta</div><div class="bc">Quando é que uma matriz \(A\) \(n\times n\) é diagonalizável?</div></div>
+<div class="box nota step"><span class="k">Pergunta</span><div class="bc">Quando é que uma matriz \(A\) \(n\times n\) é diagonalizável?</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Multiplicidades e diagonalização</h2>
-  <div class="bloco"><div class="bt">Multiplicidade algébrica</div><div class="bc small">
-    <p>Se \(\det(A-\lambda I)=\pm(\lambda-\lambda_1)^{m_1}(\lambda-\lambda_2)^{m_2}\cdots(\lambda-\lambda_k)^{m_k}\), com \(\lambda_1,\dots,\lambda_k\) distintos, então \(m_a(\lambda_i)=m_i\) é a <strong>multiplicidade algébrica</strong> de \(\lambda_i\).</p>
-  </div></div>
-  <div class="bloco fragment"><div class="bt">Proposição</div><div class="bc center">
+<section class="slide" data-id="multiplicidades-e-diagonalizacao" data-title="Multiplicidades e diagonalização" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Multiplicidades e diagonalização</h2>
+<div class="box def"><span class="k">Multiplicidade algébrica</span><div class="bc small">
+<p>Se \(\det(A-\lambda I)=\pm(\lambda-\lambda_1)^{m_1}(\lambda-\lambda_2)^{m_2}\cdots(\lambda-\lambda_k)^{m_k}\), com \(\lambda_1,\dots,\lambda_k\) distintos, então \(m_a(\lambda_i)=m_i\) é a <strong>multiplicidade algébrica</strong> de \(\lambda_i\).</p>
+</div></div>
+<div class="box def step"><span class="k">Proposição</span><div class="bc center">
     Se \(\lambda\) é valor próprio, então \(\quad 1\le m_g(\lambda)\le m_a(\lambda)\)
   </div></div>
-  <div class="bloco fragment"><div class="bt">Teorema</div><div class="bc small">
+<div class="box def step"><span class="k">Teorema</span><div class="bc small">
     Uma matriz \(A\) \(n\times n\) é diagonalizável se e só se todas as raízes do polinómio característico são <strong>reais</strong> e, para cada valor próprio, \(m_g(\lambda)=m_a(\lambda)\).
   </div></div>
-  <div class="bloco fragment"><div class="bt">Corolário</div><div class="bc small">
+<div class="box def step"><span class="k">Corolário</span><div class="bc small">
     Se \(A\) \(n\times n\) tem \(n\) valores próprios reais <strong>distintos</strong>, então \(A\) é diagonalizável.
   </div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplo 3×3 — 1.º passo: valores próprios</h2>
-  <div class="bloco exemplo"><div class="bt">Exemplo</div><div class="bc small">
-    <div class="cols">
-      <div>
-        <p>\(A=\begin{bmatrix}2&1&1\\2&3&2\\3&3&4\end{bmatrix}\)</p>
-        <p><b>1.º passo:</b> polinómio característico</p>
-        <p class="fragment">\(\det(A-\lambda I)=\det\begin{bmatrix}2-\lambda&1&1\\2&3-\lambda&2\\3&3&4-\lambda\end{bmatrix}\)</p>
-        <p class="fragment">\(=(2-\lambda)\big[(3-\lambda)(4-\lambda)-6\big]-\big[2(4-\lambda)-6\big]+\big[6-3(3-\lambda)\big]\)</p>
-        <p class="fragment">\(=-\lambda^3+9\lambda^2-15\lambda+7\)</p>
-      </div>
-      <div>
-        <p class="fragment">\(\lambda=1\) é raiz. Regra de Ruffini:</p>
-        <p class="fragment">\(\begin{array}{c|cccc}&-1&9&-15&7\\1&&-1&8&-7\\\hline&-1&8&-7&\color{#c0182b}{0}\end{array}\)</p>
-        <p class="fragment">\(-\lambda^2+8\lambda-7=0\Leftrightarrow\lambda=1\ \vee\ \lambda=7\)</p>
-        <p class="fragment">\(\det(A-\lambda I)=-(\lambda-1)^2(\lambda-7)\)</p>
-        <p class="fragment"><span class="caixa">\(\lambda_1=1,\ m_a(1)=2\)</span> &nbsp; <span class="caixa">\(\lambda_2=7,\ m_a(7)=1\)</span></p>
-      </div>
-    </div>
-  </div></div>
+<section class="slide" data-id="exemplo-3x3-1-o-passo-valores-proprios" data-title="Exemplo 3×3 — 1.º passo: valores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo 3×3 — 1.º passo: valores próprios</h2>
+<div class="box ex"><span class="k">Exemplo</span><div class="bc small">
+<div class="cols">
+<div>
+<p>\(A=\begin{bmatrix}2&amp;1&amp;1\\2&amp;3&amp;2\\3&amp;3&amp;4\end{bmatrix}\)</p>
+<p><b>1.º passo:</b> polinómio característico</p>
+<p class="step">\(\det(A-\lambda I)=\det\begin{bmatrix}2-\lambda&amp;1&amp;1\\2&amp;3-\lambda&amp;2\\3&amp;3&amp;4-\lambda\end{bmatrix}\)</p>
+<p class="step">\(=(2-\lambda)\big[(3-\lambda)(4-\lambda)-6\big]-\big[2(4-\lambda)-6\big]+\big[6-3(3-\lambda)\big]\)</p>
+<p class="step">\(=-\lambda^3+9\lambda^2-15\lambda+7\)</p>
+</div>
+<div>
+<p class="step">\(\lambda=1\) é raiz. Regra de Ruffini:</p>
+<p class="step">\(\begin{array}{c|cccc}&amp;-1&amp;9&amp;-15&amp;7\\1&amp;&amp;-1&amp;8&amp;-7\\\hline&amp;-1&amp;8&amp;-7&amp;\color{#c0182b}{0}\end{array}\)</p>
+<p class="step">\(-\lambda^2+8\lambda-7=0\Leftrightarrow\lambda=1\ \vee\ \lambda=7\)</p>
+<p class="step">\(\det(A-\lambda I)=-(\lambda-1)^2(\lambda-7)\)</p>
+<p class="step"><span class="caixa">\(\lambda_1=1,\ m_a(1)=2\)</span>   <span class="caixa">\(\lambda_2=7,\ m_a(7)=1\)</span></p>
+</div>
+</div>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplo 3×3 — 2.º passo: vetores próprios</h2>
-  <div class="cols">
-    <div class="bloco exemplo"><div class="bt">2.º passo: \(E(1)=\mathcal{N}(A-1\cdot I)\)</div><div class="bc small">
-      <p>\(\left[\begin{array}{ccc|c}1&1&1&0\\2&2&2&0\\3&3&3&0\end{array}\right]\to\left[\begin{array}{ccc|c}\color{#c0182b}{1}&1&1&0\\0&0&0&0\\0&0&0&0\end{array}\right]\)</p>
-      <p class="fragment">\(\Leftrightarrow x+y+z=0\Leftrightarrow x=-y-z\) &nbsp; (\(y,z\) livres)</p>
-      <p class="fragment">\(\begin{bmatrix}x\\y\\z\end{bmatrix}=y\begin{bmatrix}-1\\1\\0\end{bmatrix}+z\begin{bmatrix}-1\\0\\1\end{bmatrix}\)</p>
-      <p class="fragment">\(m_g(1)=2=m_a(1)\) ✓</p>
-    </div></div>
-    <div>
-      <div class="bloco exercicio"><div class="bt">Exercício</div><div class="bc small">
-        <p>Determina \(E(7)\). &nbsp; <span class="revelar">\(E(7)\) é gerado por \((1,2,3)\)</span></p>
-        <p><b>3.º passo:</b> escreve a base de vetores próprios, \(P\) e \(D\).</p>
-        <p class="center"><span class="revelar">\(P=\begin{bmatrix}-1&-1&1\\1&0&2\\0&1&3\end{bmatrix},\ D=\begin{bmatrix}1&0&0\\0&1&0\\0&0&7\end{bmatrix}\)</span></p>
-      </div></div>
-      <div class="bloco obs fragment"><div class="bt">Conclusão</div><div class="bc small">
+<section class="slide" data-id="exemplo-3x3-2-o-passo-vetores-proprios" data-title="Exemplo 3×3 — 2.º passo: vetores próprios" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo 3×3 — 2.º passo: vetores próprios</h2>
+<div class="cols">
+<div class="box ex"><span class="k">2.º passo: \(E(1)=\mathcal{N}(A-1\cdot I)\)</span><div class="bc small">
+<p>\(\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;0\\2&amp;2&amp;2&amp;0\\3&amp;3&amp;3&amp;0\end{array}\right]\to\left[\begin{array}{ccc|c}\color{#c0182b}{1}&amp;1&amp;1&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\)</p>
+<p class="step">\(\Leftrightarrow x+y+z=0\Leftrightarrow x=-y-z\)   (\(y,z\) livres)</p>
+<p class="step">\(\begin{bmatrix}x\\y\\z\end{bmatrix}=y\begin{bmatrix}-1\\1\\0\end{bmatrix}+z\begin{bmatrix}-1\\0\\1\end{bmatrix}\)</p>
+<p class="step">\(m_g(1)=2=m_a(1)\) ✓</p>
+</div></div>
+<div>
+<div class="box exr"><span class="k">Exercício</span><div class="bc small">
+<p>Determina \(E(7)\).   <span class="revelar">\(E(7)\) é gerado por \((1,2,3)\)</span></p>
+<p><b>3.º passo:</b> escreve a base de vetores próprios, \(P\) e \(D\).</p>
+<p class="center"><span class="revelar">\(P=\begin{bmatrix}-1&amp;-1&amp;1\\1&amp;0&amp;2\\0&amp;1&amp;3\end{bmatrix},\ D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;7\end{bmatrix}\)</span></p>
+</div></div>
+<div class="box nota step"><span class="k">Conclusão</span><div class="bc small">
         Todas as raízes são reais e \(m_g=m_a\) para cada valor próprio, logo \(A\) é diagonalizável e \(A=PDP^{-1}\).
       </div></div>
-    </div>
-  </div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercício: a matriz é diagonalizável?</h2>
-  <div class="exercicio-diag"></div>
+<section class="slide" data-id="exercicio-a-matriz-e-diagonalizavel" data-title="Exercício: a matriz é diagonalizável?" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exercício: a matriz é diagonalizável?</h2>
+<div class="exercicio-diag"></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplo 3×3 — visualização</h2>
-  <div class="cols" style="grid-template-columns:1.7fr 1fr">
-    <div class="espaco3d" data-config='{"matriz":[2,1,1,2,3,2,3,3,4],"t":0,"raio":1,"altura":380,"distancia":7.5}'></div>
-    <div class="small">
-      <p>Roda a figura com o rato e carrega em <b>▶ Aplicar A</b>.</p>
-      <ul class="small" style="line-height:1.4">
-        <li>O <b class="purple">plano</b> \(E(1)\): \(x+y+z=0\). Os vetores neste plano <strong>não se alteram</strong>.</li>
-        <li>A <b style="color:#d99a00">reta</b> \(E(7)\), gerada por \((1,2,3)\): os vetores são <strong>esticados 7 vezes</strong>.</li>
-        <li>A esfera transforma-se num elipsoide “esticado” na direção de \(E(7)\).</li>
-        <li>Setas a dourado: vetores próprios.</li>
-      </ul>
-    </div>
-  </div>
+<section class="slide" data-id="exemplo-3x3-visualizacao" data-title="Exemplo 3×3 — visualização" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exemplo 3×3 — visualização</h2>
+<div class="cols" style="grid-template-columns:1.7fr 1fr">
+<div class="espaco3d" data-config='{"matriz":[2,1,1,2,3,2,3,3,4],"t":0,"raio":1,"altura":380,"distancia":7.5}'></div>
+<div class="small">
+<p>Roda a figura com o rato e carrega em <b>▶ Aplicar A</b>.</p>
+<ul class="small" style="line-height:1.4">
+<li>O <b class="purple">plano</b> \(E(1)\): \(x+y+z=0\). Os vetores neste plano <strong>não se alteram</strong>.</li>
+<li>A <b style="color:#d99a00">reta</b> \(E(7)\), gerada por \((1,2,3)\): os vetores são <strong>esticados 7 vezes</strong>.</li>
+<li>A esfera transforma-se num elipsoide “esticado” na direção de \(E(7)\).</li>
+<li>Setas a dourado: vetores próprios.</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Galeria de transformações do espaço</h2>
-  <div class="cols" style="grid-template-columns:1.7fr 1fr">
-    <div class="espaco3d" data-config='{"matriz":[0,-1,0,1,0,0,0,0,1],"t":0,"raio":1,"altura":360,"presets":true,"editavel":true,"distancia":6.5}'></div>
-    <div class="small">
-      <p>Antes de animar, tenta prever os espaços próprios:</p>
-      <ul class="small" style="line-height:1.4">
-        <li><b>Rotação em torno de \(z\)</b>: só o eixo de rotação é preservado (\(\lambda=1\)); os outros dois valores próprios são complexos.</li>
-        <li><b>Projeção no plano \(xy\)</b>: \(E(1)\) é o plano \(xy\) e \(E(0)=\mathcal{N}(T)\) é o eixo \(z\).</li>
-        <li><b>Cisalhamento</b>: \(m_a(1)=2\) mas \(m_g(1)=1\) → não diagonalizável.</li>
-        <li><b>Reflexão</b>: \(E(1)\) plano \(xy\), \(E(-1)\) eixo \(z\).</li>
-      </ul>
-    </div>
-  </div>
+<section class="slide" data-id="galeria-de-transformacoes-do-espaco" data-title="Galeria de transformações do espaço" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Galeria de transformações do espaço</h2>
+<div class="cols" style="grid-template-columns:1.7fr 1fr">
+<div class="espaco3d" data-config='{"matriz":[0,-1,0,1,0,0,0,0,1],"t":0,"raio":1,"altura":360,"presets":true,"editavel":true,"distancia":6.5}'></div>
+<div class="small">
+<p>Antes de animar, tenta prever os espaços próprios:</p>
+<ul class="small" style="line-height:1.4">
+<li><b>Rotação em torno de \(z\)</b>: só o eixo de rotação é preservado (\(\lambda=1\)); os outros dois valores próprios são complexos.</li>
+<li><b>Projeção no plano \(xy\)</b>: \(E(1)\) é o plano \(xy\) e \(E(0)=\mathcal{N}(T)\) é o eixo \(z\).</li>
+<li><b>Cisalhamento</b>: \(m_a(1)=2\) mas \(m_g(1)=1\) → não diagonalizável.</li>
+<li><b>Reflexão</b>: \(E(1)\) plano \(xy\), \(E(-1)\) eixo \(z\).</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Flashcards</h2>
-  <p class="tiny muted">Clica num cartão para o virar.</p>
-  <div class="flashcards">
-    <div class="flash"><div class="in"><div class="f">O que é um vetor próprio de \(T\)?</div><div class="v">Um vetor \(v\neq0\) tal que \(T(v)=\lambda v\) para algum \(\lambda\in\R\).</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Como se calculam os valores próprios de \(A\)?</div><div class="v">Resolvendo a equação característica \(\det(A-\lambda I)=0\).</div></div></div>
-    <div class="flash"><div class="in"><div class="f">O que é \(E(\lambda)\)?</div><div class="v">O espaço próprio \(E(\lambda)=\mathcal{N}(A-\lambda I)\): os vetores próprios associados a \(\lambda\) e o vetor nulo.</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(0\) é valor próprio de \(A\). O que podemos concluir?</div><div class="v">\(\mathcal{N}(A)\neq\{0\}\), logo \(\det(A)=0\) e \(A\) não é invertível. Além disso \(E(0)=\mathcal{N}(A)\).</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Qual a relação entre \(m_g(\lambda)\) e \(m_a(\lambda)\)?</div><div class="v">\(1\le m_g(\lambda)\le m_a(\lambda)\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Quando é que \(A\) \(n\times n\) é diagonalizável?</div><div class="v">Quando todos os valores próprios são reais e \(m_g(\lambda)=m_a(\lambda)\) para cada um (equivalentemente, há uma base de vetores próprios).</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Se \(A=PDP^{-1}\), o que são as colunas de \(P\) e a diagonal de \(D\)?</div><div class="v">As colunas de \(P\) são vetores próprios; a diagonal de \(D\) tem os valores próprios correspondentes, pela mesma ordem.</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(A\) \(3\times3\) tem valores próprios \(1, 2, 5\). É diagonalizável?</div><div class="v">Sim: tem \(3\) valores próprios reais distintos.</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Uma rotação de \(90^\circ\) no plano tem valores próprios reais?</div><div class="v">Não: \(\lambda^2+1=0\) não tem soluções reais. Nenhuma direção é preservada.</div></div></div>
-  </div>
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Valores e vetores próprios" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.3em 0 .5em"><span class="small muted">Clica num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+<div class="flashcards fc3" data-out="cards">
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um vetor próprio de \(T\)?</div></div><div class="fc-b"><div>Um vetor \(v\neq0\) tal que \(T(v)=\lambda v\) para algum \(\lambda\in\R\).</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calculam os valores próprios de \(A\)?</div></div><div class="fc-b"><div>Resolvendo a equação característica \(\det(A-\lambda I)=0\).</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é \(E(\lambda)\)?</div></div><div class="fc-b"><div>O espaço próprio \(E(\lambda)=\mathcal{N}(A-\lambda I)\): os vetores próprios associados a \(\lambda\) e o vetor nulo.</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(0\) é valor próprio de \(A\). O que podemos concluir?</div></div><div class="fc-b"><div>\(\mathcal{N}(A)\neq\{0\}\), logo \(\det(A)=0\) e \(A\) não é invertível. Além disso \(E(0)=\mathcal{N}(A)\).</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual a relação entre \(m_g(\lambda)\) e \(m_a(\lambda)\)?</div></div><div class="fc-b"><div>\(1\le m_g(\lambda)\le m_a(\lambda)\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(A\) \(n\times n\) é diagonalizável?</div></div><div class="fc-b"><div>Quando todos os valores próprios são reais e \(m_g(\lambda)=m_a(\lambda)\) para cada um (equivalentemente, há uma base de vetores próprios).</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se \(A=PDP^{-1}\), o que são as colunas de \(P\) e a diagonal de \(D\)?</div></div><div class="fc-b"><div>As colunas de \(P\) são vetores próprios; a diagonal de \(D\) tem os valores próprios correspondentes, pela mesma ordem.</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(A\) \(3\times3\) tem valores próprios \(1, 2, 5\). É diagonalizável?</div></div><div class="fc-b"><div>Sim: tem \(3\) valores próprios reais distintos.</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Uma rotação de \(90^\circ\) no plano tem valores próprios reais?</div></div><div class="fc-b"><div>Não: \(\lambda^2+1=0\) não tem soluções reais. Nenhuma direção é preservada.</div></div></div></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Resumo: como diagonalizar uma matriz \(A\)</h2>
-  <div class="bloco"><div class="bt">1.º passo — valores próprios</div><div class="bc small">
+<section class="slide" data-id="resumo-como-diagonalizar-uma-matriz-a" data-title="Resumo: como diagonalizar uma matriz A" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Resumo: como diagonalizar uma matriz \(A\)</h2>
+<div class="box def"><span class="k">1.º passo — valores próprios</span><div class="bc small">
     Escrever o polinómio característico \(\det(A-\lambda I)\) e resolver a equação característica \(\det(A-\lambda I)=0\). Registar \(m_a(\lambda)\) de cada raiz.
   </div></div>
-  <div class="bloco fragment"><div class="bt">2.º passo — espaços próprios</div><div class="bc small">
+<div class="box def step"><span class="k">2.º passo — espaços próprios</span><div class="bc small">
     Para cada \(\lambda\), determinar \(E(\lambda)=\mathcal{N}(A-\lambda I)\) por eliminação de Gauss e calcular \(m_g(\lambda)=\dim E(\lambda)\).
   </div></div>
-  <div class="bloco fragment"><div class="bt">3.º passo — base de vetores próprios</div><div class="bc small">
+<div class="box def step"><span class="k">3.º passo — base de vetores próprios</span><div class="bc small">
     Se todas as raízes são reais e \(m_g(\lambda)=m_a(\lambda)\) para todo o \(\lambda\), juntar as bases dos espaços próprios: são as colunas de \(P\), e \(A=PDP^{-1}\).
     Caso contrário, \(A\) não é diagonalizável.
   </div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercícios de exames anteriores</h2>
-  <div class="cols" style="gap:16px">
-    <div>
-      <div class="bloco exercicio"><div class="bt">Exame 2024/25</div><div class="bc small">
+<section class="slide" data-id="exercicios-de-exames-anteriores" data-title="Exercícios de exames anteriores" data-sec="Valores e vetores próprios">
+<div class="wrap">
+  <h2>Exercícios de exames anteriores</h2>
+<div class="cols" style="gap:16px">
+<div>
+<div class="box exr"><span class="k">Exame 2024/25</span><div class="bc small">
         \(T(x,y)=(x+y,\,x+y)\). Calcule \(T(1,1)\) e \(T(1,-1)\), justifique que são vetores próprios e indique a matriz de \(T\) na base \(\{(1,1),(1,-1)\}\).
-        <p class="center" style="margin:6px 0 0"><span class="revelar">\(T(1,1)=2(1,1),\ T(1,-1)=0\cdot(1,-1)\ \Rightarrow\ \begin{bmatrix}2&0\\0&0\end{bmatrix}\)</span></p>
-      </div></div>
-      <div class="bloco exercicio"><div class="bt">Exame 2023/24</div><div class="bc small">
+        <p class="center" style="margin:6px 0 0"><span class="revelar">\(T(1,1)=2(1,1),\ T(1,-1)=0\cdot(1,-1)\ \Rightarrow\ \begin{bmatrix}2&amp;0\\0&amp;0\end{bmatrix}\)</span></p>
+</div></div>
+<div class="box exr"><span class="k">Exame 2023/24</span><div class="bc small">
         \(T(x,y)=(2x-y,\,y)\). Determine os valores próprios, os espaços próprios e uma base de vetores próprios.
         <p class="center" style="margin:6px 0 0"><span class="revelar">\(\lambda=2,\ E(2)=\ger\{(1,0)\};\ \ \lambda=1,\ E(1)=\ger\{(1,1)\}\)</span></p>
-      </div></div>
-    </div>
-    <div>
-      <div class="bloco exercicio"><div class="bt">Exame 2022/23</div><div class="bc small">
+</div></div>
+</div>
+<div>
+<div class="box exr"><span class="k">Exame 2022/23</span><div class="bc small">
         \(T(x,y,z)=(x+y,\,y+z,\,z+x)\). Verifique se \((1,1,1)\) é vetor próprio, encontre todos os valores próprios e diga se \(T\) é diagonalizável.
         <p class="center" style="margin:6px 0 0"><span class="revelar">\(\det(A-\lambda I)=(1-\lambda)^3+1=-(\lambda-2)(\lambda^2-\lambda+1)\): só \(\lambda=2\) é real, \(E(2)=\ger\{(1,1,1)\}\). Não é diagonalizável.</span></p>
-      </div></div>
-      <div class="bloco exercicio"><div class="bt">Ficha — valores e vetores próprios</div><div class="bc small">
+</div></div>
+<div class="box exr"><span class="k">Ficha — valores e vetores próprios</span><div class="bc small">
         \(A\) é \(6\times6\) com polinómio característico \(\lambda^2(\lambda-1)(\lambda-2)^3\). Quais os valores próprios e as possíveis dimensões dos espaços próprios?
-        <p class="center" style="margin:6px 0 0"><span class="revelar">\(m_a(0)=2,\ m_a(1)=1,\ m_a(2)=3\);&nbsp; \(\dim E(0)\in\{1,2\},\ \dim E(1)=1,\ \dim E(2)\in\{1,2,3\}\)</span></p>
-      </div></div>
-    </div>
-  </div>
+        <p class="center" style="margin:6px 0 0"><span class="revelar">\(m_a(0)=2,\ m_a(1)=1,\ m_a(2)=3\);  \(\dim E(0)\in\{1,2\},\ \dim E(1)=1,\ \dim E(2)\in\{1,2,3\}\)</span></p>
+</div></div>
+</div>
+</div>
+</div>
 </section>
 
-</div></div>
+</main>
 
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="../../assets/js/katex-config.js"></script>
+<nav class="bottombar" aria-label="Navegação">
+  <div class="bb-in">
+    <button class="nbtn round" id="bPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nbtn round" id="bNext" aria-label="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    <span class="sp"></span>
+    <a class="nbtn" href="../../" aria-label="Página inicial"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="lb">Início</span></a>
+    <button class="nbtn" id="bIdx" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lb">Índice</span></button>
+    <button class="nbtn" id="bStudy" aria-pressed="false" aria-label="Modo estudo: mostrar todos os passos"><svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span class="lb">Modo estudo</span></button>
+    <button class="nbtn" id="bFs" aria-label="Ecrã inteiro"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span class="lb">Ecrã inteiro</span></button>
+  </div>
+</nav>
+
+<div class="idx" id="idx" hidden><div class="idx-in" role="dialog" aria-label="Índice"><div style="display:flex;align-items:center;justify-content:space-between;gap:1em"><h3>Índice</h3><button class="btn" id="idxClose">Fechar</button></div><div id="idxList"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="blank" id="blank" hidden></div>
+
+<script>
+/* Capa do Tema 6: a grelha deformada por A = [[3,1],[-2,0]]; primeiro e₁ e e₂, depois os vetores
+ * sobre as retas próprias E(1) e E(2), que não mudam de direção. */
+window.SLIDE_WIDGETS = Object.assign(window.SLIDE_WIDGETS || {}, { capa: { init(s) {
+  const svg = s.querySelector('svg.cv'), cap = s.querySelector('[data-out=cap]'); if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg', R = 3.7, X = x => 200 + x / R * 190, Y = y => 200 - y / R * 190;
+  const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const A = [[3, 1], [-2, 0]];
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  const ease = q => q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+  const M = t => [[1 - t + t * A[0][0], t * A[0][1]], [t * A[1][0], 1 - t + t * A[1][1]]];
+  const ap = (m, v) => [m[0][0] * v[0] + m[0][1] * v[1], m[1][0] * v[0] + m[1][1] * v[1]];
+  // grelha fixa e eixos
+  for (let k = -3; k <= 3; k++) { if (!k) continue;
+    el('line', { x1: X(k), y1: Y(-R), x2: X(k), y2: Y(R), style: 'stroke:var(--grid);stroke-width:1' });
+    el('line', { x1: X(-R), y1: Y(k), x2: X(R), y2: Y(k), style: 'stroke:var(--grid);stroke-width:1' }); }
+  el('line', { x1: X(-R), y1: Y(0), x2: X(R), y2: Y(0), style: 'stroke:var(--muted);stroke-width:1;opacity:.5' });
+  el('line', { x1: X(0), y1: Y(-R), x2: X(0), y2: Y(R), style: 'stroke:var(--muted);stroke-width:1;opacity:.5' });
+  const gT = el('g', {}), gE = el('g', {}), gV = el('g', {});
+  // retas próprias: E(1) = L{(1,−2)}, E(2) = L{(1,−1)}
+  const line = (u, st) => { const L = 9; el('line', { x1: X(-L * u[0]), y1: Y(-L * u[1]), x2: X(L * u[0]), y2: Y(L * u[1]), style: st }, gE); };
+  line([1, -2], 'stroke:var(--green);stroke-width:2;stroke-dasharray:7 6');
+  line([1, -1], 'stroke:var(--purple);stroke-width:2;stroke-dasharray:7 6');
+  const lab = (x, y, t, c) => { const e = el('text', { x: X(x), y: Y(y), style: 'font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-size:16px;fill:' + c }, gE); e.textContent = t; };
+  lab(-1.75, 3.25, 'E(1)', 'var(--green)'); lab(-3.55, 2.85, 'E(2)', 'var(--purple)');
+  // setas
+  function arrow(col) { const g = el('g', {}, gV), l = el('line', { style: 'stroke:' + col + ';stroke-width:3.2;stroke-linecap:round' }, g), h = el('path', { d: 'M0 0 L-12 -6 L-12 6Z', style: 'fill:' + col }, g), t = el('text', { style: 'font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-size:16px;fill:' + col }, g);
+    return { g, set(v, txt) { const x = X(v[0]), y = Y(v[1]), L = Math.hypot(x - 200, y - 200); g.style.display = L < 3 ? 'none' : ''; const ux = (x - 200) / L, uy = (y - 200) / L;
+      l.setAttribute('x1', 200); l.setAttribute('y1', 200); l.setAttribute('x2', x - ux * 9); l.setAttribute('y2', y - uy * 9);
+      h.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (Math.atan2(uy, ux) * 180 / Math.PI).toFixed(1) + ')');
+      t.textContent = txt || ''; t.setAttribute('x', x + ux * 14 - 8); t.setAttribute('y', y + uy * 14 + 5); } }; }
+  const a1 = arrow('var(--accent)'), a2 = arrow('var(--teal)'), b1 = arrow('var(--green)'), b2 = arrow('var(--purple)');
+  function grid(m) { gT.innerHTML = ''; for (let k = -4; k <= 4; k++) {
+    [[[k, -5], [k, 5]], [[-5, k], [5, k]]].forEach(([p, q]) => { const P = ap(m, p), Q = ap(m, q);
+      el('line', { x1: X(P[0]), y1: Y(P[1]), x2: X(Q[0]), y2: Y(Q[1]), style: 'stroke:var(--teal);stroke-width:' + (k ? 1 : 1.6) + ';opacity:' + (k ? .3 : .7) }, gT); }); } }
+  const CAP = ['A deforma o plano: e₁ e e₂ vão parar a Ae₁ e Ae₂ e mudam de direção.', 'Os vetores sobre as retas tracejadas não mudam de direção: Av = v e Aw = 2w.'];
+  let said = -1; const say = i => { if (i !== said && cap) { cap.textContent = CAP[i]; said = i; } };
+  const u = [.7, -1.4], w = [.9, -.9];
+  function frame(ms) {
+    const T = ms % 10400, ph = T < 5200 ? 0 : 1, q = T % 5200, t = q < 600 ? 0 : q < 2800 ? ease((q - 600) / 2200) : 1;
+    const m = M(t); grid(m); say(ph);
+    gE.style.opacity = ph ? 1 : 0;
+    a1.g.style.opacity = a2.g.style.opacity = ph ? 0 : 1; b1.g.style.opacity = b2.g.style.opacity = ph ? 1 : 0;
+    if (!ph) { a1.set(ap(m, [1, 0]), t > .5 ? 'Ae₁' : 'e₁'); a2.set(ap(m, [0, 1]), t > .5 ? 'Ae₂' : 'e₂'); }
+    else { b1.set(ap(m, u), t > .5 ? 'Av' : 'v'); b2.set(ap(m, w), t > .5 ? 'Aw' : 'w'); }
+  }
+  let raf = 0, t0 = 0; const loop = now => { frame(now - t0); raf = requestAnimationFrame(loop); };
+  if (RM) { frame(8000); return; }
+  s._enter = () => { cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(loop); };
+  s._leave = () => cancelAnimationFrame(raf);
+  frame(0);
+} } });
+</script>
+<script src="../../assets/js/slides.js"></script>
 <script src="../../assets/js/plano2d.js"></script>
-<script src="../../assets/js/interativos.js"></script>
+<script src="../../assets/js/gerador-vp.js"></script>
 <script src="../../assets/js/diagonalizacao.js"></script>
 <script type="module" src="../../assets/js/espaco3d.js"></script>
-<script>
-  Reveal.initialize({
-    width: 1280, height: 720, margin: 0.03,
-    center: false, hash: true, slideNumber: 'c/t',
-    transition: 'slide', transitionSpeed: 'fast',
-    pdfSeparateFragments: false
-  });
-</script>
 </body>
 </html>

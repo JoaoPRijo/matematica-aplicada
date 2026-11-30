@@ -95,12 +95,12 @@
       // desenho SVG
       const yA = (i) => 60 + i * (180 / Math.max(nA - 1, 1)) * (nA === 3 ? 0.9 : 0.8) + (nA === 3 ? 20 : 10);
       const yB = (j) => 60 + j * (180 / Math.max(nB - 1, 1)) * (nB === 3 ? 0.9 : 0.8) + (nB === 3 ? 20 : 10);
-      let svg = `<svg viewBox="0 0 440 290" style="width:100%"><defs><marker id="ds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#003e74"/></marker></defs>
-        <ellipse cx="95" cy="150" rx="60" ry="115" fill="#f4f6f9" stroke="#333" stroke-width="2"/><ellipse cx="345" cy="150" rx="60" ry="115" fill="#f4f6f9" stroke="#333" stroke-width="2"/>
+      let svg = `<svg viewBox="0 0 440 290" style="width:100%"><defs><marker id="ds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/></marker></defs>
+        <ellipse cx="95" cy="150" rx="60" ry="115" style="fill:var(--soft);stroke:var(--ink)" stroke-width="2"/><ellipse cx="345" cy="150" rx="60" ry="115" style="fill:var(--soft);stroke:var(--ink)" stroke-width="2"/>
         <text x="85" y="26" font-size="22" font-style="italic">A</text><text x="335" y="26" font-size="22" font-style="italic">B</text>`;
-      A.forEach((t, i) => { svg += `<circle cx="95" cy="${yA(i)}" r="4" fill="#333"/><text x="68" y="${yA(i) + 6}" font-size="18">${t}</text>`; });
-      B.forEach((t, j) => { svg += `<circle cx="345" cy="${yB(j)}" r="4" fill="#333"/><text x="362" y="${yB(j) + 6}" font-size="18" font-style="italic">${t}</text>`; });
-      setas.forEach(([i, j]) => { const y1 = yA(i), y2 = yB(j), my = (y1 + y2) / 2 - 18; svg += `<path d="M101,${y1} Q220,${my} 338,${y2}" fill="none" stroke="#003e74" stroke-width="2" marker-end="url(#ds)"/>`; });
+      A.forEach((t, i) => { svg += `<circle cx="95" cy="${yA(i)}" r="4" style="fill:var(--ink)"/><text style="fill:var(--ink)" x="68" y="${yA(i) + 6}" font-size="18">${t}</text>`; });
+      B.forEach((t, j) => { svg += `<circle cx="345" cy="${yB(j)}" r="4" style="fill:var(--ink)"/><text style="fill:var(--ink)" x="362" y="${yB(j) + 6}" font-size="18" font-style="italic">${t}</text>`; });
+      setas.forEach(([i, j]) => { const y1 = yA(i), y2 = yB(j), my = (y1 + y2) / 2 - 18; svg += `<path d="M101,${y1} Q220,${my} 338,${y2}" fill="none" style="stroke:var(--blue)" stroke-width="2" marker-end="url(#ds)"/>`; });
       fig.innerHTML = svg + '</svg>';
       const porque = !eFuncao ? (saidas.some(n => n === 0) ? `o elemento ${A[saidas.indexOf(0)]} não tem imagem.` : `o elemento ${A[saidas.findIndex(n => n > 1)]} tem duas imagens.`) : '';
       escolha(box, '<b>1.</b> Este diagrama representa uma função de \\(A\\) em \\(B\\)?', ['Sim', 'Não'], eFuncao ? 0 : 1, (b) => {

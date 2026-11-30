@@ -12,7 +12,10 @@
  * As expressões são JavaScript com sin, cos, tan, arcsin, arccos, arctan, exp, ln, sqrt, abs, pi, e.
  */
 (function () {
-  const COR = { azul: '#003e74', verde: '#007660', laranja: '#cc5c00', roxo: '#683a8c', teal: '#007896', cinza: '#5a5a5a', vermelho: '#c0182b', ouro: '#d99a00' };
+  const CV = (n, d) => { try { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d; } catch (e) { return d; } };
+  const FONTE = '"IBM Plex Sans", system-ui, sans-serif';
+  const MAPA = { azul: '--blue', verde: '--green', laranja: '--accent', roxo: '--purple', teal: '--teal', cinza: '--muted', vermelho: '--red', ouro: '--gold' };
+  const COR = new Proxy({}, { get: (_, k) => (k in MAPA ? CV(MAPA[k], '#1F4E8C') : undefined) });
   const cor = (c) => COR[c] || c || COR.azul;
   const ease = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 
@@ -113,16 +116,16 @@
     /* ---------- desenho ---------- */
     eixos() {
       const c = this.ctx, [a, b, cc, d] = this.jan, W = this.W, H = this.H;
-      c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+      c.fillStyle = CV('--surface', '#fff'); c.fillRect(0, 0, W, H);
       const pi = this.cfg.eixoX === 'pi';
       const passoX = pi ? Math.PI / 2 : this.passo(b - a), passoY = this.passo(d - cc);
-      c.lineWidth = 1; c.strokeStyle = '#eceff3';
+      c.lineWidth = 1; c.strokeStyle = CV('--grid', '#eceff3');
       for (let x = Math.ceil(a / passoX) * passoX; x <= b; x += passoX) { const [X] = this.px(x, 0); c.beginPath(); c.moveTo(X, 0); c.lineTo(X, H); c.stroke(); }
       for (let y = Math.ceil(cc / passoY) * passoY; y <= d; y += passoY) { const [, Y] = this.px(0, y); c.beginPath(); c.moveTo(0, Y); c.lineTo(W, Y); c.stroke(); }
-      c.strokeStyle = '#9aa3ad'; c.lineWidth = 1.3;
+      c.strokeStyle = CV('--axis', '#9aa3ad'); c.lineWidth = 1.3;
       const [X0, Y0] = this.px(0, 0);
       c.beginPath(); c.moveTo(0, Y0); c.lineTo(W, Y0); c.moveTo(X0, 0); c.lineTo(X0, H); c.stroke();
-      c.fillStyle = '#6b7480'; c.font = '13px "Source Sans 3", Arial, sans-serif';
+      c.fillStyle = CV('--muted', '#6b7480'); c.font = '13px ' + FONTE;
       const yl = Math.min(Math.max(Y0 + 15, 14), H - 4), xl = Math.min(Math.max(X0 + 4, 2), W - 30);
       for (let x = Math.ceil(a / passoX) * passoX; x <= b; x += passoX) {
         if (Math.abs(x) < 1e-9) continue; const [X] = this.px(x, 0);
@@ -172,17 +175,17 @@
     ponto(x, y, opts = {}) {
       const c = this.ctx, [X, Y] = this.px(x, y);
       c.save(); c.beginPath(); c.arc(X, Y, opts.r || 5, 0, 2 * Math.PI);
-      if (opts.aberto) { c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = cor(opts.cor); c.stroke(); }
+      if (opts.aberto) { c.fillStyle = CV('--surface', '#fff'); c.fill(); c.lineWidth = 2; c.strokeStyle = cor(opts.cor); c.stroke(); }
       else { c.fillStyle = cor(opts.cor); c.fill(); }
       c.restore();
     }
     texto(t, x, y, opts = {}) {
       const c = this.ctx, [X, Y] = this.px(x, y);
-      c.save(); c.fillStyle = cor(opts.cor); c.font = opts.font || 'italic 600 17px "Times New Roman", serif';
+      c.save(); c.fillStyle = cor(opts.cor); c.font = opts.font || 'italic 600 17px "STIX Two Text", "Times New Roman", serif';
       const w = c.measureText(t).width;
       let Xd = X + (opts.dx ?? 6), Yd = Y + (opts.dy ?? -6);
       Xd = Math.min(Math.max(Xd, 2), this.W - w - 2); Yd = Math.min(Math.max(Yd, 16), this.H - 4);
-      if (opts.fundo) { c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(Xd - 2, Yd - 15, w + 4, 19); c.fillStyle = cor(opts.cor); }
+      if (opts.fundo) { c.fillStyle = CV('--surface', '#fff'); c.globalAlpha = .85; c.fillRect(Xd - 2, Yd - 15, w + 4, 19); c.globalAlpha = 1; c.fillStyle = cor(opts.cor); }
       c.fillText(t, Xd, Yd); c.restore();
     }
     sombra(f, de, ate, corF) { // região entre o gráfico e o eixo
@@ -249,7 +252,7 @@
       this.desenha = () => {
         const I = this.inv, f = compila(I.f), [d0, d1] = I.d, t = this.t;
         this.retaInf(1, 0, { cor: 'cinza', dash: [6, 5] });
-        this.texto('y = x', this.jan[1] - 0.9, this.jan[1] - 0.9, { cor: 'cinza', font: '14px "Source Sans 3", Arial' });
+        this.texto('y = x', this.jan[1] - 0.9, this.jan[1] - 0.9, { cor: 'cinza', font: '14px "IBM Plex Sans", system-ui, sans-serif' });
         if (t < 0.02) this.curva(f, { cor: 'cinza', alpha: 0.4, lw: 2 });          // função completa
         // restrição do domínio a sombreado
         const [X0] = this.px(d0, 0), [X1] = this.px(d1, 0);
@@ -259,11 +262,11 @@
         this.param((s) => lerp(s)[0], (s) => lerp(s)[1], d0, d1, { cor: t > 0.98 ? 'verde' : 'azul', lw: 3.2 });
         const fmt = (x) => I.nome === 'exp' ? num(x, 2) : piTxt(x);
         if (t < 0.02) {
-          this.texto(`${I.nome} restrito a [${fmt(d0)}, ${fmt(d1)}]`, d1, f(d1), { cor: 'azul', font: '600 15px "Source Sans 3", Arial', fundo: true });
+          this.texto(`${I.nome} restrito a [${fmt(d0)}, ${fmt(d1)}]`, d1, f(d1), { cor: 'azul', font: '600 15px "IBM Plex Sans", system-ui, sans-serif', fundo: true });
           this.info.innerHTML = `A função completa não é injetiva${I.nome === 'exp' ? ' (aqui é: eˣ já é injetiva)' : ''}. Restringimos o domínio a <b>[${fmt(d0)}, ${fmt(d1)}]</b>, onde é injetiva, e invertemos.`;
         } else if (t > 0.98) {
           const [a, b] = [f(d0), f(d1)];
-          this.texto(I.inv, (f(d1) + f(d0)) / 2 + 0.4, d1 * 0.6, { cor: 'verde', font: '600 17px "Source Sans 3", Arial', fundo: true });
+          this.texto(I.inv, (f(d1) + f(d0)) / 2 + 0.4, d1 * 0.6, { cor: 'verde', font: '600 17px "IBM Plex Sans", system-ui, sans-serif', fundo: true });
           this.info.innerHTML = `<b class="green">${I.inv}</b>: domínio = contradomínio de ${I.nome} restrito, contradomínio = [${fmt(d0)}, ${fmt(d1)}]. O gráfico é o simétrico em relação à reta y = x.`;
         } else this.info.innerHTML = 'Cada ponto (x, y) do gráfico passa para (y, x): simetria em relação à reta y = x.';
       };
@@ -281,8 +284,8 @@
         const m = (fb - fa) / h, dm = (f(a + 1e-5) - f(a - 1e-5)) / 2e-5;
         this.curva(f, { cor: 'azul', lw: 3 });
         this.retaInf(m, fa - m * a, { cor: h < 0.02 ? 'verde' : 'laranja', lw: 2.2 });
-        if (h >= 0.02) { this.reta(a, fa, a + h, fa, { cor: 'cinza', dash: [4, 4] }); this.reta(a + h, fa, a + h, fb, { cor: 'cinza', dash: [4, 4] }); this.ponto(a + h, fb, { cor: 'laranja' }); this.texto('a+h', a + h, this.jan[2], { cor: 'laranja', font: '14px "Source Sans 3", Arial', dy: -4 }); }
-        this.ponto(a, fa, { cor: 'azul' }); this.texto('a', a, this.jan[2], { cor: 'azul', font: '14px "Source Sans 3", Arial', dy: -4 });
+        if (h >= 0.02) { this.reta(a, fa, a + h, fa, { cor: 'cinza', dash: [4, 4] }); this.reta(a + h, fa, a + h, fb, { cor: 'cinza', dash: [4, 4] }); this.ponto(a + h, fb, { cor: 'laranja' }); this.texto('a+h', a + h, this.jan[2], { cor: 'laranja', font: '14px "IBM Plex Sans", system-ui, sans-serif', dy: -4 }); }
+        this.ponto(a, fa, { cor: 'azul' }); this.texto('a', a, this.jan[2], { cor: 'azul', font: '14px "IBM Plex Sans", system-ui, sans-serif', dy: -4 });
         this.info.innerHTML = h < 0.02
           ? `<b class="green">Reta tangente</b> em a = ${num(a, 2)}: declive f′(a) = ${num(dm, 3)}`
           : `Declive da secante: <b>[f(a+h) − f(a)]/h</b> = [${num(fb, 3)} − ${num(fa, 3)}]/${num(h, 2)} = <b class="orange">${num(m, 3)}</b> &nbsp; (arrasta para mudar a)`;
@@ -349,7 +352,7 @@
           marcas.forEach(x => this.ponto(x, f(x), { cor: this.ver.mono ? 'azul' : 'roxo', r: 5.5 }));
           this.info.innerHTML = this.ver.mono
             ? `<span class="green">■ f′ &gt; 0: crescente</span> &nbsp; <span class="red">■ f′ &lt; 0: decrescente</span> &nbsp; ● extremos: x ≈ ${marcas.map(x => num(x, 2)).join('; ') || '—'}`
-            : `<span style="color:#007896">■ f″ &gt; 0: concavidade para cima</span> &nbsp; <span style="color:#d99a00">■ f″ &lt; 0: para baixo</span> &nbsp; ● inflexão: x ≈ ${marcas.map(x => num(x, 2)).join('; ') || '—'}`;
+            : `<span style="color:var(--teal)">■ f″ &gt; 0: concavidade para cima</span> &nbsp; <span style="color:var(--gold)">■ f″ &lt; 0: para baixo</span> &nbsp; ● inflexão: x ≈ ${marcas.map(x => num(x, 2)).join('; ') || '—'}`;
         } else { this.curva(f, { cor: 'azul', lw: 3 }); this.info.innerHTML = ''; }
       };
     }
@@ -361,8 +364,8 @@
       if (c.assintotas) { const b = this.botao('Assíntotas', (bb) => { this.verAss = !this.verAss; bb.classList.toggle('on', this.verAss); }); if (this.verAss) b.classList.add('on'); }
       this.desenha = () => {
         if (c.assintotas && this.verAss) c.assintotas.forEach(a => {
-          if (a.x != null) { this.vertical(a.x, { cor: 'vermelho', dash: [7, 5], lw: 1.8 }); this.texto(a.rotulo || `x = ${num(a.x)}`, a.x, this.jan[3], { cor: 'vermelho', font: '600 14px "Source Sans 3", Arial', dy: 18, fundo: true }); }
-          else { this.retaInf(a.m || 0, a.b || 0, { cor: 'vermelho', dash: [7, 5], lw: 1.8 }); const xl = this.jan[0] + 0.3; this.texto(a.rotulo || '', xl, (a.m || 0) * xl + (a.b || 0), { cor: 'vermelho', font: '600 14px "Source Sans 3", Arial', fundo: true }); }
+          if (a.x != null) { this.vertical(a.x, { cor: 'vermelho', dash: [7, 5], lw: 1.8 }); this.texto(a.rotulo || `x = ${num(a.x)}`, a.x, this.jan[3], { cor: 'vermelho', font: '600 14px "IBM Plex Sans", system-ui, sans-serif', dy: 18, fundo: true }); }
+          else { this.retaInf(a.m || 0, a.b || 0, { cor: 'vermelho', dash: [7, 5], lw: 1.8 }); const xl = this.jan[0] + 0.3; this.texto(a.rotulo || '', xl, (a.m || 0) * xl + (a.b || 0), { cor: 'vermelho', font: '600 14px "IBM Plex Sans", system-ui, sans-serif', fundo: true }); }
         });
         fs.forEach(o => { this.curva(o.fn, { cor: o.cor, lw: o.lw || 3, dash: o.dash, de: o.de, ate: o.ate }); if (o.rotulo) this.texto(o.rotulo, o.rx, o.fn(o.rx), { cor: o.cor, fundo: true }); });
         (c.pontos || []).forEach(p => this.ponto(p.x, p.y, { cor: p.cor, aberto: p.aberto }));

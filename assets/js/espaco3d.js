@@ -9,6 +9,9 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const CV = (n, d) => { try { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d; } catch (e) { return d; } };
+const CA = (n, a, d) => { let h = CV(n, d).replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join('');
+    return 'rgba(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16) + ',' + a + ')'; };
 
 const PRESETS3D = {
   'Exemplo da aula': [2, 1, 1, 2, 3, 2, 3, 3, 4],
@@ -106,10 +109,10 @@ class Espaco3D {
     el.classList.add('widget');
     el.setAttribute('data-prevent-swipe', '');
     const box = document.createElement('div');
-    box.style.cssText = `position:relative;width:100%;height:${cfg.altura || 430}px;border-radius:4px;overflow:hidden;background:#fff`;
+    box.style.cssText = `position:relative;width:100%;height:min(${cfg.altura || 430}px,36vh);border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line)`;
     el.appendChild(box); this.box = box;
 
-    const W = box.clientWidth || 700, H = cfg.altura || 430;
+    const W = box.clientWidth || 700, H = box.clientHeight || cfg.altura || 430;
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.max(2, window.devicePixelRatio || 1));
     renderer.setSize(W, H, false);
@@ -117,7 +120,7 @@ class Espaco3D {
     box.appendChild(renderer.domElement);
     this.renderer = renderer;
 
-    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff); this.scene = scene;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(CV('--surface', '#ffffff')); this.scene = scene;
     const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
     const d = cfg.distancia || 9; cam.position.set(d * 0.75, d * 0.55, d * 0.9); cam.up.set(0, 0, 1); // z para cima
     this.cam = cam;
@@ -129,13 +132,13 @@ class Espaco3D {
 
     // eixos
     const eixos = new THREE.Group();
-    const cores = [0x007660, 0xc0182b, 0x003e74];
+    const cores = [CV('--green', '#1F7A4D'), CV('--red', '#B3261E'), CV('--blue', '#1F4E8C')];
     [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((e, i) => {
       const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...e).multiplyScalar(-4), new THREE.Vector3(...e).multiplyScalar(4)]);
-      eixos.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x9aa3ad })));
+      eixos.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: CV('--axis', '#9aa3ad') })));
       const s = this.textoSprite(['x', 'y', 'z'][i], cores[i]); s.position.set(...e.map(x => x * 4.35)); eixos.add(s);
     });
-    const grid = new THREE.GridHelper(8, 8, 0xd5dae1, 0xeceff3); grid.rotation.x = Math.PI / 2; eixos.add(grid);
+    const grid = new THREE.GridHelper(8, 8, CV('--line', '#d5dae1'), CV('--grid', '#eceff3')); grid.rotation.x = Math.PI / 2; eixos.add(grid);
     scene.add(eixos);
 
     // vetores na esfera (setas)
@@ -158,8 +161,8 @@ class Espaco3D {
     // esfera -> elipsoide (malha)
     const sg = new THREE.SphereGeometry(this.r, 32, 20);
     this.esfBase = sg.attributes.position.array.slice();
-    this.esfera = new THREE.Mesh(sg, new THREE.MeshPhongMaterial({ color: 0x007896, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }));
-    this.esferaW = new THREE.LineSegments(new THREE.WireframeGeometry(sg), new THREE.LineBasicMaterial({ color: 0x007896, transparent: true, opacity: 0.18 }));
+    this.esfera = new THREE.Mesh(sg, new THREE.MeshPhongMaterial({ color: CV('--teal', '#0B6F7E'), transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }));
+    this.esferaW = new THREE.LineSegments(new THREE.WireframeGeometry(sg), new THREE.LineBasicMaterial({ color: CV('--teal', '#0B6F7E'), transparent: true, opacity: 0.18 }));
     scene.add(this.esfera); scene.add(this.esferaW);
 
     this.grupoProprio = new THREE.Group(); scene.add(this.grupoProprio);
@@ -203,7 +206,7 @@ class Espaco3D {
 
   textoSprite(txt, cor) {
     const c = document.createElement('canvas'); c.width = 128; c.height = 128;
-    const g = c.getContext('2d'); g.font = 'italic bold 84px "Times New Roman", serif'; g.fillStyle = '#' + cor.toString(16).padStart(6, '0');
+    const g = c.getContext('2d'); g.font = 'italic bold 84px "Times New Roman", serif'; g.fillStyle = typeof cor === 'string' ? cor : '#' + cor.toString(16).padStart(6, '0');
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 64);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
     s.scale.set(0.45, 0.45, 1); return s;
@@ -232,8 +235,8 @@ class Espaco3D {
       }
     }
     while (this.setas.length < this.dirs.length) this.setas.push(this.criarSeta());
-    const cores = [0x683a8c, 0xd99a00, 0x007660];
-    const corCss = ['#683a8c', '#d99a00', '#007660'];
+    const cores = [CV('--purple', '#6B3FA0'), CV('--gold', '#A86B00'), CV('--green', '#1F7A4D')];
+    const corCss = cores;
     const linhas = [];
     this.ep.grupos.forEach((g, i) => {
       const cor = cores[i % 3];
@@ -277,7 +280,7 @@ class Espaco3D {
       a.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), w.clone().normalize());
       const { h, p, mat } = a.userData, hc = Math.min(0.2, L * 0.4), rs = prop ? 0.028 : 0.016;
       h.scale.set(rs, L - hc, rs); p.scale.set(rs * 3.2, hc, rs * 3.2); p.position.set(0, L, 0);
-      const cor = prop ? 0xd99a00 : new THREE.Color().setHSL(((Math.atan2(u.y, u.x) / (2 * Math.PI) + 1) % 1), 0.5, 0.42 + 0.15 * u.z).getHex();
+      const cor = prop ? CV('--gold', '#A86B00') : new THREE.Color().setHSL(((Math.atan2(u.y, u.x) / (2 * Math.PI) + 1) % 1), 0.5, 0.42 + 0.15 * u.z).getHex();
       mat.color.set(cor);
     });
     const pos = this.esfera.geometry.attributes.position, b = this.esfBase;
@@ -295,7 +298,7 @@ class Espaco3D {
     const step = (now) => {
       requestAnimationFrame(step);
       const sec = this.el.closest('section');
-      if (sec && !sec.classList.contains('present')) return; // só desenha no slide atual
+      if (sec && !(sec.classList.contains('present') || sec.classList.contains('active'))) return; // só desenha no slide atual
       if (this.box.clientWidth && Math.abs(this.renderer.domElement.width / this.renderer.getPixelRatio() - this.box.clientWidth) > 2) this.resize();
       if (this.anim) {
         const { t0, from } = this.anim, dur = 2400 * (1 - from), x = Math.min(1, (now - t0) / dur);

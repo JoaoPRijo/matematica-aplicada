@@ -1,40 +1,10 @@
-/* Mecanismos didáticos simples: flashcards, perguntas de escolha múltipla, "revelar ao clicar"
- * e o gerador de perguntas "Será vetor próprio?". Sem dependências (usa KaTeX se existir).
- *
- *  <div class="flash"><div class="in"><div class="f">Pergunta</div><div class="v">Resposta</div></div></div>
- *  <div class="quiz" data-certo="1" data-explica="..."> <div class="q">..</div>
- *     <div class="opts"><div class="opt">A</div><div class="opt">B</div>...</div><div class="fb"></div></div>
- *  <span class="revelar">conteúdo escondido</span>
- */
+/* Gerador "Será vetor próprio?": <div class="gerador-vp" data-n="2"></div> (n = 2 ou 3). */
 (function () {
   function tex(el) {
     if (window.renderMathInElement) renderMathInElement(el, window.KATEX_OPTS || {});
   }
 
-  function init() {
-    document.querySelectorAll('.flash').forEach(f => {
-      f.querySelectorAll('.f, .v').forEach(face => { const d = document.createElement('div'); while (face.firstChild) d.appendChild(face.firstChild); face.appendChild(d); });
-      f.addEventListener('click', () => f.classList.toggle('virado'));
-    });
-
-    document.querySelectorAll('.quiz').forEach(q => {
-      const certo = parseInt(q.dataset.certo, 10);
-      const opts = [...q.querySelectorAll('.opt')], fb = q.querySelector('.fb');
-      opts.forEach((o, i) => o.addEventListener('click', () => {
-        if (i === certo) {
-          o.classList.add('certo');
-          if (fb) { fb.innerHTML = '<b class="green">Certo!</b> ' + (q.dataset.explica || ''); tex(fb); }
-        } else {
-          o.classList.add('errado');
-          if (fb) fb.innerHTML = '<b class="red">Não.</b> Tenta outra vez.';
-        }
-      }));
-    });
-
-    document.querySelectorAll('.revelar').forEach(r => r.addEventListener('click', () => r.classList.toggle('visto')));
-
-    document.querySelectorAll('.gerador-vp').forEach(geradorVP);
-  }
+  function init() { document.querySelectorAll('.gerador-vp').forEach(geradorVP); }
 
   /* Gerador: dá uma matriz n×n (n = 2 ou 3, atributo data-n) com valores próprios inteiros e um vetor;
    * os alunos decidem se é vetor próprio. A = P D P^{-1}, com P inteira de determinante 1. */

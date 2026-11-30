@@ -3,7 +3,10 @@
  * Arrasta o ponto P no círculo (cola-se aos ângulos notáveis) ou carrega em ▶.
  */
 (function () {
-  const C = { azul: '#003e74', verde: '#007660', vermelho: '#c0182b', roxo: '#683a8c', cinza: '#9aa3ad', laranja: '#cc5c00' };
+  const CV = (n, d) => { try { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d; } catch (e) { return d; } };
+  const FONTE = '"IBM Plex Sans", system-ui, sans-serif';
+  const MAPA = { azul: '--blue', verde: '--green', vermelho: '--red', roxo: '--purple', cinza: '--axis', laranja: '--accent' };
+  const C = new Proxy({}, { get: (_, k) => (k in MAPA ? CV(MAPA[k], '#1F4E8C') : undefined) });
   const NOT = []; for (let k = 0; k <= 24; k++) NOT.push(k * Math.PI / 12);
   const NOTAVEIS = [0, 1, 2, 3, 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24].map(k => k * Math.PI / 12); // múltiplos de π/6 e π/4
   function piTxt(x) {
@@ -58,15 +61,15 @@
     }
     gp(t, y) { return [this.gx0 + t / (2 * Math.PI) * (this.gx1 - this.gx0), this.cy - y * this.R]; }
     linha(x1, y1, x2, y2, cor, lw = 2, dash = null) { const c = this.c; c.save(); c.strokeStyle = cor; c.lineWidth = lw; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
-    txt(t, x, y, cor, font = '600 15px "Source Sans 3", Arial') { const c = this.c; c.save(); c.fillStyle = cor; c.font = font; c.fillText(t, x, y); c.restore(); }
+    txt(t, x, y, cor, font = '600 15px "IBM Plex Sans", system-ui, sans-serif') { const c = this.c; c.save(); c.fillStyle = cor; c.font = font; c.fillText(t, x, y); c.restore(); }
     draw() {
       const c = this.c, { W, H, R, cx, cy } = this, th = this.th;
-      c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+      c.fillStyle = CV('--surface', '#fff'); c.fillRect(0, 0, W, H);
       // eixos do círculo
       this.linha(cx - R - 20, cy, cx + R + 20, cy, C.cinza, 1.2); this.linha(cx, cy - R - 20, cx, cy + R + 20, C.cinza, 1.2);
-      c.save(); c.strokeStyle = '#333'; c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke(); c.restore();
+      c.save(); c.strokeStyle = CV('--ink', '#333'); c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke(); c.restore();
       // marcas dos ângulos notáveis
-      NOTAVEIS.forEach(a => { const x = cx + R * Math.cos(a), y = cy - R * Math.sin(a); c.fillStyle = '#c9d2df'; c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); });
+      NOTAVEIS.forEach(a => { const x = cx + R * Math.cos(a), y = cy - R * Math.sin(a); c.fillStyle = CV('--axis', '#c9d2df'); c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); });
       const px = cx + R * Math.cos(th), py = cy - R * Math.sin(th);
       // arco do ângulo
       c.save(); c.strokeStyle = C.azul; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 26, 0, -th, true); c.stroke(); c.restore();
@@ -75,18 +78,18 @@
       if (this.ver.has('sin')) { this.linha(px, cy, px, py, C.vermelho, 5); }
       if (this.ver.has('tan') && Math.abs(Math.cos(th)) > 0.02) {
         const t = Math.tan(th), ty = cy - R * t;
-        this.linha(cx + R, cy - R * 2.2, cx + R, cy + R * 2.2, '#bbb', 1);
+        this.linha(cx + R, cy - R * 2.2, cx + R, cy + R * 2.2, CV('--axis', '#bbb'), 1);
         if (Math.abs(t) < 2.3) { this.linha(cx + R, cy, cx + R, ty, C.roxo, 5); this.linha(cx, cy, cx + R, ty, C.roxo, 1, [4, 4]); }
       }
       c.fillStyle = C.azul; c.beginPath(); c.arc(px, py, 7, 0, 2 * Math.PI); c.fill();
       this.txt('P', px + 9, py - 8, C.azul, 'italic 700 17px "Times New Roman", serif');
-      this.txt('1', cx + R + 4, cy + 16, '#6b7480', '13px Arial'); this.txt('−1', cx - R - 22, cy + 16, '#6b7480', '13px Arial');
+      this.txt('1', cx + R + 4, cy + 16, CV('--muted', '#6b7480'), '13px ' + FONTE); this.txt('−1', cx - R - 22, cy + 16, CV('--muted', '#6b7480'), '13px ' + FONTE);
       // gráfico
       const [g0x, g0y] = this.gp(0, 0);
       this.linha(this.gx0 - 4, cy, this.gx1 + 6, cy, C.cinza, 1.2); this.linha(this.gx0, cy - R - 10, this.gx0, cy + R + 10, C.cinza, 1.2);
-      for (let k = 1; k <= 4; k++) { const [X] = this.gp(k * Math.PI / 2, 0); this.linha(X, cy - 4, X, cy + 4, C.cinza, 1); this.txt(piTxt(k * Math.PI / 2), X - 10, cy + 20, '#6b7480', '13px Arial'); }
-      this.txt('1', this.gx0 - 14, cy - R + 4, '#6b7480', '13px Arial'); this.txt('−1', this.gx0 - 20, cy + R + 4, '#6b7480', '13px Arial');
-      this.linha(this.gx0 - 4, cy - R, this.gx1, cy - R, '#eceff3', 1); this.linha(this.gx0 - 4, cy + R, this.gx1, cy + R, '#eceff3', 1);
+      for (let k = 1; k <= 4; k++) { const [X] = this.gp(k * Math.PI / 2, 0); this.linha(X, cy - 4, X, cy + 4, C.cinza, 1); this.txt(piTxt(k * Math.PI / 2), X - 10, cy + 20, CV('--muted', '#6b7480'), '13px ' + FONTE); }
+      this.txt('1', this.gx0 - 14, cy - R + 4, CV('--muted', '#6b7480'), '13px ' + FONTE); this.txt('−1', this.gx0 - 20, cy + R + 4, CV('--muted', '#6b7480'), '13px ' + FONTE);
+      this.linha(this.gx0 - 4, cy - R, this.gx1, cy - R, CV('--grid', '#eceff3'), 1); this.linha(this.gx0 - 4, cy + R, this.gx1, cy + R, CV('--grid', '#eceff3'), 1);
       const plot = (f, cor, ate, lw, dash) => { c.save(); c.strokeStyle = cor; c.lineWidth = lw; if (dash) c.setLineDash(dash); c.beginPath(); for (let i = 0; i <= 400; i++) { const t = ate * i / 400; const y = f(t); if (Math.abs(y) > 2.6) { c.stroke(); c.beginPath(); continue; } const [X, Y] = this.gp(t, y); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); c.restore(); };
       const fs = { sin: [Math.sin, C.vermelho], cos: [Math.cos, C.verde], tan: [Math.tan, C.roxo] };
       for (const k of ['sin', 'cos', 'tan']) if (this.ver.has(k)) { plot(fs[k][0], fs[k][1] + '33', 2 * Math.PI, 2); plot(fs[k][0], fs[k][1], th, 3.2); }

@@ -2,862 +2,1035 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Funções Reais de Variável Real</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Aplicada, Iscte Sintra: revisões de funções, limites, assíntotas e derivadas, funções trigonométricas inversas e regra de Cauchy. Slides interativos com gráficos e exercícios gerados.">
+<title>Funções reais de variável real</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="../../assets/css/ma.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script>
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['html']},
+    macros:{R:'\\mathbb{R}',N:'\\mathbb{N}',Q:'\\mathbb{Q}',Z:'\\mathbb{Z}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',imagem:'\\operatorname{Im}',col:'\\operatorname{col}',ger:'\\operatorname{L}'}},
+  svg:{fontCache:'global'},
+  options:{enableMenu:false},
+  startup:{typeset:true,pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){document.documentElement.classList.add('mj-ok');var l=document.getElementById('loading');if(l)l.classList.add('off');});}}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+
 </head>
 <body>
-<div class="reveal"><div class="slides">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
 
-<!-- ===================== TÍTULO ===================== -->
-<section class="titulo">
-  <div><img src="../../assets/img/iscte_sintra_logo.png" alt="Iscte Sintra" style="height:90px;margin-bottom:30px" onerror="this.remove()"></div>
-  <div class="tema">Tema 7</div>
-  <h1>Funções Reais de Variável Real</h1>
-  <p class="autor">João Rijo</p>
-  <p class="inst">Iscte Sintra</p>
-</section>
+<header class="topbar">
+  <div class="tb-in"><span class="brand">Matemática Aplicada <i>·</i> 2026/2027</span><span class="sec" id="secLbl"></span><span class="ttl" id="ttlLbl"></span></div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
 
-<section>
-  <h2 class="ft">Plano</h2>
-  <div class="cols">
+<main class="stage" id="stage">
+
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
     <div>
-      <div class="bloco obs"><div class="bt">Revisões</div><div class="bc small">
-        <ul>
-          <li>Números reais</li>
-          <li>Funções: domínio, contradomínio, injetividade, composta e inversa</li>
-          <li>Funções elementares: afim, quadrática, exponencial, logaritmo, trigonométricas</li>
-          <li>Limites, continuidade e assíntotas</li>
-          <li>Derivadas: monotonia, extremos e concavidades</li>
-        </ul>
-      </div></div>
+      <p class="kicker">Tema 7 · Matemática Aplicada</p>
+      <h1>Funções reais de variável real</h1>
+      <p class="lead">Revisões, funções trigonométricas inversas e regra de Cauchy</p>
+      <p class="date">João Rijo · Iscte Sintra · 2026/2027</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span><span><kbd>B</kbd> ecrã preto</span></p>
     </div>
-    <div>
-      <div class="bloco"><div class="bt">Novo</div><div class="bc small">
-        <ul>
-          <li><strong>Funções trigonométricas inversas</strong>: \(\arcsin\), \(\arccos\), \(\arctan\)</li>
-          <li><strong>Regra de Cauchy</strong> para levantar indeterminações</li>
-        </ul>
-      </div></div>
-      <div class="bloco obs"><div class="bt">A seguir (Tema 8)</div><div class="bc small">Polinómio de Taylor</div></div>
-    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="O gráfico do seno restrito a [−π/2, π/2] a refletir-se na reta y = x e a dar o gráfico do arco-seno"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span></figcaption>
+    </figure>
   </div>
+</div>
 </section>
 
-<!-- ===================== NÚMEROS REAIS ===================== -->
-<section class="seccao">
+<section class="slide" data-id="plano" data-title="Plano" data-sec="">
+<div class="wrap">
+  <h2>Plano</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Revisões</span><div class="bc small">
+<ul>
+<li>Números reais</li>
+<li>Funções: domínio, contradomínio, injetividade, composta e inversa</li>
+<li>Funções elementares: afim, quadrática, exponencial, logaritmo, trigonométricas</li>
+<li>Limites, continuidade e assíntotas</li>
+<li>Derivadas: monotonia, extremos e concavidades</li>
+</ul>
+</div></div>
+</div>
+<div>
+<div class="box def"><span class="k">Novo</span><div class="bc small">
+<ul>
+<li><strong>Funções trigonométricas inversas</strong>: \(\arcsin\), \(\arccos\), \(\arctan\)</li>
+<li><strong>Regra de Cauchy</strong> para levantar indeterminações</li>
+</ul>
+</div></div>
+<div class="box nota"><span class="k">A seguir (Tema 8)</span><div class="bc small">Polinómio de Taylor</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide secslide" data-id="sec-numeros-reais" data-title="Números reais" data-sec="Números reais">
+<div class="wrap">
+  <p class="kicker">Parte 1</p>
   <h1>Números reais</h1>
-  <p>O conjunto onde vivem as funções que vamos estudar</p>
+  <p class="lead">O conjunto onde vivem as funções que vamos estudar</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Conjuntos de números</h2>
-  <div class="cols c64">
-    <div class="small">
-      <ul>
-        <li><strong>Naturais:</strong> \(\N=\{1,2,3,\dots\}\)</li>
-        <li><strong>Inteiros:</strong> \(\mathbb{Z}=\{\dots,-2,-1,0,1,2,\dots\}\)</li>
-        <li><strong>Racionais:</strong> \(\mathbb{Q}=\left\{\frac mn\colon m,n\in\mathbb{Z},\ n\neq0\right\}\)</li>
-      </ul>
-      <div class="bloco ideia fragment"><div class="bt">Ideia</div><div class="bc">
+<section class="slide" data-id="conjuntos-de-numeros" data-title="Conjuntos de números" data-sec="Números reais">
+<div class="wrap">
+  <h2>Conjuntos de números</h2>
+<div class="cols c64">
+<div class="small">
+<ul>
+<li><strong>Naturais:</strong> \(\N=\{1,2,3,\dots\}\)</li>
+<li><strong>Inteiros:</strong> \(\mathbb{Z}=\{\dots,-2,-1,0,1,2,\dots\}\)</li>
+<li><strong>Racionais:</strong> \(\mathbb{Q}=\left\{\frac mn\colon m,n\in\mathbb{Z},\ n\neq0\right\}\)</li>
+</ul>
+<div class="box ideia step"><span class="k">Ideia</span><div class="bc">
         Os racionais preenchem a reta mas deixam muitos "buracos": há números que não se escrevem como frações, como \(\sqrt2=1{,}414213\ldots\), \(\pi=3{,}141592\ldots\) ou \(e=2{,}718281\ldots\). São os números <strong>irracionais</strong>.
       </div></div>
-      <div class="bloco fragment"><div class="bt">Números reais</div><div class="bc">
+<div class="box def step"><span class="k">Números reais</span><div class="bc">
         \(\R\) junta os racionais e os irracionais e "completa" a reta: \(\quad\N\subset\mathbb{Z}\subset\mathbb{Q}\subset\R\)
       </div></div>
-    </div>
-    <svg viewBox="0 0 360 330" style="width:100%">
-      <ellipse cx="180" cy="170" rx="170" ry="150" fill="#f4f6f9" stroke="#333" stroke-width="2"/>
-      <ellipse cx="160" cy="180" rx="120" ry="110" fill="#eaf0f6" stroke="#003e74" stroke-width="2"/>
-      <ellipse cx="140" cy="190" rx="80" ry="72" fill="#dde7f1" stroke="#007660" stroke-width="2"/>
-      <ellipse cx="125" cy="195" rx="42" ry="38" fill="#cfdeec" stroke="#683a8c" stroke-width="2"/>
-      <text x="300" y="80" font-size="22" font-weight="700">ℝ</text>
-      <text x="245" y="110" font-size="22" font-weight="700" fill="#003e74">ℚ</text>
-      <text x="200" y="150" font-size="22" font-weight="700" fill="#007660">ℤ</text>
-      <text x="112" y="185" font-size="20" font-weight="700" fill="#683a8c">ℕ</text>
-      <text x="105" y="212" font-size="15">1, 2, 3</text>
-      <text x="175" y="235" font-size="15">0, −1, −2</text>
-      <text x="230" y="190" font-size="15">½, −¾</text>
-      <text x="215" y="275" font-size="15">0,333…</text>
-      <text x="300" y="170" font-size="15">√2</text>
-      <text x="296" y="215" font-size="15">π</text>
-      <text x="300" y="255" font-size="15">e</text>
-    </svg>
-  </div>
+</div>
+<svg class="fig" style="width:100%" viewbox="0 0 360 330">
+<ellipse cx="180" cy="170" rx="170" ry="150" stroke-width="2" style="fill:var(--soft);stroke:var(--ink)"></ellipse>
+<ellipse cx="160" cy="180" rx="120" ry="110" stroke-width="2" style="fill:color-mix(in srgb,var(--blue) 6%,var(--surface));stroke:var(--blue)"></ellipse>
+<ellipse cx="140" cy="190" rx="80" ry="72" stroke-width="2" style="fill:color-mix(in srgb,var(--blue) 12%,var(--surface));stroke:var(--green)"></ellipse>
+<ellipse cx="125" cy="195" rx="42" ry="38" stroke-width="2" style="fill:color-mix(in srgb,var(--blue) 18%,var(--surface));stroke:var(--purple)"></ellipse>
+<text font-size="22" font-weight="700" x="300" y="80">ℝ</text>
+<text font-size="22" font-weight="700" style="fill:var(--blue)" x="245" y="110">ℚ</text>
+<text font-size="22" font-weight="700" style="fill:var(--green)" x="200" y="150">ℤ</text>
+<text font-size="20" font-weight="700" style="fill:var(--purple)" x="112" y="185">ℕ</text>
+<text font-size="15" x="105" y="212">1, 2, 3</text>
+<text font-size="15" x="175" y="235">0, −1, −2</text>
+<text font-size="15" x="230" y="190">½, −¾</text>
+<text font-size="15" x="215" y="275">0,333…</text>
+<text font-size="15" x="300" y="170">√2</text>
+<text font-size="15" x="296" y="215">π</text>
+<text font-size="15" x="300" y="255">e</text>
+</svg>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Dízimas</h2>
-  <div class="cols">
-    <svg viewBox="0 0 500 300" style="width:100%">
-      <defs><marker id="sd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
-      <text x="10" y="155" font-size="20" font-weight="600">Dízimas</text>
-      <path d="M90,145 L150,70" stroke="#333" stroke-width="2" marker-end="url(#sd)"/><path d="M90,160 L150,200" stroke="#333" stroke-width="2" marker-end="url(#sd)"/>
-      <rect x="155" y="48" width="82" height="32" rx="5" fill="#e3f3ee" stroke="#007660"/><text x="167" y="70" font-size="17">Finitas</text>
-      <text x="255" y="70" font-size="16" fill="#007660">3,275 &nbsp; 0,0032</text>
-      <text x="155" y="215" font-size="17">Infinitas</text>
-      <path d="M235,205 L290,160" stroke="#333" stroke-width="2" marker-end="url(#sd)"/><path d="M235,215 L290,255" stroke="#333" stroke-width="2" marker-end="url(#sd)"/>
-      <rect x="295" y="132" width="100" height="32" rx="5" fill="#e3f3ee" stroke="#007660"/><text x="305" y="154" font-size="17">Periódicas</text>
-      <text x="300" y="185" font-size="15" fill="#007660">0,222… &nbsp; 7,15291291…</text>
-      <rect x="295" y="240" width="140" height="32" rx="5" fill="#e6eef7" stroke="#003e74"/><text x="305" y="262" font-size="17">Não periódicas</text>
-      <text x="300" y="292" font-size="15" fill="#003e74">√2 = 1,414213…</text>
-    </svg>
-    <div>
-      <div class="bloco exemplo"><div class="bt">Racionais</div><div class="bc small">Correspondem às dízimas <strong>finitas</strong> e às dízimas <strong>infinitas periódicas</strong>.</div></div>
-      <div class="bloco"><div class="bt">Irracionais</div><div class="bc small">Correspondem às dízimas <strong>infinitas não periódicas</strong>.</div></div>
-      <div class="bloco obs fragment"><div class="bt">Nota</div><div class="bc small">Existe uma relação de ordem em \(\R\): dados dois reais, um é sempre menor ou igual ao outro. Por isso podemos representá-los numa reta.</div></div>
-    </div>
-  </div>
+<section class="slide" data-id="dizimas" data-title="Dízimas" data-sec="Números reais">
+<div class="wrap">
+  <h2>Dízimas</h2>
+<div class="cols">
+<svg class="fig" style="width:100%" viewbox="0 0 500 300">
+<defs><marker id="sd" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"></path></marker></defs>
+<text font-size="20" font-weight="600" x="10" y="155">Dízimas</text>
+<path d="M90,145 L150,70" marker-end="url(#sd)" stroke-width="2" style="stroke:var(--ink)"></path><path d="M90,160 L150,200" marker-end="url(#sd)" stroke-width="2" style="stroke:var(--ink)"></path>
+<rect height="32" rx="5" style="fill:color-mix(in srgb,var(--green) 12%,var(--surface));stroke:var(--green)" width="82" x="155" y="48"></rect><text font-size="17" x="167" y="70">Finitas</text>
+<text font-size="16" style="fill:var(--green)" x="255" y="70">3,275   0,0032</text>
+<text font-size="17" x="155" y="215">Infinitas</text>
+<path d="M235,205 L290,160" marker-end="url(#sd)" stroke-width="2" style="stroke:var(--ink)"></path><path d="M235,215 L290,255" marker-end="url(#sd)" stroke-width="2" style="stroke:var(--ink)"></path>
+<rect height="32" rx="5" style="fill:color-mix(in srgb,var(--green) 12%,var(--surface));stroke:var(--green)" width="100" x="295" y="132"></rect><text font-size="17" x="305" y="154">Periódicas</text>
+<text font-size="15" style="fill:var(--green)" x="300" y="185">0,222…   7,15291291…</text>
+<rect height="32" rx="5" style="fill:color-mix(in srgb,var(--blue) 8%,var(--surface));stroke:var(--blue)" width="140" x="295" y="240"></rect><text font-size="17" x="305" y="262">Não periódicas</text>
+<text font-size="15" style="fill:var(--blue)" x="300" y="292">√2 = 1,414213…</text>
+</svg>
+<div>
+<div class="box ex"><span class="k">Racionais</span><div class="bc small">Correspondem às dízimas <strong>finitas</strong> e às dízimas <strong>infinitas periódicas</strong>.</div></div>
+<div class="box def"><span class="k">Irracionais</span><div class="bc small">Correspondem às dízimas <strong>infinitas não periódicas</strong>.</div></div>
+<div class="box nota step"><span class="k">Nota</span><div class="bc small">Existe uma relação de ordem em \(\R\): dados dois reais, um é sempre menor ou igual ao outro. Por isso podemos representá-los numa reta.</div></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Pergunta rápida: racional ou irracional?</h2>
-  <div class="gerador-racional" style="margin-top:60px"></div>
+<section class="slide" data-id="pergunta-rapida-racional-ou-irracional" data-title="Pergunta rápida: racional ou irracional?" data-sec="Números reais">
+<div class="wrap">
+  <h2>Pergunta rápida: racional ou irracional?</h2>
+<div class="gerador-racional" style="margin-top:60px"></div>
+</div>
 </section>
 
-<!-- ===================== FUNÇÕES ===================== -->
-<section class="seccao">
+<section class="slide secslide" data-id="sec-funcoes" data-title="Funções" data-sec="Funções">
+<div class="wrap">
+  <p class="kicker">Parte 2</p>
   <h1>Funções</h1>
-  <p>Definição, domínio e contradomínio, injetividade, composição e inversa</p>
+  <p class="lead">Definição, domínio e contradomínio, injetividade, composição e inversa</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Função</h2>
-  <div class="bloco"><div class="bt">Definição</div><div class="bc small">
+<section class="slide" data-id="funcao" data-title="Função" data-sec="Funções">
+<div class="wrap">
+  <h2>Função</h2>
+<div class="box def"><span class="k">Definição</span><div class="bc small">
     Uma <strong>função</strong> \(f\colon A\to B\) faz corresponder a <span class="red">cada</span> elemento de \(A\) <span class="red">um e um só</span> elemento de \(B\).
     <ul style="margin-top:6px">
-      <li>\(A\) é o <strong>domínio</strong> de \(f\) e \(B\) é o <strong>conjunto de chegada</strong></li>
-      <li>Os elementos de \(B\) que são imagem de algum elemento de \(A\) formam o <strong>contradomínio</strong>, \(f(A)\)</li>
-    </ul>
-  </div></div>
-  <div class="cols" style="grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:6px">
-    <figure class="center fragment" style="margin:0"><svg viewBox="0 0 200 130" style="width:100%"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#003e74"/></marker></defs><ellipse cx="45" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><ellipse cx="155" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><circle cx="45" cy="35" r="3"/><circle cx="45" cy="65" r="3"/><circle cx="45" cy="95" r="3"/><circle cx="155" cy="40" r="3"/><circle cx="155" cy="90" r="3"/><path d="M48,35 L150,40" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/><path d="M48,65 L150,42" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/><path d="M48,95 L150,90" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/></svg><figcaption class="tiny green">É função</figcaption></figure>
-    <figure class="center fragment" style="margin:0"><svg viewBox="0 0 200 130" style="width:100%"><ellipse cx="45" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><ellipse cx="155" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><circle cx="45" cy="35" r="3"/><circle cx="45" cy="65" r="3"/><circle cx="45" cy="95" r="7" fill="none" stroke="#c0182b" stroke-width="2"/><circle cx="45" cy="95" r="3"/><circle cx="155" cy="40" r="3"/><circle cx="155" cy="90" r="3"/><path d="M48,35 L150,40" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/><path d="M48,65 L150,88" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/></svg><figcaption class="tiny red">Não é função: um elemento sem imagem</figcaption></figure>
-    <figure class="center fragment" style="margin:0"><svg viewBox="0 0 200 130" style="width:100%"><ellipse cx="45" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><ellipse cx="155" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><circle cx="45" cy="45" r="3"/><circle cx="45" cy="85" r="3"/><circle cx="155" cy="35" r="3"/><circle cx="155" cy="65" r="3"/><circle cx="155" cy="95" r="3"/><path d="M48,45 L150,35" stroke="#c0182b" stroke-width="1.6" marker-end="url(#m1)"/><path d="M48,45 L150,64" stroke="#c0182b" stroke-width="1.6" marker-end="url(#m1)"/><path d="M48,85 L150,95" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/></svg><figcaption class="tiny red">Não é função: um elemento com duas imagens</figcaption></figure>
-    <figure class="center fragment" style="margin:0"><svg viewBox="0 0 200 130" style="width:100%"><ellipse cx="45" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><ellipse cx="155" cy="65" rx="32" ry="55" fill="#f4f6f9" stroke="#333"/><circle cx="45" cy="45" r="3"/><circle cx="45" cy="85" r="3"/><circle cx="155" cy="35" r="3"/><circle cx="155" cy="65" r="3"/><circle cx="155" cy="95" r="3"/><path d="M48,45 L150,64" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/><path d="M48,85 L150,66" stroke="#003e74" stroke-width="1.6" marker-end="url(#m1)"/></svg><figcaption class="tiny green">É função (contradomínio com um só elemento)</figcaption></figure>
-  </div>
+<li>\(A\) é o <strong>domínio</strong> de \(f\) e \(B\) é o <strong>conjunto de chegada</strong></li>
+<li>Os elementos de \(B\) que são imagem de algum elemento de \(A\) formam o <strong>contradomínio</strong>, \(f(A)\)</li>
+</ul>
+</div></div>
+<div class="cols" style="grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:6px">
+<figure class="center step" style="margin:0"><svg class="fig" style="width:100%" viewbox="0 0 200 130"><defs><marker id="m1" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"></path></marker></defs><ellipse cx="45" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><ellipse cx="155" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><circle cx="45" cy="35" r="3"></circle><circle cx="45" cy="65" r="3"></circle><circle cx="45" cy="95" r="3"></circle><circle cx="155" cy="40" r="3"></circle><circle cx="155" cy="90" r="3"></circle><path d="M48,35 L150,40" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path><path d="M48,65 L150,42" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path><path d="M48,95 L150,90" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path></svg><figcaption class="tiny green">É função</figcaption></figure>
+<figure class="center step" style="margin:0"><svg class="fig" style="width:100%" viewbox="0 0 200 130"><ellipse cx="45" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><ellipse cx="155" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><circle cx="45" cy="35" r="3"></circle><circle cx="45" cy="65" r="3"></circle><circle cx="45" cy="95" fill="none" r="7" stroke-width="2" style="stroke:var(--red)"></circle><circle cx="45" cy="95" r="3"></circle><circle cx="155" cy="40" r="3"></circle><circle cx="155" cy="90" r="3"></circle><path d="M48,35 L150,40" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path><path d="M48,65 L150,88" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path></svg><figcaption class="tiny red">Não é função: um elemento sem imagem</figcaption></figure>
+<figure class="center step" style="margin:0"><svg class="fig" style="width:100%" viewbox="0 0 200 130"><ellipse cx="45" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><ellipse cx="155" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><circle cx="45" cy="45" r="3"></circle><circle cx="45" cy="85" r="3"></circle><circle cx="155" cy="35" r="3"></circle><circle cx="155" cy="65" r="3"></circle><circle cx="155" cy="95" r="3"></circle><path d="M48,45 L150,35" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--red)"></path><path d="M48,45 L150,64" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--red)"></path><path d="M48,85 L150,95" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path></svg><figcaption class="tiny red">Não é função: um elemento com duas imagens</figcaption></figure>
+<figure class="center step" style="margin:0"><svg class="fig" style="width:100%" viewbox="0 0 200 130"><ellipse cx="45" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><ellipse cx="155" cy="65" rx="32" ry="55" style="fill:var(--soft);stroke:var(--ink)"></ellipse><circle cx="45" cy="45" r="3"></circle><circle cx="45" cy="85" r="3"></circle><circle cx="155" cy="35" r="3"></circle><circle cx="155" cy="65" r="3"></circle><circle cx="155" cy="95" r="3"></circle><path d="M48,45 L150,64" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path><path d="M48,85 L150,66" marker-end="url(#m1)" stroke-width="1.6" style="stroke:var(--blue)"></path></svg><figcaption class="tiny green">É função (contradomínio com um só elemento)</figcaption></figure>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Funções injetivas, sobrejetivas e bijetivas</h2>
-  <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
-    <div class="bloco"><div class="bt">Injetiva</div><div class="bc small">A cada \(y\in B\) corresponde <strong>no máximo um</strong> \(x\in A\) tal que \(f(x)=y\).<br>Pontos diferentes têm imagens diferentes.</div></div>
-    <div class="bloco"><div class="bt">Sobrejetiva</div><div class="bc small">O contradomínio é igual a \(B\): a cada \(y\in B\) corresponde <strong>pelo menos um</strong> \(x\in A\) tal que \(f(x)=y\).</div></div>
-    <div class="bloco"><div class="bt">Bijetiva</div><div class="bc small">Injetiva e sobrejetiva: a cada \(y\in B\) corresponde <strong>um e um só</strong> \(x\in A\) tal que \(f(x)=y\).</div></div>
-  </div>
-  <div class="bloco obs fragment"><div class="bt">Observação (conjuntos finitos)</div><div class="bc small">
+<section class="slide" data-id="funcoes-injetivas-sobrejetivas-e-bijetivas" data-title="Funções injetivas, sobrejetivas e bijetivas" data-sec="Funções">
+<div class="wrap">
+  <h2>Funções injetivas, sobrejetivas e bijetivas</h2>
+<div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+<div class="box def"><span class="k">Injetiva</span><div class="bc small">A cada \(y\in B\) corresponde <strong>no máximo um</strong> \(x\in A\) tal que \(f(x)=y\).<br/>Pontos diferentes têm imagens diferentes.</div></div>
+<div class="box def"><span class="k">Sobrejetiva</span><div class="bc small">O contradomínio é igual a \(B\): a cada \(y\in B\) corresponde <strong>pelo menos um</strong> \(x\in A\) tal que \(f(x)=y\).</div></div>
+<div class="box def"><span class="k">Bijetiva</span><div class="bc small">Injetiva e sobrejetiva: a cada \(y\in B\) corresponde <strong>um e um só</strong> \(x\in A\) tal que \(f(x)=y\).</div></div>
+</div>
+<div class="box nota step"><span class="k">Observação (conjuntos finitos)</span><div class="bc small">
     Para \(f\colon A\to B\) ser <strong>injetiva</strong> temos de ter \(\#A\le\#B\); para ser <strong>sobrejetiva</strong>, \(\#A\ge\#B\); para ser <strong>bijetiva</strong>, \(\#A=\#B\).
   </div></div>
-  <div class="bloco exemplo fragment"><div class="bt">Exemplo</div><div class="bc small">
+<div class="box ex step"><span class="k">Exemplo</span><div class="bc small">
     Cada pessoa tem cerca de 5 000 000 de pelos no corpo e, no máximo, 6 000 000. Portugal tem cerca de 10 000 000 de habitantes.
     Seja \(f\) a função que a cada habitante faz corresponder o seu número de pelos, de \(A\) (habitantes) em \(B=\{0,1,\dots,6\,000\,000\}\).
-    Como \(\#A>\#B\), \(f\) <strong>não pode ser injetiva</strong>: há pelo menos duas pessoas em Portugal com exatamente o mesmo número de pelos!
-    <span class="fragment">O mesmo acontece numa cidade com mais de 10 000 pessoas com cartão bancário: há pelo menos duas com o mesmo código PIN.</span>
-  </div></div>
+    Como \(\#A&gt;\#B\), \(f\) <strong>não pode ser injetiva</strong>: há pelo menos duas pessoas em Portugal com exatamente o mesmo número de pelos!
+    <span class="step">O mesmo acontece numa cidade com mais de 10 000 pessoas com cartão bancário: há pelo menos duas com o mesmo código PIN.</span>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Pergunta rápida: que tipo de função é esta?</h2>
-  <div class="gerador-diagrama"></div>
+<section class="slide" data-id="pergunta-rapida-que-tipo-de-funcao-e-esta" data-title="Pergunta rápida: que tipo de função é esta?" data-sec="Funções">
+<div class="wrap">
+  <h2>Pergunta rápida: que tipo de função é esta?</h2>
+<div class="gerador-diagrama"></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Função composta e função inversa</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco"><div class="bt">Função composta</div><div class="bc small">
+<section class="slide" data-id="funcao-composta-e-funcao-inversa" data-title="Função composta e função inversa" data-sec="Funções">
+<div class="wrap">
+  <h2>Função composta e função inversa</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função composta</span><div class="bc small">
         Dadas \(f\colon A\to B\) e \(g\colon B\to C\), a <strong>composta</strong> \(g\circ f\colon A\to C\) consiste em aplicar \(f\) e depois \(g\):
         <p class="center">\((g\circ f)(x)=g(f(x))\)</p>
-      </div></div>
-      <svg viewBox="0 0 520 120" style="width:100%">
-        <defs><marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
-        <rect x="140" y="10" width="330" height="80" rx="6" fill="none" stroke="#c0182b" stroke-width="2"/>
-        <text x="282" y="112" font-size="18" fill="#c0182b" font-style="italic">g ∘ f</text>
-        <rect x="370" y="30" width="70" height="40" rx="4" fill="#e6eef7" stroke="#003e74"/><text x="400" y="56" font-size="20" font-style="italic">f</text>
-        <rect x="170" y="30" width="70" height="40" rx="4" fill="#e3f3ee" stroke="#007660"/><text x="198" y="56" font-size="20" font-style="italic">g</text>
-        <path d="M510,50 L442,50" stroke="#333" stroke-width="2" marker-end="url(#mc)"/><text x="492" y="40" font-size="17" font-style="italic" fill="#007660">x</text>
-        <path d="M368,50 L242,50" stroke="#333" stroke-width="2" marker-end="url(#mc)"/><text x="283" y="40" font-size="17" font-style="italic">f(x)</text>
-        <path d="M168,50 L95,50" stroke="#333" stroke-width="2" marker-end="url(#mc)"/><text x="5" y="56" font-size="17" font-style="italic">g(f(x))</text>
-      </svg>
-      <div class="bloco exemplo fragment"><div class="bt">Exemplo</div><div class="bc small">
-        \(f(x)=x^2+1\), \(g(x)=2x+3\): &nbsp; \((g\circ f)(x)=\) <span class="revelar">\(2(x^2+1)+3=2x^2+5\)</span>, &nbsp; \((f\circ g)(x)=\) <span class="revelar">\((2x+3)^2+1=4x^2+12x+10\)</span>
-      </div></div>
-    </div>
-    <div>
-      <div class="bloco"><div class="bt">Função inversa</div><div class="bc small">
+</div></div>
+<svg class="fig" style="width:100%" viewbox="0 0 520 120">
+<defs><marker id="mc" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"></path></marker></defs>
+<rect fill="none" height="80" rx="6" stroke-width="2" style="stroke:var(--red)" width="330" x="140" y="10"></rect>
+<text font-size="18" font-style="italic" style="fill:var(--red)" x="282" y="112">g ∘ f</text>
+<rect height="40" rx="4" style="fill:color-mix(in srgb,var(--blue) 8%,var(--surface));stroke:var(--blue)" width="70" x="370" y="30"></rect><text font-size="20" font-style="italic" x="400" y="56">f</text>
+<rect height="40" rx="4" style="fill:color-mix(in srgb,var(--green) 12%,var(--surface));stroke:var(--green)" width="70" x="170" y="30"></rect><text font-size="20" font-style="italic" x="198" y="56">g</text>
+<path d="M510,50 L442,50" marker-end="url(#mc)" stroke-width="2" style="stroke:var(--ink)"></path><text font-size="17" font-style="italic" style="fill:var(--green)" x="492" y="40">x</text>
+<path d="M368,50 L242,50" marker-end="url(#mc)" stroke-width="2" style="stroke:var(--ink)"></path><text font-size="17" font-style="italic" x="283" y="40">f(x)</text>
+<path d="M168,50 L95,50" marker-end="url(#mc)" stroke-width="2" style="stroke:var(--ink)"></path><text font-size="17" font-style="italic" x="5" y="56">g(f(x))</text>
+</svg>
+<div class="box ex step"><span class="k">Exemplo</span><div class="bc small">
+        \(f(x)=x^2+1\), \(g(x)=2x+3\):   \((g\circ f)(x)=\) <span class="revelar">\(2(x^2+1)+3=2x^2+5\)</span>,   \((f\circ g)(x)=\) <span class="revelar">\((2x+3)^2+1=4x^2+12x+10\)</span>
+</div></div>
+</div>
+<div>
+<div class="box def"><span class="k">Função inversa</span><div class="bc small">
         Se \(f\colon A\to B\) é <strong>bijetiva</strong>, podemos considerar a função que faz o "caminho inverso", de \(B\) para \(A\): a <strong>inversa</strong> de \(f\), \(f^{-1}\colon B\to A\).
         <p class="center">\(y=f(x)\ \Leftrightarrow\ x=f^{-1}(y)\)</p>
-      </div></div>
-      <div class="bloco obs fragment"><div class="bt">Observação</div><div class="bc small">
+</div></div>
+<div class="box nota step"><span class="k">Observação</span><div class="bc small">
         \(f^{-1}\circ f=\mathrm{id}_A\) e \(f\circ f^{-1}=\mathrm{id}_B\), isto é, \(f^{-1}(f(x))=x\) para \(x\in A\) e \(f(f^{-1}(y))=y\) para \(y\in B\).
       </div></div>
-      <div class="bloco obs fragment"><div class="bt">Gráfico</div><div class="bc small">O gráfico de \(f^{-1}\) é o simétrico do gráfico de \(f\) em relação à reta \(y=x\).</div></div>
-    </div>
-  </div>
+<div class="box nota step"><span class="k">Gráfico</span><div class="bc small">O gráfico de \(f^{-1}\) é o simétrico do gráfico de \(f\) em relação à reta \(y=x\).</div></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Funções reais de variável real</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco"><div class="bt">Definição</div><div class="bc small">
+<section class="slide" data-id="funcoes-reais-de-variavel-real" data-title="Funções reais de variável real" data-sec="Funções">
+<div class="wrap">
+  <h2>Funções reais de variável real</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span><div class="bc small">
         São funções \(f\colon D_f\subseteq\R\to\R\). Como \(\R\) é infinito, não podemos listar a imagem de cada número: a forma mais comum de definir uma função é através de uma <strong>expressão analítica</strong>.
       </div></div>
-      <div class="bloco obs"><div class="bt">Nota</div><div class="bc small">
+<div class="box nota"><span class="k">Nota</span><div class="bc small">
         Se nada for dito em contrário, o <strong>domínio</strong> é o conjunto dos \(x\) para os quais a expressão tem significado.
       </div></div>
-      <p class="small">Exemplos: \(f(x)=3x-1\), \(\ f(x)=x^2-4\), \(\ f(x)=x^2-2x-3\), \(\ f(x)=\dfrac{2x}{x^2-4}\)</p>
-    </div>
-    <div>
-      <div class="bloco exemplo fragment"><div class="bt">Exemplo: função racional</div><div class="bc small">
+<p class="small">Exemplos: \(f(x)=3x-1\), \(\ f(x)=x^2-4\), \(\ f(x)=x^2-2x-3\), \(\ f(x)=\dfrac{2x}{x^2-4}\)</p>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: função racional</span><div class="bc small">
         \(f(x)=\dfrac{2x}{x^2-4}\): o denominador não se pode anular,
         <p class="center">\(x^2-4=0\Leftrightarrow x^2=4\Leftrightarrow x=-2\ \vee\ x=2\)</p>
         Logo \(D_f=\R\setminus\{-2,2\}\).
       </div></div>
-      <div class="bloco exercicio fragment"><div class="bt">Exercício</div><div class="bc small">
+<div class="box exr step"><span class="k">Exercício</span><div class="bc small">
         Domínio de \(f(x)=\ln(x^2-4x)\)?
-        <p class="center"><span class="revelar">\(x^2-4x>0\Leftrightarrow x(x-4)>0\Leftrightarrow x<0\ \vee\ x>4\), &nbsp;\(D_f=\,]-\infty,0[\,\cup\,]4,+\infty[\)</span></p>
-      </div></div>
-    </div>
-  </div>
+        <p class="center"><span class="revelar">\(x^2-4x&gt;0\Leftrightarrow x(x-4)&gt;0\Leftrightarrow x&lt;0\ \vee\ x&gt;4\),  \(D_f=\,]-\infty,0[\,\cup\,]4,+\infty[\)</span></p>
+</div></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Zeros, paridade e gráfico</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco"><div class="bt">Zeros</div><div class="bc small">Os <strong>zeros</strong> de \(f\) são os \(x\in D_f\) tais que \(f(x)=0\): os pontos onde o gráfico interseta o eixo dos \(x\).</div></div>
-      <div class="bloco"><div class="bt">Paridade</div><div class="bc small">
-        <ul>
-          <li>\(f\) é <strong>par</strong> se \(f(-x)=f(x)\): gráfico simétrico em relação ao eixo dos \(y\)</li>
-          <li>\(f\) é <strong>ímpar</strong> se \(f(-x)=-f(x)\): gráfico simétrico em relação à origem</li>
-        </ul>
-      </div></div>
-      <div class="bloco obs"><div class="bt">Injetividade pelo gráfico</div><div class="bc small">\(f\) é injetiva se e só se nenhuma reta horizontal interseta o gráfico em mais do que um ponto.</div></div>
-    </div>
-    <div class="quiz" data-certo="2" data-explica="\(\cos(-x)=\cos x\) e \((-x)^2=x^2\): são pares. \(\sin\) e \(x^3\) são ímpares e \(e^x\) não é par nem ímpar.">
-      <div class="q">Quais destas funções são pares?</div>
-      <div class="opts" style="grid-template-columns:1fr">
-        <div class="opt">\(\sin x\) e \(x^3\)</div><div class="opt">\(e^x\) e \(x^2\)</div>
-        <div class="opt">\(\cos x\) e \(x^2\)</div><div class="opt">\(\ln x\) e \(\cos x\)</div>
-      </div>
-      <div class="fb"></div>
-    </div>
-  </div>
+<section class="slide" data-id="zeros-paridade-e-grafico" data-title="Zeros, paridade e gráfico" data-sec="Funções">
+<div class="wrap">
+  <h2>Zeros, paridade e gráfico</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Zeros</span><div class="bc small">Os <strong>zeros</strong> de \(f\) são os \(x\in D_f\) tais que \(f(x)=0\): os pontos onde o gráfico interseta o eixo dos \(x\).</div></div>
+<div class="box def"><span class="k">Paridade</span><div class="bc small">
+<ul>
+<li>\(f\) é <strong>par</strong> se \(f(-x)=f(x)\): gráfico simétrico em relação ao eixo dos \(y\)</li>
+<li>\(f\) é <strong>ímpar</strong> se \(f(-x)=-f(x)\): gráfico simétrico em relação à origem</li>
+</ul>
+</div></div>
+<div class="box nota"><span class="k">Injetividade pelo gráfico</span><div class="bc small">\(f\) é injetiva se e só se nenhuma reta horizontal interseta o gráfico em mais do que um ponto.</div></div>
+</div>
+<div class="quiz" data-certo="2" data-explica="\(\cos(-x)=\cos x\) e \((-x)^2=x^2\): são pares. \(\sin\) e \(x^3\) são ímpares e \(e^x\) não é par nem ímpar.">
+<div class="q">Quais destas funções são pares?</div>
+<div class="opts" style="grid-template-columns:1fr">
+<button class="opt" type="button">\(\sin x\) e \(x^3\)</button><button class="opt" type="button">\(e^x\) e \(x^2\)</button>
+<button class="opt" type="button">\(\cos x\) e \(x^2\)</button><button class="opt" type="button">\(\ln x\) e \(\cos x\)</button>
+</div>
+<div class="fb"></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Explorador de funções</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"explorador","familia":"Quadrática: x²","janela":[-6,6,-4,5],"altura":380}'></div>
-    <div class="small">
-      <p>Escolhe uma família e muda os parâmetros de \(y=a\,f\big(b(x-c)\big)+d\):</p>
-      <ul class="small" style="line-height:1.45">
-        <li>\(c\): translação horizontal</li>
-        <li>\(d\): translação vertical</li>
-        <li>\(a\): estica/encolhe na vertical (\(a<0\): reflexão no eixo dos \(x\))</li>
-        <li>\(b\): estica/encolhe na horizontal (\(b<0\): reflexão no eixo dos \(y\))</li>
-      </ul>
-      <p class="small">Liga a <b>reta horizontal</b> e arrasta-a: se a interseção tiver mais do que um ponto, a função não é injetiva.</p>
-    </div>
-  </div>
+<section class="slide" data-id="explorador-de-funcoes" data-title="Explorador de funções" data-sec="Funções">
+<div class="wrap">
+  <h2>Explorador de funções</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"explorador","familia":"Quadrática: x²","janela":[-6,6,-4,5],"altura":380}'></div>
+<div class="small">
+<p>Escolhe uma família e muda os parâmetros de \(y=a\,f\big(b(x-c)\big)+d\):</p>
+<ul class="small" style="line-height:1.45">
+<li>\(c\): translação horizontal</li>
+<li>\(d\): translação vertical</li>
+<li>\(a\): estica/encolhe na vertical (\(a&lt;0\): reflexão no eixo dos \(x\))</li>
+<li>\(b\): estica/encolhe na horizontal (\(b&lt;0\): reflexão no eixo dos \(y\))</li>
+</ul>
+<p class="small">Liga a <b>reta horizontal</b> e arrasta-a: se a interseção tiver mais do que um ponto, a função não é injetiva.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Funções afins e quadráticas</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco"><div class="bt">Função afim</div><div class="bc small">
+<section class="slide" data-id="funcoes-afins-e-quadraticas" data-title="Funções afins e quadráticas" data-sec="Funções">
+<div class="wrap">
+  <h2>Funções afins e quadráticas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função afim</span><div class="bc small">
         \(f(x)=mx+b\): o gráfico é uma reta de <strong>declive</strong> \(m\) e ordenada na origem \(b\).
-        <ul><li>\(m>0\): crescente; \(m<0\): decrescente</li><li>Se \(m\neq0\) é bijetiva de \(\R\) em \(\R\)</li></ul>
+        <ul><li>\(m&gt;0\): crescente; \(m&lt;0\): decrescente</li><li>Se \(m\neq0\) é bijetiva de \(\R\) em \(\R\)</li></ul>
+</div></div>
+<div class="box nota"><span class="k">Equações vs inequações</span><div class="bc small">
+        \(2x-3=0\Leftrightarrow x=\frac32\);   \(-2x+3&gt;0\Leftrightarrow x&lt;\frac32\)  (o sentido troca ao multiplicar/dividir por um negativo).
       </div></div>
-      <div class="bloco obs"><div class="bt">Equações vs inequações</div><div class="bc small">
-        \(2x-3=0\Leftrightarrow x=\frac32\); &nbsp; \(-2x+3>0\Leftrightarrow x<\frac32\) &nbsp;(o sentido troca ao multiplicar/dividir por um negativo).
-      </div></div>
-    </div>
-    <div>
-      <div class="bloco"><div class="bt">Função quadrática</div><div class="bc small">
-        \(f(x)=ax^2+bx+c\), \(a\neq0\): o gráfico é uma parábola (concavidade para cima se \(a>0\)).
+</div>
+<div>
+<div class="box def"><span class="k">Função quadrática</span><div class="bc small">
+        \(f(x)=ax^2+bx+c\), \(a\neq0\): o gráfico é uma parábola (concavidade para cima se \(a&gt;0\)).
         <p class="center">Zeros: \(\ x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\)</p>
-        <ul><li>\(\Delta=b^2-4ac>0\): dois zeros; \(\Delta=0\): um zero; \(\Delta<0\): nenhum zero real</li></ul>
-      </div></div>
-      <div class="bloco exemplo fragment"><div class="bt">Exemplo</div><div class="bc small">
+<ul><li>\(\Delta=b^2-4ac&gt;0\): dois zeros; \(\Delta=0\): um zero; \(\Delta&lt;0\): nenhum zero real</li></ul>
+</div></div>
+<div class="box ex step"><span class="k">Exemplo</span><div class="bc small">
         \(x^2-2x-3=0\Leftrightarrow x=\dfrac{2\pm\sqrt{4+12}}{2}=\dfrac{2\pm4}{2}\Leftrightarrow\) <span class="revelar">\(x=-1\ \vee\ x=3\)</span>
-      </div></div>
-    </div>
-  </div>
+</div></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Função exponencial e função logaritmo</h2>
-  <div class="cols c46">
-    <div class="small">
-      <div class="bloco"><div class="bt">Propriedades</div><div class="bc">
-        <ul style="line-height:1.55">
-          <li>\(e^x>0\) para todo o \(x\); \(\ln x\) só está definido para \(x>0\)</li>
-          <li>\(e^{a+b}=e^a e^b\), &nbsp; \((e^a)^b=e^{ab}\)</li>
-          <li>\(\ln(ab)=\ln a+\ln b\), &nbsp; \(\ln\frac ab=\ln a-\ln b\), &nbsp; \(\ln(a^r)=r\ln a\)</li>
-          <li>São inversas uma da outra: \(e^{\ln x}=x\) (\(x>0\)) e \(\ln(e^x)=x\)</li>
-          <li>\(\ln 1=0\), &nbsp; \(\ln e=1\)</li>
-        </ul>
-      </div></div>
-      <div class="bloco exercicio fragment"><div class="bt">Exercício (ficha)</div><div class="bc">
-        <ul>
-          <li>\(e^{2x+1}=2\Leftrightarrow\) <span class="revelar">\(2x+1=\ln2\Leftrightarrow x=\frac{\ln2-1}{2}\)</span></li>
-          <li>\(\ln(3x)+2=-1\Leftrightarrow\) <span class="revelar">\(3x=e^{-3}\Leftrightarrow x=\frac{e^{-3}}3\)</span></li>
-        </ul>
-      </div></div>
-    </div>
-    <div class="grafico" data-config='{"modo":"simples","janela":[-4,6,-3.5,6],"altura":400,"funcoes":[{"expr":"exp(x)","cor":"azul","rotulo":"eˣ","rx":1.5},{"expr":"ln(x)","cor":"verde","rotulo":"ln x","rx":5},{"expr":"x","cor":"cinza","dash":[6,5],"lw":1.4}],"info":"Os gráficos de eˣ e ln x são simétricos em relação à reta y = x."}'></div>
-  </div>
+<section class="slide" data-id="funcao-exponencial-e-funcao-logaritmo" data-title="Função exponencial e função logaritmo" data-sec="Funções">
+<div class="wrap">
+  <h2>Função exponencial e função logaritmo</h2>
+<div class="cols c46">
+<div class="small">
+<div class="box def"><span class="k">Propriedades</span><div class="bc">
+<ul style="line-height:1.55">
+<li>\(e^x&gt;0\) para todo o \(x\); \(\ln x\) só está definido para \(x&gt;0\)</li>
+<li>\(e^{a+b}=e^a e^b\),   \((e^a)^b=e^{ab}\)</li>
+<li>\(\ln(ab)=\ln a+\ln b\),   \(\ln\frac ab=\ln a-\ln b\),   \(\ln(a^r)=r\ln a\)</li>
+<li>São inversas uma da outra: \(e^{\ln x}=x\) (\(x&gt;0\)) e \(\ln(e^x)=x\)</li>
+<li>\(\ln 1=0\),   \(\ln e=1\)</li>
+</ul>
+</div></div>
+<div class="box exr step"><span class="k">Exercício (ficha)</span><div class="bc">
+<ul>
+<li>\(e^{2x+1}=2\Leftrightarrow\) <span class="revelar">\(2x+1=\ln2\Leftrightarrow x=\frac{\ln2-1}{2}\)</span></li>
+<li>\(\ln(3x)+2=-1\Leftrightarrow\) <span class="revelar">\(3x=e^{-3}\Leftrightarrow x=\frac{e^{-3}}3\)</span></li>
+</ul>
+</div></div>
+</div>
+<div class="grafico" data-config='{"modo":"simples","janela":[-4,6,-3.5,6],"altura":400,"funcoes":[{"expr":"exp(x)","cor":"azul","rotulo":"eˣ","rx":1.5},{"expr":"ln(x)","cor":"verde","rotulo":"ln x","rx":5},{"expr":"x","cor":"cinza","dash":[6,5],"lw":1.4}],"info":"Os gráficos de eˣ e ln x são simétricos em relação à reta y = x."}'></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Círculo trigonométrico</h2>
-  <div class="circulo-trig" data-config='{"mostrar":["sin","cos"]}'></div>
-  <div class="cols" style="margin-top:10px">
-    <p class="small center">\(\sin^2\theta+\cos^2\theta=1\) &nbsp;&nbsp; \(\tan\theta=\dfrac{\sin\theta}{\cos\theta}\)</p>
-    <p class="small center">O ângulo mede-se em <strong>radianos</strong>: \(180^\circ=\pi\) rad</p>
-  </div>
+<section class="slide" data-id="circulo-trigonometrico" data-title="Círculo trigonométrico" data-sec="Funções">
+<div class="wrap">
+  <h2>Círculo trigonométrico</h2>
+<div class="circulo-trig" data-config='{"mostrar":["sin","cos"]}'></div>
+<div class="cols" style="margin-top:10px">
+<p class="small center">\(\sin^2\theta+\cos^2\theta=1\)    \(\tan\theta=\dfrac{\sin\theta}{\cos\theta}\)</p>
+<p class="small center">O ângulo mede-se em <strong>radianos</strong>: \(180^\circ=\pi\) rad</p>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Valores notáveis</h2>
-  <p class="small">Completa a tabela (clica para verificar). Usa o círculo trigonométrico se precisares.</p>
-  <table class="tab" style="font-size:0.95em">
-    <tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr>
-    <tr><td>\(\sin\theta\)</td><td>\(0\)</td><td><span class="revelar">\(\frac12\)</span></td><td><span class="revelar">\(\frac{\sqrt2}2\)</span></td><td><span class="revelar">\(\frac{\sqrt3}2\)</span></td><td>\(1\)</td></tr>
-    <tr><td>\(\cos\theta\)</td><td>\(1\)</td><td><span class="revelar">\(\frac{\sqrt3}2\)</span></td><td><span class="revelar">\(\frac{\sqrt2}2\)</span></td><td><span class="revelar">\(\frac12\)</span></td><td>\(0\)</td></tr>
-    <tr><td>\(\tan\theta\)</td><td>\(0\)</td><td><span class="revelar">\(\frac{\sqrt3}3\)</span></td><td><span class="revelar">\(1\)</span></td><td><span class="revelar">\(\sqrt3\)</span></td><td>não definida</td></tr>
-  </table>
-  <div class="bloco ideia fragment" style="margin-top:20px"><div class="bt">Truque</div><div class="bc small">
+<section class="slide" data-id="valores-notaveis" data-title="Valores notáveis" data-sec="Funções">
+<div class="wrap">
+  <h2>Valores notáveis</h2>
+<p class="small">Completa a tabela (clica para verificar). Usa o círculo trigonométrico se precisares.</p>
+<table class="tab" style="font-size:0.95em">
+<tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr>
+<tr><td>\(\sin\theta\)</td><td>\(0\)</td><td><span class="revelar">\(\frac12\)</span></td><td><span class="revelar">\(\frac{\sqrt2}2\)</span></td><td><span class="revelar">\(\frac{\sqrt3}2\)</span></td><td>\(1\)</td></tr>
+<tr><td>\(\cos\theta\)</td><td>\(1\)</td><td><span class="revelar">\(\frac{\sqrt3}2\)</span></td><td><span class="revelar">\(\frac{\sqrt2}2\)</span></td><td><span class="revelar">\(\frac12\)</span></td><td>\(0\)</td></tr>
+<tr><td>\(\tan\theta\)</td><td>\(0\)</td><td><span class="revelar">\(\frac{\sqrt3}3\)</span></td><td><span class="revelar">\(1\)</span></td><td><span class="revelar">\(\sqrt3\)</span></td><td>não definida</td></tr>
+</table>
+<div class="box ideia step" style="margin-top:20px"><span class="k">Truque</span><div class="bc small">
     \(\sin\) de \(0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2\) é \(\frac{\sqrt0}{2},\frac{\sqrt1}{2},\frac{\sqrt2}{2},\frac{\sqrt3}{2},\frac{\sqrt4}{2}\); o cosseno é a mesma sequência ao contrário.
   </div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Funções trigonométricas</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"simples","eixoX":"pi","janela":[-6.6,6.6,-3,3],"altura":380,"funcoes":[{"expr":"sin(x)","cor":"vermelho","rotulo":"sin x","rx":1.3},{"expr":"cos(x)","cor":"verde","rotulo":"cos x","rx":-2.2},{"expr":"tan(x)","cor":"roxo","rotulo":"tan x","rx":-2.7,"lw":2}]}'></div>
-    <div class="small">
-      <table class="tab small">
-        <tr><th></th><th>domínio</th><th>contradomínio</th><th>período</th></tr>
-        <tr><td>\(\sin\)</td><td>\(\R\)</td><td>\([-1,1]\)</td><td>\(2\pi\)</td></tr>
-        <tr><td>\(\cos\)</td><td>\(\R\)</td><td>\([-1,1]\)</td><td>\(2\pi\)</td></tr>
-        <tr><td>\(\tan\)</td><td>\(\R\setminus\{\frac\pi2+k\pi\}\)</td><td>\(\R\)</td><td>\(\pi\)</td></tr>
-      </table>
-      <p class="fragment">\(\sin\) e \(\tan\) são ímpares, \(\cos\) é par.</p>
-      <p class="fragment"><strong>São periódicas, logo não são injetivas!</strong> Para as inverter temos de restringir o domínio.</p>
-    </div>
-  </div>
+<section class="slide" data-id="funcoes-trigonometricas" data-title="Funções trigonométricas" data-sec="Funções">
+<div class="wrap">
+  <h2>Funções trigonométricas</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"simples","eixoX":"pi","janela":[-6.6,6.6,-3,3],"altura":380,"funcoes":[{"expr":"sin(x)","cor":"vermelho","rotulo":"sin x","rx":1.3},{"expr":"cos(x)","cor":"verde","rotulo":"cos x","rx":-2.2},{"expr":"tan(x)","cor":"roxo","rotulo":"tan x","rx":-2.7,"lw":2}]}'></div>
+<div class="small">
+<table class="tab small">
+<tr><th></th><th>domínio</th><th>contradomínio</th><th>período</th></tr>
+<tr><td>\(\sin\)</td><td>\(\R\)</td><td>\([-1,1]\)</td><td>\(2\pi\)</td></tr>
+<tr><td>\(\cos\)</td><td>\(\R\)</td><td>\([-1,1]\)</td><td>\(2\pi\)</td></tr>
+<tr><td>\(\tan\)</td><td>\(\R\setminus\{\frac\pi2+k\pi\}\)</td><td>\(\R\)</td><td>\(\pi\)</td></tr>
+</table>
+<p class="step">\(\sin\) e \(\tan\) são ímpares, \(\cos\) é par.</p>
+<p class="step"><strong>São periódicas, logo não são injetivas!</strong> Para as inverter temos de restringir o domínio.</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- ===================== TRIGONOMÉTRICAS INVERSAS ===================== -->
-<section class="seccao">
+<section class="slide secslide" data-id="sec-funcoes-trigonometricas-inversas" data-title="Funções trigonométricas inversas" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <p class="kicker">Parte 3</p>
   <h1>Funções trigonométricas inversas</h1>
-  <p>\(\arcsin\), \(\arccos\) e \(\arctan\)</p>
+  <p class="lead">\(\arcsin\), \(\arccos\) e \(\arctan\)</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Do seno ao arco-seno</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"inversa","preset":"Seno → arco-seno","eixoX":"pi","altura":400}'></div>
-    <div class="small">
-      <ol>
-        <li class="fragment">O seno não é injetivo: \(\sin x=\frac12\) tem uma infinidade de soluções.</li>
-        <li class="fragment">No intervalo \(\left[-\frac\pi2,\frac\pi2\right]\) o seno é injetivo e toma todos os valores de \([-1,1]\).</li>
-        <li class="fragment">Invertemos o seno <strong>restrito</strong> a esse intervalo: obtemos o <strong>arco-seno</strong>.</li>
-        <li class="fragment">O gráfico de \(\arcsin\) é o simétrico do seno restrito em relação a \(y=x\) (carrega em <b>▶ Refletir</b>).</li>
-      </ol>
-      <p class="small fragment">Experimenta também o cosseno, a tangente e a exponencial.</p>
-    </div>
-  </div>
+<section class="slide" data-id="do-seno-ao-arco-seno" data-title="Do seno ao arco-seno" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <h2>Do seno ao arco-seno</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"inversa","preset":"Seno → arco-seno","eixoX":"pi","altura":400}'></div>
+<div class="small">
+<ol>
+<li class="step">O seno não é injetivo: \(\sin x=\frac12\) tem uma infinidade de soluções.</li>
+<li class="step">No intervalo \(\left[-\frac\pi2,\frac\pi2\right]\) o seno é injetivo e toma todos os valores de \([-1,1]\).</li>
+<li class="step">Invertemos o seno <strong>restrito</strong> a esse intervalo: obtemos o <strong>arco-seno</strong>.</li>
+<li class="step">O gráfico de \(\arcsin\) é o simétrico do seno restrito em relação a \(y=x\) (carrega em <b>▶ Refletir</b>).</li>
+</ol>
+<p class="small step">Experimenta também o cosseno, a tangente e a exponencial.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Arco-seno</h2>
-  <div class="bloco"><div class="bt">Definição</div><div class="bc small">
+<section class="slide" data-id="arco-seno" data-title="Arco-seno" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <h2>Arco-seno</h2>
+<div class="box def"><span class="k">Definição</span><div class="bc small">
     \(\arcsin\colon[-1,1]\to\left[-\frac\pi2,\frac\pi2\right]\) é a inversa do seno restrito a \(\left[-\frac\pi2,\frac\pi2\right]\):
     <p class="center">\(y=\arcsin x\ \Leftrightarrow\ \sin y=x\ \ \text{e}\ \ y\in\left[-\tfrac\pi2,\tfrac\pi2\right]\)</p>
     Lê-se "arco cujo seno é \(x\)".
   </div></div>
-  <div class="cols">
-    <div class="bloco exemplo fragment"><div class="bt">Exemplos</div><div class="bc small">
-      <ul>
-        <li>\(\arcsin\frac12=\frac\pi6\), &nbsp; porque \(\sin\frac\pi6=\frac12\) e \(\frac\pi6\in\left[-\frac\pi2,\frac\pi2\right]\)</li>
-        <li>\(\arcsin(-1)=\) <span class="revelar">\(-\frac\pi2\)</span> &nbsp; \(\arcsin 0=\) <span class="revelar">\(0\)</span> &nbsp; \(\arcsin\frac{\sqrt2}2=\) <span class="revelar">\(\frac\pi4\)</span></li>
-      </ul>
-    </div></div>
-    <div class="bloco obs fragment"><div class="bt">Cuidado</div><div class="bc small">
+<div class="cols">
+<div class="box ex step"><span class="k">Exemplos</span><div class="bc small">
+<ul>
+<li>\(\arcsin\frac12=\frac\pi6\),   porque \(\sin\frac\pi6=\frac12\) e \(\frac\pi6\in\left[-\frac\pi2,\frac\pi2\right]\)</li>
+<li>\(\arcsin(-1)=\) <span class="revelar">\(-\frac\pi2\)</span>   \(\arcsin 0=\) <span class="revelar">\(0\)</span>   \(\arcsin\frac{\sqrt2}2=\) <span class="revelar">\(\frac\pi4\)</span></li>
+</ul>
+</div></div>
+<div class="box nota step"><span class="k">Cuidado</span><div class="bc small">
       \(\sin(\arcsin x)=x\) para todo o \(x\in[-1,1]\), mas \(\arcsin(\sin x)=x\) <strong>só</strong> se \(x\in\left[-\frac\pi2,\frac\pi2\right]\).
       <p class="center" style="margin:4px 0 0">\(\arcsin\big(\sin\tfrac{5\pi}2\big)=\arcsin\big(\sin\tfrac{\pi}2\big)=\tfrac\pi2\)</p>
-    </div></div>
-  </div>
+</div></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Arco-cosseno e arco-tangente</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco"><div class="bt">Arco-cosseno</div><div class="bc small">
+<section class="slide" data-id="arco-cosseno-e-arco-tangente" data-title="Arco-cosseno e arco-tangente" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <h2>Arco-cosseno e arco-tangente</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Arco-cosseno</span><div class="bc small">
         \(\arccos\colon[-1,1]\to[0,\pi]\), inversa do cosseno restrito a \([0,\pi]\):
         <p class="center">\(y=\arccos x\ \Leftrightarrow\ \cos y=x\ \text{e}\ y\in[0,\pi]\)</p>
-      </div></div>
-      <div class="grafico" data-config='{"modo":"simples","janela":[-1.6,1.6,-0.5,3.6],"altura":220,"funcoes":[{"expr":"arccos(x)","cor":"verde","rotulo":"arccos x","rx":-0.9}],"pontos":[{"x":-1,"y":3.14159,"cor":"verde"},{"x":1,"y":0,"cor":"verde"}]}'></div>
-    </div>
-    <div>
-      <div class="bloco"><div class="bt">Arco-tangente</div><div class="bc small">
+</div></div>
+<div class="grafico" data-config='{"modo":"simples","janela":[-1.6,1.6,-0.5,3.6],"altura":220,"funcoes":[{"expr":"arccos(x)","cor":"verde","rotulo":"arccos x","rx":-0.9}],"pontos":[{"x":-1,"y":3.14159,"cor":"verde"},{"x":1,"y":0,"cor":"verde"}]}'></div>
+</div>
+<div>
+<div class="box def"><span class="k">Arco-tangente</span><div class="bc small">
         \(\arctan\colon\R\to\left]-\frac\pi2,\frac\pi2\right[\), inversa da tangente restrita a \(\left]-\frac\pi2,\frac\pi2\right[\):
         <p class="center">\(y=\arctan x\ \Leftrightarrow\ \tan y=x\ \text{e}\ y\in\left]-\tfrac\pi2,\tfrac\pi2\right[\)</p>
-      </div></div>
-      <div class="grafico" data-config='{"modo":"simples","janela":[-8,8,-2.2,2.2],"altura":220,"funcoes":[{"expr":"arctan(x)","cor":"roxo","rotulo":"arctan x","rx":3}],"assintotas":[{"m":0,"b":1.5708,"rotulo":"y = π/2"},{"m":0,"b":-1.5708,"rotulo":"y = −π/2"}]}'></div>
-    </div>
-  </div>
+</div></div>
+<div class="grafico" data-config='{"modo":"simples","janela":[-8,8,-2.2,2.2],"altura":220,"funcoes":[{"expr":"arctan(x)","cor":"roxo","rotulo":"arctan x","rx":3}],"assintotas":[{"m":0,"b":1.5708,"rotulo":"y = π/2"},{"m":0,"b":-1.5708,"rotulo":"y = −π/2"}]}'></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Resumo: funções trigonométricas inversas</h2>
-  <table class="tab" style="font-size:0.85em">
-    <tr><th></th><th>domínio</th><th>contradomínio</th><th>monotonia</th><th>zeros</th><th>assíntotas</th></tr>
-    <tr><td>\(\arcsin x\)</td><td>\([-1,1]\)</td><td>\(\left[-\frac\pi2,\frac\pi2\right]\)</td><td>crescente</td><td>\(x=0\)</td><td>não tem</td></tr>
-    <tr><td>\(\arccos x\)</td><td>\([-1,1]\)</td><td>\([0,\pi]\)</td><td>decrescente</td><td>\(x=1\)</td><td>não tem</td></tr>
-    <tr><td>\(\arctan x\)</td><td>\(\R\)</td><td>\(\left]-\frac\pi2,\frac\pi2\right[\)</td><td>crescente</td><td>\(x=0\)</td><td>\(y=\pm\frac\pi2\) (horizontais)</td></tr>
-  </table>
-  <div class="cols" style="margin-top:18px">
-    <div class="bloco obs fragment"><div class="bt">Relações</div><div class="bc small">\(\arccos x=\frac\pi2-\arcsin x\) &nbsp; e &nbsp; \(\arcsin(-x)=-\arcsin x\), \(\arctan(-x)=-\arctan x\)</div></div>
-    <div class="bloco fragment"><div class="bt">Derivadas (veremos adiante)</div><div class="bc small">
+<section class="slide" data-id="resumo-funcoes-trigonometricas-inversas" data-title="Resumo: funções trigonométricas inversas" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <h2>Resumo: funções trigonométricas inversas</h2>
+<table class="tab" style="font-size:0.85em">
+<tr><th></th><th>domínio</th><th>contradomínio</th><th>monotonia</th><th>zeros</th><th>assíntotas</th></tr>
+<tr><td>\(\arcsin x\)</td><td>\([-1,1]\)</td><td>\(\left[-\frac\pi2,\frac\pi2\right]\)</td><td>crescente</td><td>\(x=0\)</td><td>não tem</td></tr>
+<tr><td>\(\arccos x\)</td><td>\([-1,1]\)</td><td>\([0,\pi]\)</td><td>decrescente</td><td>\(x=1\)</td><td>não tem</td></tr>
+<tr><td>\(\arctan x\)</td><td>\(\R\)</td><td>\(\left]-\frac\pi2,\frac\pi2\right[\)</td><td>crescente</td><td>\(x=0\)</td><td>\(y=\pm\frac\pi2\) (horizontais)</td></tr>
+</table>
+<div class="cols" style="margin-top:18px">
+<div class="box nota step"><span class="k">Relações</span><div class="bc small">\(\arccos x=\frac\pi2-\arcsin x\)   e   \(\arcsin(-x)=-\arcsin x\), \(\arctan(-x)=-\arctan x\)</div></div>
+<div class="box def step"><span class="k">Derivadas (veremos adiante)</span><div class="bc small">
       \((\arcsin x)'=\dfrac{1}{\sqrt{1-x^2}}\), \(\ (\arccos x)'=-\dfrac{1}{\sqrt{1-x^2}}\), \(\ (\arctan x)'=\dfrac{1}{1+x^2}\)
     </div></div>
-  </div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Pergunta rápida: calcula o arco</h2>
-  <div class="gerador-trig-inv" style="margin-top:30px"></div>
+<section class="slide" data-id="pergunta-rapida-calcula-o-arco" data-title="Pergunta rápida: calcula o arco" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <h2>Pergunta rápida: calcula o arco</h2>
+<div class="gerador-trig-inv" style="margin-top:30px"></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercícios (ficha de trigonometria inversa)</h2>
-  <div class="cols">
-    <div class="bloco exercicio"><div class="bt">Domínios</div><div class="bc small">
-      <ul style="line-height:1.6">
-        <li>\(f(x)=x\arcsin(x-1)\): &nbsp; <span class="revelar">\(-1\le x-1\le1\Leftrightarrow 0\le x\le2\), \(D_f=[0,2]\)</span></li>
-        <li>\(f(x)=\dfrac{x\arccos(2x)}{x-1}\): &nbsp; <span class="revelar">\(-\frac12\le x\le\frac12\) e \(x\ne1\): \(D_f=\left[-\frac12,\frac12\right]\)</span></li>
-        <li>\(f(x)=\arcsin\frac x2-5e^x\): &nbsp; <span class="revelar">\(D_f=[-2,2]\)</span></li>
-      </ul>
-    </div></div>
-    <div class="bloco exercicio"><div class="bt">Cálculos e equações</div><div class="bc small">
-      <ul style="line-height:1.6">
-        <li>\(\arccos\big(\cos\frac{5\pi}2\big)=\) <span class="revelar">\(\arccos\big(\cos\frac\pi2\big)=\frac\pi2\)</span></li>
-        <li>\(\sin(\cos0)-\arcsin\big(\sin\frac\pi3\big)=\) <span class="revelar">\(\sin1-\frac\pi3\)</span></li>
-        <li>Uma solução de \(\sin x=\frac13\): <span class="revelar">\(x=\arcsin\frac13\)</span></li>
-        <li>Uma solução de \(\tan(x+1)-2=0\): <span class="revelar">\(x=\arctan2-1\)</span></li>
-      </ul>
-    </div></div>
-  </div>
+<section class="slide" data-id="exercicios-ficha-de-trigonometria-inversa" data-title="Exercícios (ficha de trigonometria inversa)" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <h2>Exercícios (ficha de trigonometria inversa)</h2>
+<div class="cols">
+<div class="box exr"><span class="k">Domínios</span><div class="bc small">
+<ul style="line-height:1.6">
+<li>\(f(x)=x\arcsin(x-1)\):   <span class="revelar">\(-1\le x-1\le1\Leftrightarrow 0\le x\le2\), \(D_f=[0,2]\)</span></li>
+<li>\(f(x)=\dfrac{x\arccos(2x)}{x-1}\):   <span class="revelar">\(-\frac12\le x\le\frac12\) e \(x\ne1\): \(D_f=\left[-\frac12,\frac12\right]\)</span></li>
+<li>\(f(x)=\arcsin\frac x2-5e^x\):   <span class="revelar">\(D_f=[-2,2]\)</span></li>
+</ul>
+</div></div>
+<div class="box exr"><span class="k">Cálculos e equações</span><div class="bc small">
+<ul style="line-height:1.6">
+<li>\(\arccos\big(\cos\frac{5\pi}2\big)=\) <span class="revelar">\(\arccos\big(\cos\frac\pi2\big)=\frac\pi2\)</span></li>
+<li>\(\sin(\cos0)-\arcsin\big(\sin\frac\pi3\big)=\) <span class="revelar">\(\sin1-\frac\pi3\)</span></li>
+<li>Uma solução de \(\sin x=\frac13\): <span class="revelar">\(x=\arcsin\frac13\)</span></li>
+<li>Uma solução de \(\tan(x+1)-2=0\): <span class="revelar">\(x=\arctan2-1\)</span></li>
+</ul>
+</div></div>
+</div>
+</div>
 </section>
 
-<!-- ===================== LIMITES ===================== -->
-<section class="seccao">
+<section class="slide secslide" data-id="sec-limites-continuidade-e-assintotas" data-title="Limites, continuidade e assíntotas" data-sec="Limites, continuidade e assíntotas">
+<div class="wrap">
+  <p class="kicker">Parte 4</p>
   <h1>Limites, continuidade e assíntotas</h1>
-  <p>Revisão</p>
+  <p class="lead">Revisão</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Limite num ponto</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"limite","f":"(x*x-1)/(x-1)","a":1,"L":2,"janela":[-2,4,-1,5],"altura":380,"x0":2.6}'></div>
-    <div class="small">
-      <p>\(f(x)=\dfrac{x^2-1}{x-1}\) não está definida em \(x=1\), mas</p>
-      <p class="center">\(\displaystyle\lim_{x\to1}\frac{x^2-1}{x-1}=\lim_{x\to1}\frac{(x-1)(x+1)}{x-1}=2\)</p>
-      <div class="bloco obs fragment"><div class="bt">Limites laterais</div><div class="bc">
+<section class="slide" data-id="limite-num-ponto" data-title="Limite num ponto" data-sec="Limites, continuidade e assíntotas">
+<div class="wrap">
+  <h2>Limite num ponto</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"limite","f":"(x*x-1)/(x-1)","a":1,"L":2,"janela":[-2,4,-1,5],"altura":380,"x0":2.6}'></div>
+<div class="small">
+<p>\(f(x)=\dfrac{x^2-1}{x-1}\) não está definida em \(x=1\), mas</p>
+<p class="center">\(\displaystyle\lim_{x\to1}\frac{x^2-1}{x-1}=\lim_{x\to1}\frac{(x-1)(x+1)}{x-1}=2\)</p>
+<div class="box nota step"><span class="k">Limites laterais</span><div class="bc">
         \(\lim_{x\to a}f(x)\) existe se e só se os limites laterais \(\lim_{x\to a^-}f(x)\) e \(\lim_{x\to a^+}f(x)\) existem e são iguais.
       </div></div>
-      <p class="small">Arrasta o ponto laranja ou usa os botões para aproximar \(x\) de \(1\).</p>
-    </div>
-  </div>
+<p class="small">Arrasta o ponto laranja ou usa os botões para aproximar \(x\) de \(1\).</p>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Continuidade</h2>
-  <div class="bloco"><div class="bt">Definição</div><div class="bc small">
+<section class="slide" data-id="continuidade" data-title="Continuidade" data-sec="Limites, continuidade e assíntotas">
+<div class="wrap">
+  <h2>Continuidade</h2>
+<div class="box def"><span class="k">Definição</span><div class="bc small">
     \(f\) é <strong>contínua</strong> em \(a\in D_f\) se \(\displaystyle\lim_{x\to a}f(x)=f(a)\). As funções polinomiais, racionais, exponenciais, logarítmicas e trigonométricas (e as suas inversas) são contínuas no seu domínio, bem como somas, produtos, quocientes e compostas de funções contínuas.
   </div></div>
-  <div class="bloco exemplo fragment"><div class="bt">Exemplo (ficha)</div><div class="bc small">
-    <div class="cols">
-      <p class="center">\(f(x)=\begin{cases}\dfrac{x^2-4}{x+2}, & x<-2\\[6pt] 2x, & x\ge-2\end{cases}\)</p>
-      <div>
-        <p>Para \(x\ne-2\) é contínua (quociente de contínuas / polinomial). Em \(x=-2\):</p>
-        <p><span class="revelar">\(\lim_{x\to-2^-}\frac{(x-2)(x+2)}{x+2}=-4\), \(\lim_{x\to-2^+}2x=-4=f(-2)\)</span></p>
-        <p><span class="revelar">Logo \(f\) é contínua em todo o domínio.</span></p>
-      </div>
-    </div>
-  </div></div>
+<div class="box ex step"><span class="k">Exemplo (ficha)</span><div class="bc small">
+<div class="cols">
+<p class="center">\(f(x)=\begin{cases}\dfrac{x^2-4}{x+2}, &amp; x&lt;-2\\[6pt] 2x, &amp; x\ge-2\end{cases}\)</p>
+<div>
+<p>Para \(x\ne-2\) é contínua (quociente de contínuas / polinomial). Em \(x=-2\):</p>
+<p><span class="revelar">\(\lim_{x\to-2^-}\frac{(x-2)(x+2)}{x+2}=-4\), \(\lim_{x\to-2^+}2x=-4=f(-2)\)</span></p>
+<p><span class="revelar">Logo \(f\) é contínua em todo o domínio.</span></p>
+</div>
+</div>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Indeterminações</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco"><div class="bt">Símbolos de indeterminação</div><div class="bc center">
+<section class="slide" data-id="indeterminacoes" data-title="Indeterminações" data-sec="Limites, continuidade e assíntotas">
+<div class="wrap">
+  <h2>Indeterminações</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Símbolos de indeterminação</span><div class="bc center">
         \(\infty-\infty,\quad \dfrac00,\quad \dfrac\infty\infty,\quad 0\times\infty,\quad 0^0,\quad \infty^0,\quad 1^\infty\)
       </div></div>
-      <div class="bloco obs"><div class="bt">Técnicas habituais</div><div class="bc small">
-        <ul>
-          <li>\(\frac00\) com polinómios: <strong>fatorizar</strong> e simplificar</li>
-          <li>\(\frac\infty\infty\) e \(\infty-\infty\): pôr em <strong>evidência</strong> o termo que cresce mais depressa</li>
-          <li>Com raízes: multiplicar pelo <strong>conjugado</strong></li>
-        </ul>
+<div class="box nota"><span class="k">Técnicas habituais</span><div class="bc small">
+<ul>
+<li>\(\frac00\) com polinómios: <strong>fatorizar</strong> e simplificar</li>
+<li>\(\frac\infty\infty\) e \(\infty-\infty\): pôr em <strong>evidência</strong> o termo que cresce mais depressa</li>
+<li>Com raízes: multiplicar pelo <strong>conjugado</strong></li>
+</ul>
+</div></div>
+</div>
+<div>
+<div class="box def"><span class="k">Ordem de crescimento (quando \(x\to+\infty\))</span><div class="bc center">
+        \(c\ \ll\ \ln x\ \ll\ x^n\ \ll\ a^x\ \ll\ x^x\)   (\(a&gt;1\))
       </div></div>
-    </div>
-    <div>
-      <div class="bloco"><div class="bt">Ordem de crescimento (quando \(x\to+\infty\))</div><div class="bc center">
-        \(c\ \ll\ \ln x\ \ll\ x^n\ \ll\ a^x\ \ll\ x^x\) &nbsp; (\(a>1\))
-      </div></div>
-      <div class="bloco"><div class="bt">Limites notáveis</div><div class="bc center">
+<div class="box def"><span class="k">Limites notáveis</span><div class="bc center">
         \(\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1,\qquad\lim_{x\to0}\frac{e^x-1}{x}=1,\qquad\lim_{x\to+\infty}\Big(1+\frac1x\Big)^x=e\)
       </div></div>
-      <div class="bloco ideia fragment"><div class="bt">Novidade</div><div class="bc small">Muitas destas indeterminações resolvem-se de forma sistemática com a <strong>regra de Cauchy</strong>, que veremos a seguir às derivadas.</div></div>
-    </div>
-  </div>
+<div class="box ideia step"><span class="k">Novidade</span><div class="bc small">Muitas destas indeterminações resolvem-se de forma sistemática com a <strong>regra de Cauchy</strong>, que veremos a seguir às derivadas.</div></div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercícios: limites (ficha)</h2>
-  <div class="bloco exercicio"><div class="bt">Calcule, caso existam</div><div class="bc">
-    <div class="cols" style="line-height:2.2">
-      <div>
-        <p>(a) \(\displaystyle\lim_{x\to3}\frac{x^2-2x-3}{9-x^2}=\) <span class="revelar">\(\displaystyle\lim_{x\to3}\frac{(x-3)(x+1)}{(3-x)(3+x)}=-\frac23\)</span></p>
-        <p>(b) \(\displaystyle\lim_{x\to+\infty}\frac{x(4x^2-x)}{(x^2+1)(x^2+2)}=\) <span class="revelar">\(0\) (grau 3 sobre grau 4)</span></p>
-      </div>
-      <div>
-        <p>(c) \(\displaystyle\lim_{x\to+\infty}\frac{2x-5x^3}{3-2x^2+x^3}=\) <span class="revelar">\(\displaystyle\lim\frac{-5x^3}{x^3}=-5\)</span></p>
-        <p>(d) \(\displaystyle\lim_{x\to1}\frac{x^2-1}{2-\sqrt{x+3}}=\) <span class="revelar">\(\displaystyle\lim\frac{(x^2-1)(2+\sqrt{x+3})}{1-x}=-8\)</span></p>
-      </div>
-    </div>
-  </div></div>
+<section class="slide" data-id="exercicios-limites-ficha" data-title="Exercícios: limites (ficha)" data-sec="Limites, continuidade e assíntotas">
+<div class="wrap">
+  <h2>Exercícios: limites (ficha)</h2>
+<div class="box exr"><span class="k">Calcule, caso existam</span><div class="bc">
+<div class="cols" style="line-height:2.2">
+<div>
+<p>(a) \(\displaystyle\lim_{x\to3}\frac{x^2-2x-3}{9-x^2}=\) <span class="revelar">\(\displaystyle\lim_{x\to3}\frac{(x-3)(x+1)}{(3-x)(3+x)}=-\frac23\)</span></p>
+<p>(b) \(\displaystyle\lim_{x\to+\infty}\frac{x(4x^2-x)}{(x^2+1)(x^2+2)}=\) <span class="revelar">\(0\) (grau 3 sobre grau 4)</span></p>
+</div>
+<div>
+<p>(c) \(\displaystyle\lim_{x\to+\infty}\frac{2x-5x^3}{3-2x^2+x^3}=\) <span class="revelar">\(\displaystyle\lim\frac{-5x^3}{x^3}=-5\)</span></p>
+<p>(d) \(\displaystyle\lim_{x\to1}\frac{x^2-1}{2-\sqrt{x+3}}=\) <span class="revelar">\(\displaystyle\lim\frac{(x^2-1)(2+\sqrt{x+3})}{1-x}=-8\)</span></p>
+</div>
+</div>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Assíntotas</h2>
-  <div class="cols">
-    <div class="small">
-      <div class="bloco"><div class="bt">Verticais</div><div class="bc">
+<section class="slide" data-id="assintotas" data-title="Assíntotas" data-sec="Limites, continuidade e assíntotas">
+<div class="wrap">
+  <h2>Assíntotas</h2>
+<div class="cols">
+<div class="small">
+<div class="box def"><span class="k">Verticais</span><div class="bc">
         \(x=a\) é assíntota vertical se \(\lim_{x\to a^-}f(x)\) ou \(\lim_{x\to a^+}f(x)\) é \(\pm\infty\).
       </div></div>
-      <div class="bloco"><div class="bt">Não verticais (horizontais ou oblíquas)</div><div class="bc">
+<div class="box def"><span class="k">Não verticais (horizontais ou oblíquas)</span><div class="bc">
         \(y=mx+b\) quando \(x\to\pm\infty\), com
         <p class="center">\(\displaystyle m=\lim_{x\to\pm\infty}\frac{f(x)}{x}\)</p>
-        <p class="center">\(\displaystyle b=\lim_{x\to\pm\infty}\big(f(x)-mx\big)\)</p>
-      </div></div>
-      <div class="bloco exemplo fragment"><div class="bt">Exemplo: \(f(x)=\dfrac{2x^2+3x+1}{x-2}\)</div><div class="bc">
-        <p>\(m=\lim\frac{2x^2+3x+1}{x^2-2x}=2\), &nbsp; \(b=\lim\frac{7x+1}{x-2}=7\)</p>
-        <p class="fragment">Assíntota oblíqua \(y=2x+7\) e assíntota vertical \(x=2\).</p>
-      </div></div>
-    </div>
-    <div class="grafico" data-config='{"modo":"simples","janela":[-12,14,-25,45],"altura":420,"funcoes":[{"expr":"(2*x*x+3*x+1)/(x-2)","cor":"azul","rotulo":"f","rx":6}],"assintotas":[{"x":2,"rotulo":"x = 2"},{"m":2,"b":7,"rotulo":"y = 2x + 7"}],"assintotasVisiveis":false}'></div>
-  </div>
+<p class="center">\(\displaystyle b=\lim_{x\to\pm\infty}\big(f(x)-mx\big)\)</p>
+</div></div>
+<div class="box ex step"><span class="k">Exemplo: \(f(x)=\dfrac{2x^2+3x+1}{x-2}\)</span><div class="bc">
+<p>\(m=\lim\frac{2x^2+3x+1}{x^2-2x}=2\),   \(b=\lim\frac{7x+1}{x-2}=7\)</p>
+<p class="step">Assíntota oblíqua \(y=2x+7\) e assíntota vertical \(x=2\).</p>
+</div></div>
+</div>
+<div class="grafico" data-config='{"modo":"simples","janela":[-12,14,-25,45],"altura":420,"funcoes":[{"expr":"(2*x*x+3*x+1)/(x-2)","cor":"azul","rotulo":"f","rx":6}],"assintotas":[{"x":2,"rotulo":"x = 2"},{"m":2,"b":7,"rotulo":"y = 2x + 7"}],"assintotasVisiveis":false}'></div>
+</div>
+</div>
 </section>
 
-<!-- ===================== DERIVADAS ===================== -->
-<section class="seccao">
+<section class="slide secslide" data-id="sec-derivadas" data-title="Derivadas" data-sec="Derivadas">
+<div class="wrap">
+  <p class="kicker">Parte 5</p>
   <h1>Derivadas</h1>
-  <p>Revisão</p>
+  <p class="lead">Revisão</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Derivada num ponto</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"secante","f":"x*x","a":1,"h":2,"janela":[-2,5,-2,12],"altura":400}'></div>
-    <div class="small">
-      <div class="bloco"><div class="bt">Taxa média de variação</div><div class="bc">Entre \(a\) e \(b\): \(\ \dfrac{f(b)-f(a)}{b-a}\) &nbsp; (declive da reta secante)</div></div>
-      <div class="bloco"><div class="bt">Derivada de \(f\) em \(a\)</div><div class="bc">
-        <p class="center" style="margin:0">\(\displaystyle f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\)</p>
-        <p class="center" style="margin:0">\(\displaystyle \phantom{f'(a)}=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\)</p>
-        <p>É o declive da reta <strong>tangente</strong> ao gráfico em \(a\).</p>
-      </div></div>
-      <div class="bloco exemplo fragment"><div class="bt">Exemplo</div><div class="bc">
+<section class="slide" data-id="derivada-num-ponto" data-title="Derivada num ponto" data-sec="Derivadas">
+<div class="wrap">
+  <h2>Derivada num ponto</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"secante","f":"x*x","a":1,"h":2,"janela":[-2,5,-2,12],"altura":400}'></div>
+<div class="small">
+<div class="box def"><span class="k">Taxa média de variação</span><div class="bc">Entre \(a\) e \(b\): \(\ \dfrac{f(b)-f(a)}{b-a}\)   (declive da reta secante)</div></div>
+<div class="box def"><span class="k">Derivada de \(f\) em \(a\)</span><div class="bc">
+<p class="center" style="margin:0">\(\displaystyle f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\)</p>
+<p class="center" style="margin:0">\(\displaystyle \phantom{f'(a)}=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\)</p>
+<p>É o declive da reta <strong>tangente</strong> ao gráfico em \(a\).</p>
+</div></div>
+<div class="box ex step"><span class="k">Exemplo</span><div class="bc">
         \(f(x)=x^2\), \(a=3\):
         <p class="center" style="margin:2px 0">\(\displaystyle\lim_{x\to3}\frac{x^2-3^2}{x-3}=\lim_{x\to3}(x+3)=6\)</p>
         Em geral, \(f'(x)=2x\).
       </div></div>
-    </div>
-  </div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Regras de derivação</h2>
-  <div class="cols">
-    <div class="bloco"><div class="bt">Operações</div><div class="bc" style="line-height:1.9">
-      \((f\pm g)'=f'\pm g'\)<br>
-      \((f\cdot g)'=f'g+fg'\)<br>
-      \(\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}\)<br>
-      \((f\circ g)'(x)=f'\big(g(x)\big)\cdot g'(x)\) &nbsp; <span class="small muted">(regra da cadeia)</span>
-    </div></div>
-    <div class="bloco"><div class="bt">Tabela (com \(u=u(x)\))</div><div class="bc small" style="line-height:1.75">
-      \((c)'=0\), \(\ (u^n)'=n\,u^{n-1}u'\)<br>
-      \((e^u)'=u'e^u\), \(\ (a^u)'=u'a^u\ln a\)<br>
-      \((\ln u)'=\dfrac{u'}{u}\)<br>
-      \((\sin u)'=u'\cos u\), \(\ (\cos u)'=-u'\sin u\), \(\ (\tan u)'=\dfrac{u'}{\cos^2u}\)<br>
+<section class="slide" data-id="regras-de-derivacao" data-title="Regras de derivação" data-sec="Derivadas">
+<div class="wrap">
+  <h2>Regras de derivação</h2>
+<div class="cols">
+<div class="box def"><span class="k">Operações</span><div class="bc" style="line-height:1.9">
+      \((f\pm g)'=f'\pm g'\)<br/>
+      \((f\cdot g)'=f'g+fg'\)<br/>
+      \(\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}\)<br/>
+      \((f\circ g)'(x)=f'\big(g(x)\big)\cdot g'(x)\)   <span class="small muted">(regra da cadeia)</span>
+</div></div>
+<div class="box def"><span class="k">Tabela (com \(u=u(x)\))</span><div class="bc small" style="line-height:1.75">
+      \((c)'=0\), \(\ (u^n)'=n\,u^{n-1}u'\)<br/>
+      \((e^u)'=u'e^u\), \(\ (a^u)'=u'a^u\ln a\)<br/>
+      \((\ln u)'=\dfrac{u'}{u}\)<br/>
+      \((\sin u)'=u'\cos u\), \(\ (\cos u)'=-u'\sin u\), \(\ (\tan u)'=\dfrac{u'}{\cos^2u}\)<br/>
       \((\arcsin u)'=\dfrac{u'}{\sqrt{1-u^2}}\), \(\ (\arccos u)'=-\dfrac{u'}{\sqrt{1-u^2}}\), \(\ (\arctan u)'=\dfrac{u'}{1+u^2}\)
     </div></div>
-  </div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Flashcards: derivadas</h2>
-  <p class="tiny muted">Clica num cartão para o virar.</p>
-  <div class="flashcards">
-    <div class="flash"><div class="in"><div class="f">\((x^5)'\)</div><div class="v">\(5x^4\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\((e^{3x})'\)</div><div class="v">\(3e^{3x}\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\((\ln(x^2+1))'\)</div><div class="v">\(\dfrac{2x}{x^2+1}\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\((\sin(2x))'\)</div><div class="v">\(2\cos(2x)\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\((x\,e^x)'\)</div><div class="v">\(e^x+xe^x=(1+x)e^x\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\((\arctan(2x))'\)</div><div class="v">\(\dfrac{2}{1+4x^2}\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\((\arcsin(x^2))'\)</div><div class="v">\(\dfrac{2x}{\sqrt{1-x^4}}\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(\left(\dfrac{\ln x}{x}\right)'\)</div><div class="v">\(\dfrac{\frac1x\cdot x-\ln x}{x^2}=\dfrac{1-\ln x}{x^2}\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\((\cos^2 x)'\)</div><div class="v">\(-2\sin x\cos x\)</div></div></div>
-  </div>
+<section class="slide" data-id="flashcards-derivadas" data-title="Flashcards: derivadas" data-sec="Derivadas" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards: derivadas</h2>
+  <div class="ctrl" style="margin:-.3em 0 .5em"><span class="small muted">Clica num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+<div class="flashcards fc3" data-out="cards">
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((x^5)'\)</div></div><div class="fc-b"><div>\(5x^4\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((e^{3x})'\)</div></div><div class="fc-b"><div>\(3e^{3x}\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\ln(x^2+1))'\)</div></div><div class="fc-b"><div>\(\dfrac{2x}{x^2+1}\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\sin(2x))'\)</div></div><div class="fc-b"><div>\(2\cos(2x)\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((x\,e^x)'\)</div></div><div class="fc-b"><div>\(e^x+xe^x=(1+x)e^x\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\arctan(2x))'\)</div></div><div class="fc-b"><div>\(\dfrac{2}{1+4x^2}\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\arcsin(x^2))'\)</div></div><div class="fc-b"><div>\(\dfrac{2x}{\sqrt{1-x^4}}\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\left(\dfrac{\ln x}{x}\right)'\)</div></div><div class="fc-b"><div>\(\dfrac{\frac1x\cdot x-\ln x}{x^2}=\dfrac{1-\ln x}{x^2}\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\cos^2 x)'\)</div></div><div class="fc-b"><div>\(-2\sin x\cos x\)</div></div></div></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Monotonia, extremos e concavidades</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"derivadas","f":"(x*x-2*x)*exp(x)","df":"(x*x-2)*exp(x)","d2f":"(x*x+2*x-2)*exp(x)","janela":[-7,2.6,-4,3],"altura":390}'></div>
-    <div class="small">
-      <div class="bloco"><div class="bt">1.ª derivada</div><div class="bc">\(f'>0\): crescente; \(f'<0\): decrescente. Os <strong>extremos</strong> estão onde \(f'\) muda de sinal.</div></div>
-      <div class="bloco"><div class="bt">2.ª derivada</div><div class="bc">\(f''>0\): concavidade voltada para cima; \(f''<0\): para baixo. Os <strong>pontos de inflexão</strong> estão onde \(f''\) muda de sinal.</div></div>
-      <p>Exemplo: \(f(x)=(x^2-2x)e^x\). Liga "Monotonia" ou "Concavidades".</p>
-    </div>
-  </div>
+<section class="slide" data-id="monotonia-extremos-e-concavidades" data-title="Monotonia, extremos e concavidades" data-sec="Derivadas">
+<div class="wrap">
+  <h2>Monotonia, extremos e concavidades</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"derivadas","f":"(x*x-2*x)*exp(x)","df":"(x*x-2)*exp(x)","d2f":"(x*x+2*x-2)*exp(x)","janela":[-7,2.6,-4,3],"altura":390}'></div>
+<div class="small">
+<div class="box def"><span class="k">1.ª derivada</span><div class="bc">\(f'&gt;0\): crescente; \(f'&lt;0\): decrescente. Os <strong>extremos</strong> estão onde \(f'\) muda de sinal.</div></div>
+<div class="box def"><span class="k">2.ª derivada</span><div class="bc">\(f''&gt;0\): concavidade voltada para cima; \(f''&lt;0\): para baixo. Os <strong>pontos de inflexão</strong> estão onde \(f''\) muda de sinal.</div></div>
+<p>Exemplo: \(f(x)=(x^2-2x)e^x\). Liga "Monotonia" ou "Concavidades".</p>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplo: \(f(x)=(x^2-2x)\,e^x\)</h2>
-  <div class="cols">
-    <div class="bloco exemplo"><div class="bt">Monotonia e extremos</div><div class="bc small">
-      <p class="fragment">\(f'(x)=(2x-2)e^x+(x^2-2x)e^x=(x^2-2)e^x\)</p>
-      <p class="fragment">\(f'(x)=0\Leftrightarrow x^2=2\Leftrightarrow x=\pm\sqrt2\) &nbsp; (porque \(e^x>0\))</p>
-      <table class="tab fragment" style="font-size:0.95em">
-        <tr><td>\(x\)</td><td>\(-\infty\)</td><td>\(-\sqrt2\)</td><td></td><td>\(\sqrt2\)</td><td>\(+\infty\)</td></tr>
-        <tr><td>\(f'\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td></tr>
-        <tr><td>\(f\)</td><td>↗</td><td>máx.</td><td>↘</td><td>mín.</td><td>↗</td></tr>
-      </table>
-    </div></div>
-    <div class="bloco exemplo"><div class="bt">Concavidades</div><div class="bc small">
-      <p class="fragment">\(f''(x)=2x\,e^x+(x^2-2)e^x=(x^2+2x-2)e^x\)</p>
-      <p class="fragment">\(f''(x)=0\Leftrightarrow x=-1\pm\sqrt3\)</p>
-      <p class="fragment">Concavidade para cima em \(]-\infty,-1-\sqrt3[\) e em \(]-1+\sqrt3,+\infty[\); para baixo entre os dois; pontos de inflexão em \(x=-1\pm\sqrt3\).</p>
-      <p class="fragment">Zeros de \(f\): <span class="revelar">\(x(x-2)e^x=0\Leftrightarrow x=0\ \vee\ x=2\)</span></p>
-    </div></div>
-  </div>
+<section class="slide" data-id="exemplo-f-x-x2-2x-ex" data-title="Exemplo: f(x) = (x² − 2x)eˣ" data-sec="Derivadas">
+<div class="wrap">
+  <h2>Exemplo: \(f(x)=(x^2-2x)\,e^x\)</h2>
+<div class="cols">
+<div class="box ex"><span class="k">Monotonia e extremos</span><div class="bc small">
+<p class="step">\(f'(x)=(2x-2)e^x+(x^2-2x)e^x=(x^2-2)e^x\)</p>
+<p class="step">\(f'(x)=0\Leftrightarrow x^2=2\Leftrightarrow x=\pm\sqrt2\)   (porque \(e^x&gt;0\))</p>
+<table class="tab step" style="font-size:0.95em">
+<tr><td>\(x\)</td><td>\(-\infty\)</td><td>\(-\sqrt2\)</td><td></td><td>\(\sqrt2\)</td><td>\(+\infty\)</td></tr>
+<tr><td>\(f'\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\)</td><td>↗</td><td>máx.</td><td>↘</td><td>mín.</td><td>↗</td></tr>
+</table>
+</div></div>
+<div class="box ex"><span class="k">Concavidades</span><div class="bc small">
+<p class="step">\(f''(x)=2x\,e^x+(x^2-2)e^x=(x^2+2x-2)e^x\)</p>
+<p class="step">\(f''(x)=0\Leftrightarrow x=-1\pm\sqrt3\)</p>
+<p class="step">Concavidade para cima em \(]-\infty,-1-\sqrt3[\) e em \(]-1+\sqrt3,+\infty[\); para baixo entre os dois; pontos de inflexão em \(x=-1\pm\sqrt3\).</p>
+<p class="step">Zeros de \(f\): <span class="revelar">\(x(x-2)e^x=0\Leftrightarrow x=0\ \vee\ x=2\)</span></p>
+</div></div>
+</div>
+</div>
 </section>
 
-<!-- ===================== REGRA DE CAUCHY ===================== -->
-<section class="seccao">
+<section class="slide secslide" data-id="sec-regra-de-cauchy" data-title="Regra de Cauchy" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <p class="kicker">Parte 6</p>
   <h1>Regra de Cauchy</h1>
-  <p>Levantar indeterminações \(\frac00\) e \(\frac\infty\infty\) usando derivadas</p>
+  <p class="lead">Levantar indeterminações \(\frac00\) e \(\frac\infty\infty\) usando derivadas</p>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Regra de Cauchy</h2>
-  <div class="bloco"><div class="bt">Teorema (Regra de Cauchy)</div><div class="bc small">
+<section class="slide" data-id="regra-de-cauchy" data-title="Regra de Cauchy" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Regra de Cauchy</h2>
+<div class="box def"><span class="k">Teorema (Regra de Cauchy)</span><div class="bc small">
     Sejam \(f\) e \(g\) funções diferenciáveis numa vizinhança de \(a\) (exceto possivelmente em \(a\)), com \(g'(x)\neq0\), tais que
     <p class="center">\(\displaystyle\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0\qquad\text{ou}\qquad\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=\pm\infty.\)</p>
     Se existir \(\displaystyle\lim_{x\to a}\frac{f'(x)}{g'(x)}\), então também existe \(\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}\) e
     <p class="center"><span class="caixa">\(\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\)</span></p>
-  </div></div>
-  <div class="bloco obs fragment"><div class="bt">Observações</div><div class="bc small">
-    <ul>
-      <li>Vale também para limites laterais e para \(x\to\pm\infty\).</li>
-      <li>Derivam-se o numerador e o denominador <strong>separadamente</strong>: não é a derivada do quociente!</li>
-      <li>Se voltarmos a obter \(\frac00\) ou \(\frac\infty\infty\), podemos aplicar a regra outra vez.</li>
-    </ul>
-  </div></div>
+</div></div>
+<div class="box nota step"><span class="k">Observações</span><div class="bc small">
+<ul>
+<li>Vale também para limites laterais e para \(x\to\pm\infty\).</li>
+<li>Derivam-se o numerador e o denominador <strong>separadamente</strong>: não é a derivada do quociente!</li>
+<li>Se voltarmos a obter \(\frac00\) ou \(\frac\infty\infty\), podemos aplicar a regra outra vez.</li>
+</ul>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Porque funciona?</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"cauchy","f":"sin(2*x)","g":"exp(x)-1","a":0,"rf":"f(x) = sin(2x)","rg":"g(x) = eˣ − 1","janela":[-2,2,-1.6,1.6],"altura":400}'></div>
-    <div class="small">
-      <p>Se \(f(a)=g(a)=0\), perto de \(a\) os gráficos confundem-se com as retas tangentes:</p>
-      <p class="center">\(f(x)\approx f'(a)(x-a)\)<br>\(g(x)\approx g'(a)(x-a)\)</p>
-      <p class="center">\(\dfrac{f(x)}{g(x)}\approx\dfrac{f'(a)\,(x-a)}{g'(a)\,(x-a)}=\dfrac{f'(a)}{g'(a)}\)</p>
-      <p>Carrega em <b>▶ Aproximar de a</b> e compara os dois quocientes.</p>
-      <p class="fragment">Aqui: \(\displaystyle\lim_{x\to0}\frac{\sin(2x)}{e^x-1}\overset{\text{RC}}{=}\lim_{x\to0}\frac{2\cos(2x)}{e^x}=2\)</p>
-    </div>
-  </div>
+<section class="slide" data-id="porque-funciona" data-title="Porque funciona?" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Porque funciona?</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"cauchy","f":"sin(2*x)","g":"exp(x)-1","a":0,"rf":"f(x) = sin(2x)","rg":"g(x) = eˣ − 1","janela":[-2,2,-1.6,1.6],"altura":400}'></div>
+<div class="small">
+<p>Se \(f(a)=g(a)=0\), perto de \(a\) os gráficos confundem-se com as retas tangentes:</p>
+<p class="center">\(f(x)\approx f'(a)(x-a)\)<br/>\(g(x)\approx g'(a)(x-a)\)</p>
+<p class="center">\(\dfrac{f(x)}{g(x)}\approx\dfrac{f'(a)\,(x-a)}{g'(a)\,(x-a)}=\dfrac{f'(a)}{g'(a)}\)</p>
+<p>Carrega em <b>▶ Aproximar de a</b> e compara os dois quocientes.</p>
+<p class="step">Aqui: \(\displaystyle\lim_{x\to0}\frac{\sin(2x)}{e^x-1}\overset{\text{RC}}{=}\lim_{x\to0}\frac{2\cos(2x)}{e^x}=2\)</p>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exemplos</h2>
-  <div class="bloco exemplo"><div class="bt">Exemplo 1</div><div class="bc small">
+<section class="slide" data-id="exemplos" data-title="Exemplos" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Exemplos</h2>
+<div class="box ex"><span class="k">Exemplo 1</span><div class="bc small">
     \(\displaystyle\lim_{x\to1}\frac{x^2-1}{x^2+x-2}\) dá \(\frac00\).
-    <span class="fragment">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to1}\frac{(x^2-1)'}{(x^2+x-2)'}=\lim_{x\to1}\frac{2x}{2x+1}=\frac23\)</span>
-  </div></div>
-  <div class="bloco exemplo fragment"><div class="bt">Exemplo 2</div><div class="bc small">
+    <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to1}\frac{(x^2-1)'}{(x^2+x-2)'}=\lim_{x\to1}\frac{2x}{2x+1}=\frac23\)</span>
+</div></div>
+<div class="box ex step"><span class="k">Exemplo 2</span><div class="bc small">
     \(\displaystyle\lim_{x\to\frac\pi2}\frac{1-\sin x}{\cos x}\) dá \(\frac00\).
-    <span class="fragment">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to\frac\pi2}\frac{-\cos x}{-\sin x}=\frac{0}{-1}=0\)</span>
-  </div></div>
-  <div class="bloco exemplo fragment"><div class="bt">Exemplo 3 (aplicar duas vezes)</div><div class="bc small">
+    <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to\frac\pi2}\frac{-\cos x}{-\sin x}=\frac{0}{-1}=0\)</span>
+</div></div>
+<div class="box ex step"><span class="k">Exemplo 3 (aplicar duas vezes)</span><div class="bc small">
     \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\) dá \(\frac00\).
-    <span class="fragment">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{\sin x}{2x}\) dá \(\frac00\)</span>
-    <span class="fragment">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{\cos x}{2}=\frac12\)</span>
-  </div></div>
+    <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{\sin x}{2x}\) dá \(\frac00\)</span>
+<span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{\cos x}{2}=\frac12\)</span>
+</div></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Cuidados</h2>
-  <div class="cols">
-    <div>
-      <div class="bloco obs"><div class="bt">1. Confirmar a indeterminação</div><div class="bc small">
+<section class="slide" data-id="cuidados" data-title="Cuidados" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Cuidados</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">1. Confirmar a indeterminação</span><div class="bc small">
         \(\displaystyle\lim_{x\to0}\frac{\cos x}{x+1}=\frac11=1\). Se aplicássemos a regra (sem indeterminação!) obteríamos \(\lim\frac{-\sin x}{1}=0\) <span class="red">✗</span>
-      </div></div>
-      <div class="bloco obs fragment"><div class="bt">2. Nem sempre é a melhor opção</div><div class="bc small">
+</div></div>
+<div class="box nota step"><span class="k">2. Nem sempre é a melhor opção</span><div class="bc small">
         \(\displaystyle\lim_{x\to+\infty}\frac{x^{1000}+x^2}{e^x}\): teríamos de aplicar a regra 1000 vezes! É mais simples usar a ordem de crescimento: a exponencial cresce mais depressa que qualquer polinómio, logo o limite é \(0\).
       </div></div>
-    </div>
-    <div>
-      <div class="bloco obs fragment"><div class="bt">3. Se \(\lim\frac{f'}{g'}\) não existir, nada se conclui</div><div class="bc small">
+</div>
+<div>
+<div class="box nota step"><span class="k">3. Se \(\lim\frac{f'}{g'}\) não existir, nada se conclui</span><div class="bc small">
         \(\displaystyle\lim_{x\to+\infty}\frac{x+\sin x}{x}=\lim\Big(1+\frac{\sin x}{x}\Big)=1\), mas
         \(\displaystyle\lim_{x\to+\infty}\frac{(x+\sin x)'}{(x)'}=\lim_{x\to+\infty}(1+\cos x)\) não existe.
       </div></div>
-    </div>
-  </div>
+</div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Outras indeterminações</h2>
-  <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
-    <div class="bloco"><div class="bt">\(0\times\infty\)</div><div class="bc small">
+<section class="slide" data-id="outras-indeterminacoes" data-title="Outras indeterminações" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Outras indeterminações</h2>
+<div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+<div class="box def"><span class="k">\(0\times\infty\)</span><div class="bc small">
       Escrever como quociente: \(f\,g=\dfrac{f}{1/g}\)
       <p>\(\displaystyle\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{1/x}\)</p>
-      <p class="fragment">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0\)</p>
-    </div></div>
-    <div class="bloco fragment"><div class="bt">\(1^\infty,\ 0^0,\ \infty^0\)</div><div class="bc small">
+<p class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0\)</p>
+</div></div>
+<div class="box def step"><span class="k">\(1^\infty,\ 0^0,\ \infty^0\)</span><div class="bc small">
       Usar \(f^g=e^{g\ln f}\):
       <p>\(\displaystyle\lim_{x\to0^+}x^x=e^{\lim_{x\to0^+}x\ln x}=e^0=1\)</p>
-    </div></div>
-    <div class="bloco fragment"><div class="bt">\(\infty-\infty\)</div><div class="bc small">
+</div></div>
+<div class="box def step"><span class="k">\(\infty-\infty\)</span><div class="bc small">
       Reduzir ao mesmo denominador (exame 2024/25):
       <p>\(\displaystyle\lim_{x\to0}\Big(\frac1x-\frac{1}{e^x-1}\Big)=\lim_{x\to0}\frac{e^x-1-x}{x(e^x-1)}\)</p>
-      <p class="fragment">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{e^x-1}{e^x-1+xe^x}\overset{\text{RC}}{=}\lim\frac{e^x}{2e^x+xe^x}=\frac12\)</p>
-    </div></div>
-  </div>
+<p class="step">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{e^x-1}{e^x-1+xe^x}\overset{\text{RC}}{=}\lim\frac{e^x}{2e^x+xe^x}=\frac12\)</p>
+</div></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercício guiado: regra de Cauchy</h2>
-  <div class="cauchy-guiado"></div>
+<section class="slide" data-id="exercicio-guiado-regra-de-cauchy" data-title="Exercício guiado: regra de Cauchy" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Exercício guiado: regra de Cauchy</h2>
+<div class="cauchy-guiado"></div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercícios: regra de Cauchy (ficha)</h2>
-  <div class="bloco exercicio"><div class="bt">Calcule, usando a regra de Cauchy</div><div class="bc">
-    <div class="cols" style="line-height:2.2">
-      <div>
-        <p>(a) \(\displaystyle\lim_{x\to0}\frac{e^x-1}{x^3}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{e^x}{3x^2}=\frac{1}{0^+}=+\infty\)</span></p>
-        <p>(b) \(\displaystyle\lim_{x\to0^-}\frac{\tan x}{x^2}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0^-}\frac{1/\cos^2x}{2x}=\frac{1}{0^-}=-\infty\)</span></p>
-      </div>
-      <div>
-        <p>(c) \(\displaystyle\lim_{x\to0}\frac{3-3e^{\sin x}}{(x+2)\sin x}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{-3\cos x\,e^{\sin x}}{\sin x+(x+2)\cos x}=-\frac32\)</span></p>
-        <p>(d) \(\displaystyle\lim_{x\to1}x^{\frac{1}{1-x}}=\) <span class="revelar">\(\displaystyle e^{\lim\frac{\ln x}{1-x}}\overset{\text{RC}}{=}e^{\lim\frac{1/x}{-1}}=e^{-1}\)</span></p>
-      </div>
-    </div>
-  </div></div>
+<section class="slide" data-id="exercicios-regra-de-cauchy-ficha" data-title="Exercícios: regra de Cauchy (ficha)" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Exercícios: regra de Cauchy (ficha)</h2>
+<div class="box exr"><span class="k">Calcule, usando a regra de Cauchy</span><div class="bc">
+<div class="cols" style="line-height:2.2">
+<div>
+<p>(a) \(\displaystyle\lim_{x\to0}\frac{e^x-1}{x^3}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{e^x}{3x^2}=\frac{1}{0^+}=+\infty\)</span></p>
+<p>(b) \(\displaystyle\lim_{x\to0^-}\frac{\tan x}{x^2}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0^-}\frac{1/\cos^2x}{2x}=\frac{1}{0^-}=-\infty\)</span></p>
+</div>
+<div>
+<p>(c) \(\displaystyle\lim_{x\to0}\frac{3-3e^{\sin x}}{(x+2)\sin x}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{-3\cos x\,e^{\sin x}}{\sin x+(x+2)\cos x}=-\frac32\)</span></p>
+<p>(d) \(\displaystyle\lim_{x\to1}x^{\frac{1}{1-x}}=\) <span class="revelar">\(\displaystyle e^{\lim\frac{\ln x}{1-x}}\overset{\text{RC}}{=}e^{\lim\frac{1/x}{-1}}=e^{-1}\)</span></p>
+</div>
+</div>
+</div></div>
+</div>
 </section>
 
-<!-- ===================== FINAL ===================== -->
-<section>
-  <h2 class="ft">Flashcards</h2>
-  <p class="tiny muted">Clica num cartão para o virar.</p>
-  <div class="flashcards">
-    <div class="flash"><div class="in"><div class="f">Domínio e contradomínio de \(\arcsin\)?</div><div class="v">\(D=[-1,1]\), contradomínio \(\left[-\frac\pi2,\frac\pi2\right]\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(\arccos(-1)\)</div><div class="v">\(\pi\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Assíntotas de \(\arctan x\)?</div><div class="v">Horizontais: \(y=\frac\pi2\) (\(x\to+\infty\)) e \(y=-\frac\pi2\) (\(x\to-\infty\))</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Quando posso usar a regra de Cauchy?</div><div class="v">Em indeterminações \(\frac00\) ou \(\frac\infty\infty\) (as outras reduzem-se a estas)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(\arcsin\big(\sin\frac{2\pi}{3}\big)\)</div><div class="v">\(\frac\pi3\), porque \(\frac{2\pi}3\notin\left[-\frac\pi2,\frac\pi2\right]\) e \(\sin\frac{2\pi}3=\sin\frac\pi3\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">Uma função periódica pode ser injetiva?</div><div class="v">Não (a não ser restringindo o domínio)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}\)</div><div class="v">\(0\): \(\overset{\text{RC}}{=}\lim\frac{1/x}{1}=0\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(y=mx+b\) assíntota: como calcular \(m\) e \(b\)?</div><div class="v">\(m=\lim\frac{f(x)}{x}\), \(b=\lim(f(x)-mx)\)</div></div></div>
-    <div class="flash"><div class="in"><div class="f">\(f''(a)>0\) significa…</div><div class="v">Concavidade voltada para cima perto de \(a\)</div></div></div>
-  </div>
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Regra de Cauchy" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.3em 0 .5em"><span class="small muted">Clica num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+<div class="flashcards fc3" data-out="cards">
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Domínio e contradomínio de \(\arcsin\)?</div></div><div class="fc-b"><div>\(D=[-1,1]\), contradomínio \(\left[-\frac\pi2,\frac\pi2\right]\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\arccos(-1)\)</div></div><div class="fc-b"><div>\(\pi\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Assíntotas de \(\arctan x\)?</div></div><div class="fc-b"><div>Horizontais: \(y=\frac\pi2\) (\(x\to+\infty\)) e \(y=-\frac\pi2\) (\(x\to-\infty\))</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando posso usar a regra de Cauchy?</div></div><div class="fc-b"><div>Em indeterminações \(\frac00\) ou \(\frac\infty\infty\) (as outras reduzem-se a estas)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\arcsin\big(\sin\frac{2\pi}{3}\big)\)</div></div><div class="fc-b"><div>\(\frac\pi3\), porque \(\frac{2\pi}3\notin\left[-\frac\pi2,\frac\pi2\right]\) e \(\sin\frac{2\pi}3=\sin\frac\pi3\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Uma função periódica pode ser injetiva?</div></div><div class="fc-b"><div>Não (a não ser restringindo o domínio)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}\)</div></div><div class="fc-b"><div>\(0\): \(\overset{\text{RC}}{=}\lim\frac{1/x}{1}=0\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(y=mx+b\) assíntota: como calcular \(m\) e \(b\)?</div></div><div class="fc-b"><div>\(m=\lim\frac{f(x)}{x}\), \(b=\lim(f(x)-mx)\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f''(a)&gt;0\) significa…</div></div><div class="fc-b"><div>Concavidade voltada para cima perto de \(a\)</div></div></div></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Resumo</h2>
-  <div class="cols">
-    <div class="bloco"><div class="bt">Trigonométricas inversas</div><div class="bc small">
-      <ul>
-        <li>Restringir o domínio onde a função é injetiva e inverter</li>
-        <li>\(\arcsin\colon[-1,1]\to[-\frac\pi2,\frac\pi2]\), \(\arccos\colon[-1,1]\to[0,\pi]\), \(\arctan\colon\R\to]-\frac\pi2,\frac\pi2[\)</li>
-        <li>\(\arcsin(\sin x)=x\) só no intervalo principal</li>
-      </ul>
-    </div></div>
-    <div class="bloco"><div class="bt">Regra de Cauchy</div><div class="bc small">
-      <ul>
-        <li>Confirmar que é \(\frac00\) ou \(\frac\infty\infty\)</li>
-        <li>Derivar numerador e denominador separadamente</li>
-        <li>Calcular \(\lim\frac{f'}{g'}\); se ainda for indeterminado, repetir</li>
-        <li>\(0\times\infty\), \(1^\infty\), \(0^0\), \(\infty^0\), \(\infty-\infty\): transformar primeiro num quociente</li>
-      </ul>
-    </div></div>
-  </div>
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols">
+<div class="box def"><span class="k">Trigonométricas inversas</span><div class="bc small">
+<ul>
+<li>Restringir o domínio onde a função é injetiva e inverter</li>
+<li>\(\arcsin\colon[-1,1]\to[-\frac\pi2,\frac\pi2]\), \(\arccos\colon[-1,1]\to[0,\pi]\), \(\arctan\colon\R\to]-\frac\pi2,\frac\pi2[\)</li>
+<li>\(\arcsin(\sin x)=x\) só no intervalo principal</li>
+</ul>
+</div></div>
+<div class="box def"><span class="k">Regra de Cauchy</span><div class="bc small">
+<ul>
+<li>Confirmar que é \(\frac00\) ou \(\frac\infty\infty\)</li>
+<li>Derivar numerador e denominador separadamente</li>
+<li>Calcular \(\lim\frac{f'}{g'}\); se ainda for indeterminado, repetir</li>
+<li>\(0\times\infty\), \(1^\infty\), \(0^0\), \(\infty^0\), \(\infty-\infty\): transformar primeiro num quociente</li>
+</ul>
+</div></div>
+</div>
+</div>
 </section>
 
-<section>
-  <h2 class="ft">Exercícios de exames anteriores</h2>
-  <div class="cols" style="gap:14px">
-    <div>
-      <div class="bloco exercicio"><div class="bt">Exame 2022/23</div><div class="bc small">
+<section class="slide" data-id="exercicios-de-exames-anteriores" data-title="Exercícios de exames anteriores" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Exercícios de exames anteriores</h2>
+<div class="cols" style="gap:14px">
+<div>
+<div class="box exr"><span class="k">Exame 2022/23</span><div class="bc small">
         \(f(x)=2\arctan(x-1)\). Domínio, continuidade, assíntotas e inversa.
         <p style="margin:4px 0 0"><span class="revelar">\(D_f=\R\), contínua; \(y=\pm\pi\) assíntotas horizontais; \(f^{-1}(x)=1+\tan\frac x2\), \(x\in\,]-\pi,\pi[\)</span></p>
-      </div></div>
-      <div class="bloco exercicio"><div class="bt">Exame 2024/25</div><div class="bc small">
+</div></div>
+<div class="box exr"><span class="k">Exame 2024/25</span><div class="bc small">
         \(f(x)=2\arcsin\left(\frac{x-1}{3}\right)\): expressão da inversa, domínio e contradomínio.
         <p style="margin:4px 0 0"><span class="revelar">\(D_f=[-2,4]\), \(CD=[-\pi,\pi]\); \(f^{-1}(x)=1+3\sin\frac x2\), \(f^{-1}\colon[-\pi,\pi]\to[-2,4]\)</span></p>
-      </div></div>
-      <div class="bloco exercicio"><div class="bt">Exame 2024/25</div><div class="bc small">
-        \(\displaystyle\lim_{x\to0}\frac{x+\sin(2x)}{x-\sin(2x)}\) &nbsp; <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{1+2\cos(2x)}{1-2\cos(2x)}=\frac{3}{-1}=-3\)</span>
-      </div></div>
-    </div>
-    <div>
-      <div class="bloco exercicio"><div class="bt">Exame 2025/26</div><div class="bc small">
+</div></div>
+<div class="box exr"><span class="k">Exame 2024/25</span><div class="bc small">
+        \(\displaystyle\lim_{x\to0}\frac{x+\sin(2x)}{x-\sin(2x)}\)   <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{1+2\cos(2x)}{1-2\cos(2x)}=\frac{3}{-1}=-3\)</span>
+</div></div>
+</div>
+<div>
+<div class="box exr"><span class="k">Exame 2025/26</span><div class="bc small">
         \(f(x)=\dfrac{\arcsin(x^2)}{x}\): domínio, assíntotas verticais e \(f'(x)\).
-        <p style="margin:4px 0 0"><span class="revelar">\(D_f=[-1,1]\setminus\{0\}\).<br>\(\displaystyle\lim_{x\to0}\frac{\arcsin(x^2)}{x}\overset{\text{RC}}{=}\lim_{x\to0}\frac{2x}{\sqrt{1-x^4}}=0\): não há assíntotas verticais.<br>\(\displaystyle f'(x)=\frac{2}{\sqrt{1-x^4}}-\frac{\arcsin(x^2)}{x^2}\)</span></p>
-      </div></div>
-      <div class="bloco exercicio"><div class="bt">Exame 2025/26</div><div class="bc small">
+        <p style="margin:4px 0 0"><span class="revelar">\(D_f=[-1,1]\setminus\{0\}\).<br/>\(\displaystyle\lim_{x\to0}\frac{\arcsin(x^2)}{x}\overset{\text{RC}}{=}\lim_{x\to0}\frac{2x}{\sqrt{1-x^4}}=0\): não há assíntotas verticais.<br/>\(\displaystyle f'(x)=\frac{2}{\sqrt{1-x^4}}-\frac{\arcsin(x^2)}{x^2}\)</span></p>
+</div></div>
+<div class="box exr"><span class="k">Exame 2025/26</span><div class="bc small">
         \(f(x)=xe^{-x^2}\): determine e classifique os extremos.
         <p style="margin:4px 0 0"><span class="revelar">\(f'(x)=(1-2x^2)e^{-x^2}=0\Leftrightarrow x=\pm\frac{1}{\sqrt2}\): mínimo em \(-\frac1{\sqrt2}\), máximo em \(\frac1{\sqrt2}\)</span></p>
-      </div></div>
-    </div>
-  </div>
+</div></div>
+</div>
+</div>
+</div>
 </section>
 
-</div></div>
+</main>
 
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="../../assets/js/katex-config.js"></script>
-<script src="../../assets/js/interativos.js"></script>
+<nav class="bottombar" aria-label="Navegação">
+  <div class="bb-in">
+    <button class="nbtn round" id="bPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="counter" id="counter">1 / 1</span>
+    <button class="nbtn round" id="bNext" aria-label="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    <span class="sp"></span>
+    <a class="nbtn" href="../../" aria-label="Página inicial"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="lb">Início</span></a>
+    <button class="nbtn" id="bIdx" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lb">Índice</span></button>
+    <button class="nbtn" id="bStudy" aria-pressed="false" aria-label="Modo estudo: mostrar todos os passos"><svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span class="lb">Modo estudo</span></button>
+    <button class="nbtn" id="bFs" aria-label="Ecrã inteiro"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span class="lb">Ecrã inteiro</span></button>
+  </div>
+</nav>
+
+<div class="idx" id="idx" hidden><div class="idx-in" role="dialog" aria-label="Índice"><div style="display:flex;align-items:center;justify-content:space-between;gap:1em"><h3>Índice</h3><button class="btn" id="idxClose">Fechar</button></div><div id="idxList"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="blank" id="blank" hidden></div>
+
+<script>
+/* Capa do Tema 7: o seno restrito a [−π/2, π/2] reflete-se na reta y = x e dá o arco-seno. */
+window.SLIDE_WIDGETS = Object.assign(window.SLIDE_WIDGETS || {}, { capa: { init(s) {
+  const svg = s.querySelector('svg.cv'), cap = s.querySelector('[data-out=cap]'); if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg', R = 2.15, X = x => 200 + x / R * 188, Y = y => 200 - y / R * 188, H = Math.PI / 2;
+  const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  for (let k = -2; k <= 2; k++) { if (!k) continue;
+    el('line', { x1: X(k), y1: Y(-R), x2: X(k), y2: Y(R), style: 'stroke:var(--grid);stroke-width:1' });
+    el('line', { x1: X(-R), y1: Y(k), x2: X(R), y2: Y(k), style: 'stroke:var(--grid);stroke-width:1' }); }
+  el('line', { x1: X(-R), y1: Y(0), x2: X(R), y2: Y(0), style: 'stroke:var(--muted);stroke-width:1;opacity:.55' });
+  el('line', { x1: X(0), y1: Y(-R), x2: X(0), y2: Y(R), style: 'stroke:var(--muted);stroke-width:1;opacity:.55' });
+  el('line', { x1: X(-R), y1: Y(-R), x2: X(R), y2: Y(R), style: 'stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 6;opacity:.8' });
+  const lab = (x, y, t, st) => { const e = el('text', { x, y, style: 'font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;fill:var(--muted);' + (st || '') }); e.textContent = t; };
+  [[H, 'π/2'], [-H, '−π/2']].forEach(([v, t]) => {
+    el('line', { x1: X(v), y1: Y(0) - 4, x2: X(v), y2: Y(0) + 4, style: 'stroke:var(--muted);stroke-width:1.2' }); lab(X(v) - 13, Y(0) + 19, t);
+    el('line', { x1: X(0) - 4, y1: Y(v), x2: X(0) + 4, y2: Y(v), style: 'stroke:var(--muted);stroke-width:1.2' }); lab(X(0) + 7, Y(v) + 4, t); });
+  lab(X(R) - 52, Y(R) + 26, 'y = x', 'font-style:italic');
+  const ghost = el('path', { style: 'fill:none;stroke:var(--blue);stroke-width:2.2;opacity:0' });
+  const cur = el('path', { style: 'fill:none;stroke-width:3.2;stroke-linecap:round' });
+  const dot = el('circle', { r: 5 });
+  const N = 90, base = []; for (let i = 0; i <= N; i++) { const x = -H + 2 * H * i / N; base.push([x, Math.sin(x)]); }
+  const dOf = (t, upto) => { let d = ''; const n = Math.max(1, Math.round(upto * N)); for (let i = 0; i <= n; i++) { const [x, y] = base[i], px = x + (y - x) * t, py = y + (x - y) * t; d += (i ? 'L' : 'M') + X(px).toFixed(1) + ' ' + Y(py).toFixed(1); } return d; };
+  const col = t => t < .5 ? 'var(--blue)' : 'var(--green)';
+  const ease = q => q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+  const CAP = ['y = sin x, restrita a [−π/2, π/2]: é injetiva.', 'Refletir o gráfico na reta y = x…', '…dá o gráfico de y = arcsin x, com x ∈ [−1, 1].'];
+  let txt = -1; const say = i => { if (i !== txt && cap) { cap.textContent = CAP[i]; txt = i; } };
+  function frame(ms) {
+    const T = ms % 10000; let t = 0, up = 1, gh = 0, op = 1;
+    if (T < 1800) { up = ease(T / 1800); say(0); }
+    else if (T < 3000) { say(0); }
+    else if (T < 5200) { t = ease((T - 3000) / 2200); gh = .35 * t; say(1); }
+    else if (T < 9200) { t = 1; gh = .35; say(2); }
+    else { t = 1; gh = .35; op = 1 - (T - 9200) / 800; say(2); }
+    cur.setAttribute('d', dOf(t, up)); cur.style.stroke = col(t); cur.style.opacity = op;
+    ghost.setAttribute('d', dOf(0, 1)); ghost.style.opacity = gh * op;
+    const i = Math.max(1, Math.round(up * N)), [x, y] = base[i];
+    dot.setAttribute('cx', X(x + (y - x) * t)); dot.setAttribute('cy', Y(y + (x - y) * t)); dot.style.fill = col(t); dot.style.opacity = op;
+  }
+  let raf = 0, t0 = 0;
+  const loop = now => { frame(now - t0); raf = requestAnimationFrame(loop); };
+  if (RM) { frame(6000); return; }
+  s._enter = () => { cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(loop); };
+  s._leave = () => cancelAnimationFrame(raf);
+  frame(0);
+} } });
+</script>
+<script src="../../assets/js/slides.js"></script>
 <script src="../../assets/js/grafico.js"></script>
 <script src="../../assets/js/circulo.js"></script>
 <script src="../../assets/js/funcoes-ex.js"></script>
-<script>
-  Reveal.initialize({
-    width: 1280, height: 720, margin: 0.03,
-    center: false, hash: true, slideNumber: 'c/t',
-    transition: 'slide', transitionSpeed: 'fast',
-    pdfSeparateFragments: false
-  });
-</script>
 </body>
 </html>
