@@ -8,6 +8,7 @@
  *   cauchy      zoom num ponto onde f(a)=g(a)=0: f/g ≈ f'(a)/g'(a)
  *   limite      ponto que se aproxima de a, com "buraco" no gráfico
  *   derivadas   f com f', f'' e a monotonia/concavidade assinaladas
+ *   taylor      função e o seu polinómio de Taylor de grau n em torno de a
  *   simples     uma ou mais funções, com assíntotas opcionais
  * As expressões são JavaScript com sin, cos, tan, arcsin, arccos, arctan, exp, ln, sqrt, abs, pi, e.
  */
@@ -65,7 +66,7 @@
       this.t = c.t ?? 1;
       this.build();
       const ini = { explorador: () => this.iniExplorador(), inversa: () => this.iniInversa(), secante: () => this.iniSecante(),
-        cauchy: () => this.iniCauchy(), limite: () => this.iniLimite(), derivadas: () => this.iniDerivadas(), simples: () => this.iniSimples() };
+        cauchy: () => this.iniCauchy(), taylor: () => this.iniTaylor(), limite: () => this.iniLimite(), derivadas: () => this.iniDerivadas(), simples: () => this.iniSimples() };
       (ini[c.modo] || ini.simples)();
       this.draw();
     }
@@ -310,6 +311,73 @@
         const x = a + (this.jan[1] - a) * 0.5, r = f(x) / g(x);
         this.texto(c.rf || 'f', x, f(x), { cor: 'azul' }); this.texto(c.rg || 'g', x, g(x), { cor: 'laranja', dy: 16 });
         this.info.innerHTML = `Em x = ${num(x, 4)}: &nbsp; f(x)/g(x) = <b>${num(r, 4)}</b> &nbsp;&nbsp;|&nbsp;&nbsp; f′(a)/g′(a) = <b class="green">${num(df / dg, 4)}</b>. &nbsp;Perto de a, os gráficos confundem-se com as retas tangentes.`;
+      };
+    }
+
+    /* ---------- modo: polinómio de Taylor ---------- */
+    iniTaylor() {
+      const c = this.cfg;
+      const fact = (k) => { let r = 1; for (let i = 2; i <= k; i++) r *= i; return r; };
+      // cada função: expressão, k-ésima derivada em a, domínio admissível para a, a fixo (opcional), TeX
+      const F = {
+        'eˣ': { f: (x) => Math.exp(x), d: (k, a) => Math.exp(a), tex: 'e^x', jan: [-4, 4, -2, 8] },
+        'sin x': { f: Math.sin, d: (k, a) => Math.sin(a + k * Math.PI / 2), tex: '\\sin x', jan: [-7, 7, -3, 3] },
+        'cos x': { f: Math.cos, d: (k, a) => Math.cos(a + k * Math.PI / 2), tex: '\\cos x', jan: [-7, 7, -3, 3] },
+        'ln x': { f: (x) => Math.log(x), d: (k, a) => k === 0 ? Math.log(a) : (k % 2 ? 1 : -1) * fact(k - 1) / a ** k, tex: '\\ln x', jan: [-1, 5, -3, 3], amin: 0.2, a0: 1 },
+        '√x': { f: (x) => Math.sqrt(x), d: (k, a) => { let p = 1; for (let j = 0; j < k; j++) p *= (0.5 - j); return p * a ** (0.5 - k); }, tex: '\\sqrt x', jan: [-1, 9, -1.5, 4], amin: 0.3, a0: 1 },
+        '1/(1−x)': { f: (x) => 1 / (1 - x), d: (k, a) => fact(k) / (1 - a) ** (k + 1), tex: '\\frac{1}{1-x}', jan: [-3, 3, -3, 6], amax: 0.7, a0: 0 },
+        'arctan x': { f: Math.atan, d: (k) => k % 2 ? fact(k) * ((k - 1) / 2 % 2 ? -1 : 1) / k : 0, tex: '\\arctan x', jan: [-3, 3, -2.5, 2.5], fixo: 0 },
+        'e^(−x²)': { f: (x) => Math.exp(-x * x), d: (k) => k % 2 ? 0 : fact(k) * ((k / 2) % 2 ? -1 : 1) / fact(k / 2), tex: 'e^{-x^2}', jan: [-3.5, 3.5, -1.5, 2], fixo: 0 }
+      };
+      this.T = F; this.fn = c.funcao || 'eˣ'; this.n = c.n ?? 1; this.xt = c.x ?? null;
+      const ini = (nome) => { const o = F[nome]; this.jan = (c.janela || o.jan).slice(); this.a = o.fixo ?? (c.a ?? o.a0 ?? 0); };
+      ini(this.fn);
+      const sel = this.seletor(Object.keys(F), (v) => { this.fn = v; c.janela = null; ini(v); sa.value = this.a; sa._v.textContent = num(this.a, 2); sa.disabled = F[v].fixo != null; });
+      sel.value = this.fn;
+      const sn = this.slider('grau n', 0, 15, 1, this.n, (v) => this.n = v, 120);
+      const sa = this.slider('a', -3, 4, 0.1, this.a, (v) => { const o = F[this.fn]; this.a = Math.min(o.amax ?? 99, Math.max(o.amin ?? -99, v)); }, 100);
+      sa.disabled = F[this.fn].fixo != null;
+      this.botao('▶ Aumentar o grau', () => {
+        clearTimeout(this.tim);
+        let k = 0; const passo = () => { this.n = k; sn.value = k; sn._v.textContent = k; this.draw(); if (k++ < 12) this.tim = setTimeout(passo, 650); };
+        passo();
+      }, 'primario');
+      this.arrastar = ([x]) => { this.xt = x; this.draw(); };
+      this.desenha = () => {
+        const o = F[this.fn], a = this.a, n = this.n;
+        const cs = []; for (let k = 0; k <= n; k++) cs.push(o.d(k, a) / fact(k));
+        const P = (x) => { let s = 0, p = 1; for (let k = 0; k <= n; k++) { s += cs[k] * p; p *= (x - a); } return s; };
+        this.curva(o.f, { cor: 'azul', lw: 3.2 });
+        this.curva(P, { cor: 'laranja', lw: 2.6 });
+        this.ponto(a, o.f(a), { cor: 'azul', r: 5 });
+        this.texto('a', a, this.jan[2], { cor: 'azul', font: '15px ' + FONTE, dy: -4 });
+        let txt = '';
+        if (this.xt != null) {
+          const x = this.xt, fx = o.f(x), px = P(x);
+          this.vertical(x, { cor: 'cinza', dash: [3, 4], lw: 1 });
+          if (isFinite(fx)) this.ponto(x, fx, { cor: 'azul', r: 4 });
+          this.ponto(x, px, { cor: 'laranja', r: 4 });
+          txt = ` &nbsp;|&nbsp; x = ${num(x, 3)}: f(x) = <b class="blue">${num(fx, 6)}</b>, P<sub>${n}</sub>(x) = <b class="orange">${num(px, 6)}</b>, erro = ${num(Math.abs(fx - px), 6)}`;
+          if (c.mult) txt += ` &nbsp;|&nbsp; ${c.mult}·P<sub>${n}</sub>(x) = <b>${num(c.mult * px, 6)}</b>`;
+        }
+        // expressão do polinómio (TeX)
+        const v = (k) => k === 0 ? '' : (a === 0 ? 'x' : `(x${a > 0 ? '-' : '+'}${num(Math.abs(a), 2).replace(',', '{,}')})`) + (k > 1 ? `^{${k}}` : '');
+        let tx = '', termos = 0;
+        cs.forEach((cc, k) => {
+          if (Math.abs(cc) < 1e-12 || termos > 6) return;
+          termos++;
+          const neg = cc < 0, ab = Math.abs(cc);
+          const co = (Math.abs(ab - 1) < 1e-12 && k > 0) ? '' : num(ab, 4).replace(',', '{,}');
+          tx += (neg ? '-' : (tx ? '+' : '')) + co + v(k);
+        });
+        if (termos > 6 && cs.slice(0).filter(x => Math.abs(x) > 1e-12).length > 7) tx += '+\\cdots';
+        const exprTeX = `\\(f(x)=${o.tex}\\) &nbsp; \\(P_{${n}}(x)=${tx || '0'}\\)`;
+        if (!this.ex || !this.ex.isConnected) { this.info.innerHTML = '<div class="tx-expr"></div><div class="tx-val"></div>'; this.ex = this.info.querySelector('.tx-expr'); this.vl = this.info.querySelector('.tx-val'); }
+        if (exprTeX !== this.exprAnt) {
+          this.exprAnt = exprTeX; clearTimeout(this.texT);
+          this.texT = setTimeout(() => { if (window.SLIDES) SLIDES.setTeX(this.ex, `<span class="blue">—</span> ${exprTeX.split(' &nbsp; ')[0]} &nbsp; <span class="orange">—</span> ${exprTeX.split(' &nbsp; ')[1]}`); else this.ex.textContent = exprTeX; }, 160);
+        }
+        this.vl.innerHTML = (txt ? txt.replace(/^ &nbsp;\|&nbsp; /, '') : '<span class="muted">Clica no gráfico para escolher um x e comparar f(x) com P<sub>n</sub>(x).</span>');
       };
     }
 
