@@ -396,3 +396,8 @@ svg.fig{max-width:100%;height:auto}
 svg.fig text{fill:var(--ink)}
 .fc-grp .ctrl,.slide[data-w=flash] .ctrl{margin-top:-.3em}
 @media (min-width:701px){.flashcards.fc3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* navegação entre os passos dos exercícios guiados */
+.diag-ex .dx-f.nav{cursor:pointer}
+.diag-ex .dx-f.nav:hover{outline:2px solid var(--line)}
+.diag-ex .dx-f.vista{outline:2px solid var(--accent);outline-offset:1px}
+.diag-ex .dx-sub+.dx-sub{margin-top:.9em;padding-top:.8em;border-top:1px dashed var(--line)}
