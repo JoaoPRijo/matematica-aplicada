@@ -208,6 +208,12 @@
         { d: ['\\sin x', '6x'], errados: [['-\\sin x', '6x'], ['\\cos x', '6x']], res: 'ind', resOpts: ['\\text{continua indeterminado } \\left(\\tfrac00\\right)', '0', '\\frac16', '1'], resTxt: '\\(\\frac{\\sin 0}{0}=\\frac00\\)' },
         { d: ['\\cos x', '6'], errados: [['-\\cos x', '6'], ['\\cos x', '6x']], res: '\\frac16', resOpts: ['\\frac16', '\\frac13', '1', '6'], resTxt: '\\(\\frac{\\cos 0}{6}=\\frac16\\)' }] }
   ];
+  /* devolve "\\lim_{x\\to a}" a partir do limite completo (com chavetas aninhadas, ex. \\frac{\\pi}{2}) */
+  function limSub(t) {
+    const i = t.indexOf('\\lim_{'); if (i < 0) return '\\lim';
+    let k = i + 6, n = 1; while (k < t.length && n > 0) { if (t[k] === '{') n++; else if (t[k] === '}') n--; k++; }
+    return t.slice(i, k);
+  }
   function cauchyGuiado(el) {
     el.classList.add('diag-ex');
     el.innerHTML = `<div class="dx-esq"><div class="dx-tam"><button class="btn primario" data-nova>Novo limite ↻</button></div><div class="dx-mat"></div><div class="dx-resumo"></div></div>
@@ -233,7 +239,7 @@
       const certo = `\\(\\dfrac{${P.d[0]}}{${P.d[1]}}\\)`;
       const ops = shuffle([certo, ...P.errados.map(e => `\\(\\dfrac{${e[0]}}{${e[1]}}\\)`), 'A derivada do quociente: \\(\\left(\\dfrac fg\\right)\'=\\dfrac{f\'g-fg\'}{g^2}\\)']);
       escolha(box, `<b>2.</b> Derivamos o numerador e o denominador${k ? ' (outra vez)' : ''}. Qual é o novo quociente \\(\\dfrac{f'(x)}{g'(x)}\\)?`, ops, ops.indexOf(certo), (b) => {
-        resumo.push(`\\(\\overset{\\text{RC}}{=}\\lim\\dfrac{${P.d[0]}}{${P.d[1]}}\\)`); atualiza(); seguinte(b, 'Substituir', passoCalcular);
+        resumo.push(`\\(\\displaystyle\\overset{\\text{RC}}{=}${limSub(L.lim)}\\dfrac{${P.d[0]}}{${P.d[1]}}\\)`); atualiza(); seguinte(b, 'Substituir', passoCalcular);
       }, { colunas: 2, dicaErro: 'Atenção: derivamos o numerador e o denominador <b>separadamente</b>.', ajudas: [{ rotulo: 'Atenção', html: 'Na regra de Cauchy <b>não</b> se usa a derivada do quociente: calcula-se \\(f\'\\) e \\(g\'\\) separadamente e faz-se \\(\\dfrac{f\'}{g\'}\\).' }, { rotulo: 'Tabela de derivadas', html: TABELA }] });
     }
     function passoCalcular() {

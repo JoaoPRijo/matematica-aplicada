@@ -49,6 +49,7 @@ def rtex(pts):
 
 def fecha(a, b, D):
     """Intervalo fechado nos extremos que pertencem ao domínio."""
+    if a == -oo and b == oo: return '\\R'
     A = '-\\infty' if a == -oo else L(a); B = '+\\infty' if b == oo else L(b)
     lo = '[' if a != -oo and D.contains(a) else ']'; hi = ']' if b != oo and D.contains(b) else '['
     return f'{lo}{A},{B}{hi}'
@@ -133,46 +134,62 @@ def imagem(f, D, crit):
     return U
 
 FAM = []
-def fam(expr, D, fronteira, rc, nota=''):
-    FAM.append(dict(f=expr, D=D, fr=fronteira, rc=rc, nota=nota))
+def fam(expr, D, fronteira, rc, nota='', crit=None, infl=None):
+    FAM.append(dict(f=expr, D=D, fr=fronteira, rc=rc, nota=nota, crit=crit, infl=infl))
 
 R = sp.Rational
-# (x²+bx+c)e^x com pontos críticos inteiros
-for r1, r2 in [(-3, 1), (-1, 2), (0, 3), (-2, 1), (-4, 0)]:
+# --- exponenciais vezes polinómios
+for r1, r2 in [(-3, 1), (-1, 2)]:
     b = -(r1 + r2) - 2; c = r1 * r2 - b
     fam((x**2 + b * x + c) * sp.exp(x), sp.S.Reals, [], 'Em \\(-\\infty\\) obtém-se \\(\\infty\\times0\\): escreve \\(f(x)=\\dfrac{x^2+\\cdots}{e^{-x}}\\) e aplica a regra de Cauchy duas vezes.')
-for a_, b_ in [(1, 0), (1, -1), (1, 1), (2, -1)]:
-    fam((a_ * x + b_) * sp.exp(-x), sp.S.Reals, [], 'Em \\(+\\infty\\): \\(\\dfrac{ax+b}{e^{x}}\\) dá \\(\\frac\\infty\\infty\\); pela regra de Cauchy \\(\\lim\\dfrac{a}{e^x}=0\\).')
-fam(x**2 * sp.exp(-x), sp.S.Reals, [], 'Em \\(+\\infty\\): \\(\\dfrac{x^2}{e^x}\\overset{\\text{RC}}{=}\\lim\\dfrac{2x}{e^x}\\overset{\\text{RC}}{=}\\lim\\dfrac{2}{e^x}=0\\).')
-fam(x**2 * sp.exp(x), sp.S.Reals, [], 'Em \\(-\\infty\\): \\(x^2e^x=\\dfrac{x^2}{e^{-x}}\\), e duas aplicações da regra de Cauchy dão \\(0\\).')
-fam(x * sp.exp(x), sp.S.Reals, [], 'Em \\(-\\infty\\): \\(xe^x=\\dfrac{x}{e^{-x}}\\overset{\\text{RC}}{=}\\lim\\dfrac{1}{-e^{-x}}=0\\).')
-fam(sp.log(x) / x, sp.Interval.open(0, oo), [0], 'Em \\(+\\infty\\): \\(\\dfrac{\\ln x}{x}\\overset{\\text{RC}}{=}\\lim\\dfrac{1/x}{1}=0\\).')
-fam(sp.log(x) / x**2, sp.Interval.open(0, oo), [0], 'Em \\(+\\infty\\): \\(\\dfrac{\\ln x}{x^2}\\overset{\\text{RC}}{=}\\lim\\dfrac{1/x}{2x}=0\\).')
-fam(x * sp.log(x), sp.Interval.open(0, oo), [0], 'Em \\(0^+\\): \\(x\\ln x=\\dfrac{\\ln x}{1/x}\\overset{\\text{RC}}{=}\\lim\\dfrac{1/x}{-1/x^2}=\\lim(-x)=0\\), logo não há assíntota vertical.')
-fam(x**2 * sp.log(x), sp.Interval.open(0, oo), [0], 'Em \\(0^+\\): \\(x^2\\ln x=\\dfrac{\\ln x}{1/x^2}\\overset{\\text{RC}}{=}\\lim\\dfrac{1/x}{-2/x^3}=\\lim\\left(-\\dfrac{x^2}{2}\\right)=0\\).')
-fam(sp.exp(x) / x, sp.S.Reals - sp.FiniteSet(0), [0], 'Em \\(+\\infty\\): \\(\\dfrac{e^x}{x^2}\\) (para calcular \\(m\\)) dá \\(\\frac\\infty\\infty\\); a regra de Cauchy mostra que \\(m=+\\infty\\).')
-fam(sp.exp(x) / (x - 1), sp.S.Reals - sp.FiniteSet(1), [1], 'Em \\(+\\infty\\): \\(\\lim\\dfrac{e^x}{x(x-1)}=+\\infty\\) (regra de Cauchy duas vezes), logo não há assíntota.')
-fam(x / sp.log(x), sp.Interval.open(0, 1) | sp.Interval.open(1, oo), [0, 1], 'Em \\(+\\infty\\): \\(\\dfrac{x}{\\ln x}\\overset{\\text{RC}}{=}\\lim\\dfrac{1}{1/x}=+\\infty\\); em \\(0^+\\) o limite é \\(0\\).')
+for a_, b_ in [(1, 0), (1, -1)]:
+    fam((a_ * x + b_) * sp.exp(-x), sp.S.Reals, [], 'Em \\(+\\infty\\): \\(\\dfrac{ax+b}{e^{x}}\\) dá \\(\\frac\\infty\\infty\\); pela regra de Cauchy \\(\\lim\\limits_{x\\to+\\infty}\\dfrac{a}{e^x}=0\\).')
+fam(x**2 * sp.exp(-x), sp.S.Reals, [], 'Em \\(+\\infty\\): \\(\\dfrac{x^2}{e^x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{2x}{e^x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{2}{e^x}=0\\).')
+fam(x * sp.exp(x), sp.S.Reals, [], 'Em \\(-\\infty\\): \\(xe^x=\\dfrac{x}{e^{-x}}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to-\\infty}\\dfrac{1}{-e^{-x}}=0\\).')
+# --- exponenciais com x² no expoente (exame 2025/26) e logística
+fam(x * sp.exp(-x**2), sp.S.Reals, [], 'Em \\(\\pm\\infty\\): \\(\\dfrac{x}{e^{x^2}}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{1}{2x\\,e^{x^2}}=0\\).')
+fam(sp.exp(-x**2), sp.S.Reals, [], 'Quando \\(x\\to\\pm\\infty\\), \\(-x^2\\to-\\infty\\) e \\(e^{-x^2}\\to0\\).')
+fam(sp.exp(x) / (1 + sp.exp(x)), sp.S.Reals, [], 'Em \\(+\\infty\\): \\(\\dfrac{e^x}{1+e^x}\\) dá \\(\\frac\\infty\\infty\\); \\(\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{e^x}{e^x}=1\\). Em \\(-\\infty\\) o limite é \\(0\\).')
+fam(sp.exp(x) / x, sp.S.Reals - sp.FiniteSet(0), [0], 'Em \\(+\\infty\\): \\(m=\\lim\\limits_{x\\to+\\infty}\\dfrac{e^x}{x^2}\\) dá \\(\\frac\\infty\\infty\\); duas aplicações da regra de Cauchy mostram que \\(m=+\\infty\\).')
 fam(sp.exp((x + 1) / x), sp.S.Reals - sp.FiniteSet(0), [0], 'Em \\(0^-\\): \\(\\frac{x+1}{x}\\to-\\infty\\), logo \\(f\\to0\\); em \\(0^+\\): \\(f\\to+\\infty\\).')
+# --- logaritmos
+fam(sp.log(x) / x, sp.Interval.open(0, oo), [0], 'Em \\(+\\infty\\): \\(\\dfrac{\\ln x}{x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{1/x}{1}=0\\).')
+fam(x * sp.log(x), sp.Interval.open(0, oo), [0], 'Em \\(0^+\\): \\(x\\ln x=\\dfrac{\\ln x}{1/x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to0^+}\\dfrac{1/x}{-1/x^2}=\\lim\\limits_{x\\to0^+}(-x)=0\\): não há assíntota vertical.')
+fam(x - sp.log(x), sp.Interval.open(0, oo), [0], 'Em \\(+\\infty\\): \\(m=\\lim\\limits_{x\\to+\\infty}\\Big(1-\\dfrac{\\ln x}{x}\\Big)=1\\) (regra de Cauchy em \\(\\frac{\\ln x}{x}\\)), mas \\(b=\\lim\\limits_{x\\to+\\infty}(-\\ln x)=-\\infty\\): não há assíntota.')
+fam(sp.log(x)**2, sp.Interval.open(0, oo), [0], 'Em \\(+\\infty\\): \\(m=\\lim\\limits_{x\\to+\\infty}\\dfrac{(\\ln x)^2}{x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{2\\ln x}{x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{2}{x}=0\\), mas \\(b=+\\infty\\).')
+fam(sp.log(x**2 + 1), sp.S.Reals, [], 'Em \\(\\pm\\infty\\): \\(m=\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{\\ln(x^2+1)}{x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{2x}{x^2+1}=0\\), mas \\(b=+\\infty\\): não há assíntotas.')
+fam(x / sp.log(x), sp.Interval.open(0, 1) | sp.Interval.open(1, oo), [0, 1], 'Em \\(+\\infty\\): \\(\\dfrac{x}{\\ln x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{1}{1/x}=+\\infty\\); em \\(0^+\\) o limite é \\(0\\).')
+# --- arco-tangente
 fam(x - 2 * sp.atan(x), sp.S.Reals, [], 'Como \\(\\arctan x\\to\\pm\\frac\\pi2\\), obtém-se \\(b=\\mp\\pi\\).')
-for k, p in [(1, 0), (2, 1), (-1, 3)]:
-    fam((x**2 + p) / (x - k), sp.S.Reals - sp.FiniteSet(k), [k], 'Divide os polinómios ou calcula \\(m\\) e \\(b\\) pela definição.')
-fam(x / (x**2 + 1), sp.S.Reals, [], '')
-fam(x**2 / (x**2 + 1), sp.S.Reals, [], '')
+fam(x * sp.atan(x), sp.S.Reals, [], crit=[sp.Integer(0)], infl=[], rc='Em \\(+\\infty\\): \\(m=\\frac\\pi2\\) e \\(b=\\lim\\limits_{x\\to+\\infty}x\\big(\\arctan x-\\frac\\pi2\\big)=\\lim\\limits_{x\\to+\\infty}\\dfrac{\\arctan x-\\frac\\pi2}{1/x}\\overset{\\text{RC}}{=}\\lim\\limits_{x\\to+\\infty}\\dfrac{\\frac{1}{1+x^2}}{-\\frac{1}{x^2}}=-1\\).')
+fam(sp.atan(1 / x), sp.S.Reals - sp.FiniteSet(0), [0], 'Em \\(0^\\pm\\): \\(\\frac1x\\to\\pm\\infty\\), logo \\(f\\to\\pm\\frac\\pi2\\) (valores finitos: não há assíntota vertical).')
+# --- polinómios, racionais e raízes
+fam(x**3 - 3 * x, sp.S.Reals, [], 'Um polinómio de grau \\(\\ge2\\) não tem assíntotas: \\(\\lim\\limits_{x\\to\\pm\\infty}\\frac{f(x)}{x}=+\\infty\\).')
+fam(x**3 + 3 * x**2 - 9 * x, sp.S.Reals, [], 'Exame 2024/25. Um polinómio de grau \\(\\ge2\\) não tem assíntotas.')
+fam(x**2 / (x - 1), sp.S.Reals - sp.FiniteSet(1), [1], 'Divide os polinómios ou calcula \\(m\\) e \\(b\\) pela definição.')
+fam((x**2 + 3) / (x + 1), sp.S.Reals - sp.FiniteSet(-1), [-1], 'Divide os polinómios ou calcula \\(m\\) e \\(b\\) pela definição.')
+fam(x / (x**2 + 1), sp.S.Reals, [], 'Grau do numerador menor do que o do denominador: \\(y=0\\).')
+fam(x**2 / (x**2 - 4), sp.S.Reals - sp.FiniteSet(-2, 2), [-2, 2], 'Dois pontos fora do domínio: estuda os limites laterais em \\(x=-2\\) e em \\(x=2\\).')
+fam(sp.sqrt(x**2 + 1), sp.S.Reals, [], 'Em \\(+\\infty\\): \\(b=\\lim\\limits_{x\\to+\\infty}\\big(\\sqrt{x^2+1}-x\\big)=\\lim\\limits_{x\\to+\\infty}\\dfrac{1}{\\sqrt{x^2+1}+x}=0\\) (multiplicar pelo conjugado).')
+fam(x * sp.sqrt(4 - x**2), sp.Interval(-2, 2), [], 'O domínio é limitado: não há assíntotas.')
 
 banco = []
 for F in FAM:
     f, D = F['f'], F['D']
     fp = sp.factor(sp.simplify(sp.diff(f, x))); fpp = sp.factor(sp.simplify(sp.diff(f, x, 2)))
     zeros = reais(f, D)
-    crit = reais(sp.numer(sp.together(fp)), D); infl = reais(sp.numer(sp.together(fpp)), D)
+    crit = F['crit'] if F['crit'] is not None else reais(sp.numer(sp.together(fp)), D)
+    infl = F['infl'] if F['infl'] is not None else reais(sp.numer(sp.together(fpp)), D)
     vert, vtxt, nv, ntxt = ass(f, D, F['fr'])
     cd = imagem(f, D, crit)
-    cd2 = function_range(f, x, D)
-    if sp.simplify(cd.measure - cd2.measure) != 0 if (cd.measure.is_finite and cd2.measure.is_finite) else False: print('AVISO contradominio', f, cd, cd2)
+    try:
+        cd2 = function_range(f, x, D)
+        if cd2 != cd: print('AVISO contradominio (confirmar):', f, cd, cd2)
+    except Exception as e:
+        print('(function_range falhou para', f, '- usado só o método próprio)')
     ok = all(len(s) < 900 for s in (L(fp), L(fpp)))
     if not ok: continue
-    vt = ('Assíntota vertical ' + ' e '.join(f'\\(x={L(p)}\\)' for p in vert)) if vert else 'Não tem assíntotas verticais'
+    vt = (('Assíntotas verticais ' if len(vert) > 1 else 'Assíntota vertical ') + ' e '.join(f'\\(x={L(p)}\\)' for p in vert)) if vert else 'Não tem assíntotas verticais'
     item = dict(
         f=L(f), D=dtex(D),
         zeros=('\\(' + ',\\ '.join(f'x={L(z)}' for z in zeros) + '\\)') if zeros else 'Não tem zeros',
@@ -185,8 +202,9 @@ for F in FAM:
         pts=[[float(p), float(f.subs(x, p))] for p in crit + infl],
     )
     # distratores
-    pool_D = ['\\R', '\\R\\setminus\\{0\\}', ']0,+\\infty[', '[0,+\\infty[', '\\R\\setminus\\{1\\}', ']-\\infty,0[\\cup]0,+\\infty[', '\\R\\setminus\\{-1\\}']
-    item['Dops'] = [item['D']] + [d for d in pool_D if d != item['D'] and not (item['D'] == '\\R\\setminus\\{0\\}' and d == ']-\\infty,0[\\cup]0,+\\infty[')][:3]
+    pool_D = ['[-2,2]', ']-2,2[', '\\R\\setminus\\{-2,2\\}', '\\R', '\\R\\setminus\\{0\\}', ']0,+\\infty[', '[0,+\\infty[', '\\R\\setminus\\{1\\}', ']-\\infty,0[\\cup]0,+\\infty[', '\\R\\setminus\\{-1\\}']
+    cand = [d for d in pool_D if d != item['D'] and not (item['D'] == '\\R\\setminus\\{0\\}' and d == ']-\\infty,0[\\cup]0,+\\infty[')]
+    item['Dops'] = [item['D']] + random.sample(cand, 3)
     wrongfp = [L(sp.factor(sp.simplify(sp.diff(f, x) * -1))), L(sp.factor(sp.simplify(sp.diff(f, x) + sp.diff(f, x, 2)))), L(sp.factor(sp.simplify(sp.diff(f, x, 2))))]
     item['fpOps'] = list(dict.fromkeys([item['fp']] + wrongfp))[:4]
     wrongfpp = [L(sp.factor(sp.simplify(-sp.diff(f, x, 2)))), item['fp'], L(sp.factor(sp.simplify(sp.diff(f, x, 3))))]

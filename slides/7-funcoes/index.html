@@ -622,8 +622,8 @@ window.MathJax={
 <p>(b) \(\displaystyle\lim_{x\to+\infty}\frac{x(4x^2-x)}{(x^2+1)(x^2+2)}=\) <span class="revelar">\(0\) (grau 3 sobre grau 4)</span></p>
 </div>
 <div>
-<p>(c) \(\displaystyle\lim_{x\to+\infty}\frac{2x-5x^3}{3-2x^2+x^3}=\) <span class="revelar">\(\displaystyle\lim\frac{-5x^3}{x^3}=-5\)</span></p>
-<p>(d) \(\displaystyle\lim_{x\to1}\frac{x^2-1}{2-\sqrt{x+3}}=\) <span class="revelar">\(\displaystyle\lim\frac{(x^2-1)(2+\sqrt{x+3})}{1-x}=-8\)</span></p>
+<p>(c) \(\displaystyle\lim_{x\to+\infty}\frac{2x-5x^3}{3-2x^2+x^3}=\) <span class="revelar">\(\displaystyle\lim_{x\to+\infty}\frac{-5x^3}{x^3}=-5\)</span></p>
+<p>(d) \(\displaystyle\lim_{x\to1}\frac{x^2-1}{2-\sqrt{x+3}}=\) <span class="revelar">\(\displaystyle\lim_{x\to1}\frac{(x^2-1)(2+\sqrt{x+3})}{1-x}=-8\)</span></p>
 </div>
 </div>
 </div></div>
@@ -644,7 +644,7 @@ window.MathJax={
 <p class="center">\(\displaystyle b=\lim_{x\to\pm\infty}\big(f(x)-mx\big)\)</p>
 </div></div>
 <div class="box ex step"><span class="k">Exemplo: \(f(x)=\dfrac{2x^2+3x+1}{x-2}\)</span><div class="bc">
-<p>\(m=\lim\frac{2x^2+3x+1}{x^2-2x}=2\),   \(b=\lim\frac{7x+1}{x-2}=7\)</p>
+<p>\(m=\displaystyle\lim_{x\to\pm\infty}\frac{2x^2+3x+1}{x^2-2x}=2\),   \(b=\displaystyle\lim_{x\to\pm\infty}\frac{7x+1}{x-2}=7\)</p>
 <p class="step">Assíntota oblíqua \(y=2x+7\) e assíntota vertical \(x=2\).</p>
 </div></div>
 </div>
@@ -786,18 +786,36 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="porque-funciona" data-title="Porque funciona?" data-sec="Regra de Cauchy">
+<section class="slide" data-id="porque-funciona" data-title="Porque funciona? (caso 0/0)" data-sec="Regra de Cauchy">
 <div class="wrap">
-  <h2>Porque funciona?</h2>
+  <h2>Porque funciona? O caso \(\frac00\)</h2>
 <div class="cols c64">
 <div class="grafico" data-config='{"modo":"cauchy","f":"sin(2*x)","g":"exp(x)-1","a":0,"rf":"f(x) = sin(2x)","rg":"g(x) = eˣ − 1","janela":[-2,2,-1.6,1.6],"altura":400}'></div>
 <div class="small">
-<p>Se \(f(a)=g(a)=0\), perto de \(a\) os gráficos confundem-se com as retas tangentes:</p>
+<p>Se \(f(a)=g(a)=0\), quanto mais nos aproximamos de \(a\), mais o gráfico de \(f\) se parece com a sua reta tangente em \(a\) (e o mesmo para \(g\)):</p>
 <p class="center">\(f(x)\approx f'(a)(x-a)\)<br/>\(g(x)\approx g'(a)(x-a)\)</p>
 <p class="center">\(\dfrac{f(x)}{g(x)}\approx\dfrac{f'(a)\,(x-a)}{g'(a)\,(x-a)}=\dfrac{f'(a)}{g'(a)}\)</p>
-<p>Carrega em <b>▶ Aproximar de a</b> e compara os dois quocientes.</p>
+<p>Carrega em <b>▶ Aproximar de a</b>: com o zoom, cada curva fica praticamente igual à sua reta tangente (a tracejado) e \(\frac{f(x)}{g(x)}\) aproxima-se do quociente dos declives, \(\frac{f'(a)}{g'(a)}\).</p>
 <p class="step">Aqui: \(\displaystyle\lim_{x\to0}\frac{\sin(2x)}{e^x-1}\overset{\text{RC}}{=}\lim_{x\to0}\frac{2\cos(2x)}{e^x}=2\)</p>
 </div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="porque-funciona-infinito" data-title="E no caso ∞/∞?" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>E no caso \(\frac\infty\infty\)?</h2>
+<div class="cols c46">
+<div class="small">
+<div class="box nota"><span class="k">A justificação anterior não serve</span><div class="bc">
+Se \(f(x)\to\infty\) e \(g(x)\to\infty\), não há um ponto onde os gráficos "comecem" em zero, e as retas tangentes deixam de ajudar. A regra continua válida, mas a demonstração é mais técnica (usa o <em>teorema do valor médio de Cauchy</em>) e não a faremos.
+</div></div>
+<div class="box ideia step"><span class="k">Ideia intuitiva</span><div class="bc">
+Quando \(f\) e \(g\) crescem sem limite, o que decide o valor de \(\frac{f(x)}{g(x)}\) é a <strong>rapidez</strong> com que cada uma cresce, e essa rapidez é medida pelas derivadas. Como numa corrida longa: se a velocidade de um carro for sempre perto do triplo da do outro, a distância percorrida por um acaba por ser perto do triplo da do outro.
+</div></div>
+<p class="step">No gráfico: \(f(x)=3x+\ln x\), \(g(x)=x+1\). Os quocientes \(\frac{f(x)}{g(x)}\) e \(\frac{f'(x)}{g'(x)}=3+\frac1x\) não são iguais em cada ponto, mas têm o <strong>mesmo limite</strong>: \(\displaystyle\lim_{x\to+\infty}\frac{3x+\ln x}{x+1}\overset{\text{RC}}{=}\lim_{x\to+\infty}\Big(3+\frac1x\Big)=3\).</p>
+</div>
+<div class="grafico" data-config='{"modo":"simples","janela":[0.5,60,0.8,4.6],"altura":390,"funcoes":[{"expr":"(3*x+ln(x))/(x+1)","cor":"azul","rotulo":"f(x)/g(x)","rx":8,"de":1},{"expr":"3+1/x","cor":"laranja","rotulo":"f′(x)/g′(x)","rx":3,"de":1}],"assintotas":[{"m":0,"b":3,"rotulo":"y = 3"}],"info":"Azul: f(x)/g(x). Laranja: f′(x)/g′(x). Ambos se aproximam de 3 quando x → +∞."}'></div>
 </div>
 </div>
 </section>
@@ -827,14 +845,14 @@ window.MathJax={
 <div class="cols">
 <div>
 <div class="box nota"><span class="k">1. Confirmar a indeterminação</span><div class="bc small">
-        \(\displaystyle\lim_{x\to0}\frac{\cos x}{x+1}=\frac11=1\). Se aplicássemos a regra (sem indeterminação!) obteríamos \(\lim\frac{-\sin x}{1}=0\) <span class="red">✗</span>
+        \(\displaystyle\lim_{x\to0}\frac{\cos x}{x+1}=\frac11=1\). Se aplicássemos a regra (sem indeterminação!) obteríamos \(\displaystyle\lim_{x\to0}\frac{-\sin x}{1}=0\) <span class="red">✗</span>
 </div></div>
 <div class="box nota step"><span class="k">2. Nem sempre é a melhor opção</span><div class="bc small">
         \(\displaystyle\lim_{x\to+\infty}\frac{x^{1000}+x^2}{e^x}\): teríamos de aplicar a regra 1000 vezes! É mais simples usar a ordem de crescimento: a exponencial cresce mais depressa que qualquer polinómio, logo o limite é \(0\).
       </div></div>
 </div>
 <div>
-<div class="box nota step"><span class="k">3. Se \(\lim\frac{f'}{g'}\) não existir, nada se conclui</span><div class="bc small">
+<div class="box nota step"><span class="k">3. Se \(\lim_{x\to a}\frac{f'(x)}{g'(x)}\) não existir, nada se conclui</span><div class="bc small">
         \(\displaystyle\lim_{x\to+\infty}\frac{x+\sin x}{x}=\lim\Big(1+\frac{\sin x}{x}\Big)=1\), mas
         \(\displaystyle\lim_{x\to+\infty}\frac{(x+\sin x)'}{(x)'}=\lim_{x\to+\infty}(1+\cos x)\) não existe.
       </div></div>
@@ -859,7 +877,7 @@ window.MathJax={
 <div class="box def step"><span class="k">\(\infty-\infty\)</span><div class="bc small">
       Reduzir ao mesmo denominador (exame 2024/25):
       <p>\(\displaystyle\lim_{x\to0}\Big(\frac1x-\frac{1}{e^x-1}\Big)=\lim_{x\to0}\frac{e^x-1-x}{x(e^x-1)}\)</p>
-<p class="step">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{e^x-1}{e^x-1+xe^x}\overset{\text{RC}}{=}\lim\frac{e^x}{2e^x+xe^x}=\frac12\)</p>
+<p class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{e^x-1}{e^x-1+xe^x}\overset{\text{RC}}{=}\lim_{x\to0}\frac{e^x}{2e^x+xe^x}=\frac12\)</p>
 </div></div>
 </div>
 </div>
@@ -878,12 +896,12 @@ window.MathJax={
 <div class="box exr"><span class="k">Calcule, usando a regra de Cauchy</span><div class="bc">
 <div class="cols" style="line-height:2.2">
 <div>
-<p>(a) \(\displaystyle\lim_{x\to0}\frac{e^x-1}{x^3}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{e^x}{3x^2}=\frac{1}{0^+}=+\infty\)</span></p>
+<p>(a) \(\displaystyle\lim_{x\to0}\frac{e^x-1}{x^3}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{e^x}{3x^2}=\frac{1}{0^+}=+\infty\)</span></p>
 <p>(b) \(\displaystyle\lim_{x\to0^-}\frac{\tan x}{x^2}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0^-}\frac{1/\cos^2x}{2x}=\frac{1}{0^-}=-\infty\)</span></p>
 </div>
 <div>
-<p>(c) \(\displaystyle\lim_{x\to0}\frac{3-3e^{\sin x}}{(x+2)\sin x}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{-3\cos x\,e^{\sin x}}{\sin x+(x+2)\cos x}=-\frac32\)</span></p>
-<p>(d) \(\displaystyle\lim_{x\to1}x^{\frac{1}{1-x}}=\) <span class="revelar">\(\displaystyle e^{\lim\frac{\ln x}{1-x}}\overset{\text{RC}}{=}e^{\lim\frac{1/x}{-1}}=e^{-1}\)</span></p>
+<p>(c) \(\displaystyle\lim_{x\to0}\frac{3-3e^{\sin x}}{(x+2)\sin x}=\) <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{-3\cos x\,e^{\sin x}}{\sin x+(x+2)\cos x}=-\frac32\)</span></p>
+<p>(d) \(\displaystyle\lim_{x\to1}x^{\frac{1}{1-x}}=\) <span class="revelar">\(\displaystyle e^{\lim_{x\to1}\frac{\ln x}{1-x}}\overset{\text{RC}}{=}e^{\lim_{x\to1}\frac{1/x}{-1}}=e^{-1}\)</span></p>
 </div>
 </div>
 </div></div>
@@ -901,8 +919,8 @@ window.MathJax={
 <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando posso usar a regra de Cauchy?</div></div><div class="fc-b"><div>Em indeterminações \(\frac00\) ou \(\frac\infty\infty\) (as outras reduzem-se a estas)</div></div></div></div>
 <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\arcsin\big(\sin\frac{2\pi}{3}\big)\)</div></div><div class="fc-b"><div>\(\frac\pi3\), porque \(\frac{2\pi}3\notin\left[-\frac\pi2,\frac\pi2\right]\) e \(\sin\frac{2\pi}3=\sin\frac\pi3\)</div></div></div></div>
 <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Uma função periódica pode ser injetiva?</div></div><div class="fc-b"><div>Não (a não ser restringindo o domínio)</div></div></div></div>
-<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}\)</div></div><div class="fc-b"><div>\(0\): \(\overset{\text{RC}}{=}\lim\frac{1/x}{1}=0\)</div></div></div></div>
-<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(y=mx+b\) assíntota: como calcular \(m\) e \(b\)?</div></div><div class="fc-b"><div>\(m=\lim\frac{f(x)}{x}\), \(b=\lim(f(x)-mx)\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}\)</div></div><div class="fc-b"><div>\(0\): \(\overset{\text{RC}}{=}\lim_{x\to+\infty}\frac{1/x}{1}=0\)</div></div></div></div>
+<div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(y=mx+b\) assíntota: como calcular \(m\) e \(b\)?</div></div><div class="fc-b"><div>\(m=\lim_{x\to\pm\infty}\frac{f(x)}{x}\), \(b=\lim_{x\to\pm\infty}(f(x)-mx)\)</div></div></div></div>
 <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f''(a)&gt;0\) significa…</div></div><div class="fc-b"><div>Concavidade voltada para cima perto de \(a\)</div></div></div></div>
 </div>
 </div>
@@ -923,7 +941,7 @@ window.MathJax={
 <ul>
 <li>Confirmar que é \(\frac00\) ou \(\frac\infty\infty\)</li>
 <li>Derivar numerador e denominador separadamente</li>
-<li>Calcular \(\lim\frac{f'}{g'}\); se ainda for indeterminado, repetir</li>
+<li>Calcular \(\lim_{x\to a}\frac{f'(x)}{g'(x)}\); se ainda for indeterminado, repetir</li>
 <li>\(0\times\infty\), \(1^\infty\), \(0^0\), \(\infty^0\), \(\infty-\infty\): transformar primeiro num quociente</li>
 </ul>
 </div></div>
@@ -945,7 +963,7 @@ window.MathJax={
         <p style="margin:4px 0 0"><span class="revelar">\(D_f=[-2,4]\), \(CD=[-\pi,\pi]\); \(f^{-1}(x)=1+3\sin\frac x2\), \(f^{-1}\colon[-\pi,\pi]\to[-2,4]\)</span></p>
 </div></div>
 <div class="box exr"><span class="k">Exame 2024/25</span><div class="bc small">
-        \(\displaystyle\lim_{x\to0}\frac{x+\sin(2x)}{x-\sin(2x)}\)   <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim\frac{1+2\cos(2x)}{1-2\cos(2x)}=\frac{3}{-1}=-3\)</span>
+        \(\displaystyle\lim_{x\to0}\frac{x+\sin(2x)}{x-\sin(2x)}\)   <span class="revelar">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{1+2\cos(2x)}{1-2\cos(2x)}=\frac{3}{-1}=-3\)</span>
 </div></div>
 </div>
 <div>

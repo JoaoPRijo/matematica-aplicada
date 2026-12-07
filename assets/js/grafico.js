@@ -310,7 +310,7 @@
         this.ponto(a, 0, { cor: 'cinza', r: 4 });
         const x = a + (this.jan[1] - a) * 0.5, r = f(x) / g(x);
         this.texto(c.rf || 'f', x, f(x), { cor: 'azul' }); this.texto(c.rg || 'g', x, g(x), { cor: 'laranja', dy: 16 });
-        this.info.innerHTML = `Em x = ${num(x, 4)}: &nbsp; f(x)/g(x) = <b>${num(r, 4)}</b> &nbsp;&nbsp;|&nbsp;&nbsp; f′(a)/g′(a) = <b class="green">${num(df / dg, 4)}</b>. &nbsp;Perto de a, os gráficos confundem-se com as retas tangentes.`;
+        this.info.innerHTML = `Em x = ${num(x, 4)}: &nbsp; f(x)/g(x) = <b>${num(r, 4)}</b> &nbsp;&nbsp;|&nbsp;&nbsp; f′(a)/g′(a) = <b class="green">${num(df / dg, 4)}</b>. &nbsp;Ao aproximar de a, cada curva fica praticamente igual à sua reta tangente (a tracejado).`;
       };
     }
 
