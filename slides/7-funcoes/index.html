@@ -782,47 +782,16 @@ window.MathJax={
 <li>Derivam-se o numerador e o denominador <strong>separadamente</strong>: não é a derivada do quociente!</li>
 <li>Se voltarmos a obter \(\frac00\) ou \(\frac\infty\infty\), podemos aplicar a regra outra vez.</li>
 </ul>
+<p class="small muted" style="margin:.4em 0 0">Porque é que funciona? Vê os <a href="#porque-funciona" data-go="porque-funciona">slides extra no fim</a>.</p>
 </div></div>
-</div>
-</section>
-
-<section class="slide" data-id="porque-funciona" data-title="Porque funciona? (caso 0/0)" data-sec="Regra de Cauchy">
-<div class="wrap">
-  <h2>Porque funciona? O caso \(\frac00\)</h2>
-<div class="cols c64">
-<div class="grafico" data-config='{"modo":"cauchy","f":"sin(2*x)","g":"exp(x)-1","a":0,"rf":"f(x) = sin(2x)","rg":"g(x) = eˣ − 1","janela":[-2,2,-1.6,1.6],"altura":400}'></div>
-<div class="small">
-<p>Se \(f(a)=g(a)=0\), quanto mais nos aproximamos de \(a\), mais o gráfico de \(f\) se parece com a sua reta tangente em \(a\) (e o mesmo para \(g\)):</p>
-<p class="center">\(f(x)\approx f'(a)(x-a)\)<br/>\(g(x)\approx g'(a)(x-a)\)</p>
-<p class="center">\(\dfrac{f(x)}{g(x)}\approx\dfrac{f'(a)\,(x-a)}{g'(a)\,(x-a)}=\dfrac{f'(a)}{g'(a)}\)</p>
-<p>Carrega em <b>▶ Aproximar de a</b>: com o zoom, cada curva fica praticamente igual à sua reta tangente (a tracejado) e \(\frac{f(x)}{g(x)}\) aproxima-se do quociente dos declives, \(\frac{f'(a)}{g'(a)}\).</p>
-<p class="step">Aqui: \(\displaystyle\lim_{x\to0}\frac{\sin(2x)}{e^x-1}\overset{\text{RC}}{=}\lim_{x\to0}\frac{2\cos(2x)}{e^x}=2\)</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="porque-funciona-infinito" data-title="E no caso ∞/∞?" data-sec="Regra de Cauchy">
-<div class="wrap">
-  <h2>E no caso \(\frac\infty\infty\)?</h2>
-<div class="cols c46">
-<div class="small">
-<div class="box nota"><span class="k">A justificação anterior não serve</span><div class="bc">
-Se \(f(x)\to\infty\) e \(g(x)\to\infty\), não há um ponto onde os gráficos "comecem" em zero, e as retas tangentes deixam de ajudar. A regra continua válida, mas a demonstração é mais técnica (usa o <em>teorema do valor médio de Cauchy</em>) e não a faremos.
-</div></div>
-<div class="box ideia step"><span class="k">Ideia intuitiva</span><div class="bc">
-Quando \(f\) e \(g\) crescem sem limite, o que decide o valor de \(\frac{f(x)}{g(x)}\) é a <strong>rapidez</strong> com que cada uma cresce, e essa rapidez é medida pelas derivadas. Como numa corrida longa: se a velocidade de um carro for sempre perto do triplo da do outro, a distância percorrida por um acaba por ser perto do triplo da do outro.
-</div></div>
-<p class="step">No gráfico: \(f(x)=3x+\ln x\), \(g(x)=x+1\). Os quocientes \(\frac{f(x)}{g(x)}\) e \(\frac{f'(x)}{g'(x)}=3+\frac1x\) não são iguais em cada ponto, mas têm o <strong>mesmo limite</strong>: \(\displaystyle\lim_{x\to+\infty}\frac{3x+\ln x}{x+1}\overset{\text{RC}}{=}\lim_{x\to+\infty}\Big(3+\frac1x\Big)=3\).</p>
-</div>
-<div class="grafico" data-config='{"modo":"simples","janela":[0.5,60,0.8,4.6],"altura":390,"funcoes":[{"expr":"(3*x+ln(x))/(x+1)","cor":"azul","rotulo":"f(x)/g(x)","rx":8,"de":1},{"expr":"3+1/x","cor":"laranja","rotulo":"f′(x)/g′(x)","rx":3,"de":1}],"assintotas":[{"m":0,"b":3,"rotulo":"y = 3"}],"info":"Azul: f(x)/g(x). Laranja: f′(x)/g′(x). Ambos se aproximam de 3 quando x → +∞."}'></div>
-</div>
 </div>
 </section>
 
 <section class="slide" data-id="exemplos" data-title="Exemplos" data-sec="Regra de Cauchy">
 <div class="wrap">
   <h2>Exemplos</h2>
+<div class="cols">
+<div>
 <div class="box ex"><span class="k">Exemplo 1</span><div class="bc small">
     \(\displaystyle\lim_{x\to1}\frac{x^2-1}{x^2+x-2}\) dá \(\frac00\).
     <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to1}\frac{(x^2-1)'}{(x^2+x-2)'}=\lim_{x\to1}\frac{2x}{2x+1}=\frac23\)</span>
@@ -831,11 +800,26 @@ Quando \(f\) e \(g\) crescem sem limite, o que decide o valor de \(\frac{f(x)}{g
     \(\displaystyle\lim_{x\to\frac\pi2}\frac{1-\sin x}{\cos x}\) dá \(\frac00\).
     <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to\frac\pi2}\frac{-\cos x}{-\sin x}=\frac{0}{-1}=0\)</span>
 </div></div>
+</div>
+<div>
 <div class="box ex step"><span class="k">Exemplo 3 (aplicar duas vezes)</span><div class="bc small">
     \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\) dá \(\frac00\).
     <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{\sin x}{2x}\) dá \(\frac00\)</span>
 <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to0}\frac{\cos x}{2}=\frac12\)</span>
 </div></div>
+<div class="box ex step"><span class="k">Exemplo 4 (indeterminação \(\frac\infty\infty\))</span><div class="bc small">
+    \(\displaystyle\lim_{x\to+\infty}\frac{\ln x}{\sqrt x}\) dá \(\frac\infty\infty\).
+    <span class="step">\(\displaystyle\overset{\text{RC}}{=}\lim_{x\to+\infty}\frac{\frac1x}{\frac{1}{2\sqrt x}}=\lim_{x\to+\infty}\frac{2\sqrt x}{x}=\lim_{x\to+\infty}\frac{2}{\sqrt x}=0\)</span>
+</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exercicio-guiado-regra-de-cauchy" data-title="Exercício guiado: regra de Cauchy" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Exercício guiado: regra de Cauchy</h2>
+<div class="cauchy-guiado"></div>
 </div>
 </section>
 
@@ -883,10 +867,10 @@ Quando \(f\) e \(g\) crescem sem limite, o que decide o valor de \(\frac{f(x)}{g
 </div>
 </section>
 
-<section class="slide" data-id="exercicio-guiado-regra-de-cauchy" data-title="Exercício guiado: regra de Cauchy" data-sec="Regra de Cauchy">
+<section class="slide" data-id="exercicio-guiado-outras-indeterminacoes" data-title="Exercício guiado: outras indeterminações" data-sec="Regra de Cauchy">
 <div class="wrap">
-  <h2>Exercício guiado: regra de Cauchy</h2>
-<div class="cauchy-guiado"></div>
+  <h2>Exercício guiado: outras indeterminações</h2>
+<div class="indet-guiado"></div>
 </div>
 </section>
 
@@ -987,6 +971,40 @@ Quando \(f\) e \(g\) crescem sem limite, o que decide o valor de \(\frac{f(x)}{g
 </div>
 </section>
 
+<section class="slide" data-id="porque-funciona" data-title="Extra: porque funciona a regra de Cauchy? (0/0)" data-sec="Extra">
+<div class="wrap">
+  <h2>Extra: porque funciona a regra de Cauchy? O caso \(\frac00\)</h2>
+<div class="cols c64">
+<div class="grafico" data-config='{"modo":"cauchy","f":"sin(2*x)","g":"exp(x)-1","a":0,"rf":"f(x) = sin(2x)","rg":"g(x) = eˣ − 1","janela":[-2,2,-1.6,1.6],"altura":400}'></div>
+<div class="small">
+<p>Se \(f(a)=g(a)=0\), quanto mais nos aproximamos de \(a\), mais o gráfico de \(f\) se parece com a sua reta tangente em \(a\) (e o mesmo para \(g\)):</p>
+<p class="center">\(f(x)\approx f'(a)(x-a)\)<br/>\(g(x)\approx g'(a)(x-a)\)</p>
+<p class="center">\(\dfrac{f(x)}{g(x)}\approx\dfrac{f'(a)\,(x-a)}{g'(a)\,(x-a)}=\dfrac{f'(a)}{g'(a)}\)</p>
+<p>Carrega em <b>▶ Aproximar de a</b>: com o zoom, cada curva fica praticamente igual à sua reta tangente (a tracejado) e \(\frac{f(x)}{g(x)}\) aproxima-se do quociente dos declives, \(\frac{f'(a)}{g'(a)}\).</p>
+<p class="step">Aqui: \(\displaystyle\lim_{x\to0}\frac{\sin(2x)}{e^x-1}\overset{\text{RC}}{=}\lim_{x\to0}\frac{2\cos(2x)}{e^x}=2\)</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="porque-funciona-infinito" data-title="Extra: e no caso ∞/∞?" data-sec="Extra">
+<div class="wrap">
+  <h2>Extra: e no caso \(\frac\infty\infty\)?</h2>
+<div class="cols c46">
+<div class="small">
+<div class="box nota"><span class="k">A justificação anterior não serve</span><div class="bc">
+Se \(f(x)\to\infty\) e \(g(x)\to\infty\), não há um ponto onde os gráficos "comecem" em zero, e as retas tangentes deixam de ajudar. A regra continua válida, mas a demonstração é mais técnica (usa o <em>teorema do valor médio de Cauchy</em>) e não a faremos.
+</div></div>
+<div class="box ideia step"><span class="k">Ideia intuitiva</span><div class="bc">
+Quando \(f\) e \(g\) crescem sem limite, o que decide o valor de \(\frac{f(x)}{g(x)}\) é a <strong>rapidez</strong> com que cada uma cresce, e essa rapidez é medida pelas derivadas. Como numa corrida longa: se a velocidade de um carro for sempre perto do triplo da do outro, a distância percorrida por um acaba por ser perto do triplo da do outro.
+</div></div>
+<p class="step">No gráfico: \(f(x)=3x+\ln x\), \(g(x)=x+1\). Os quocientes \(\frac{f(x)}{g(x)}\) e \(\frac{f'(x)}{g'(x)}=3+\frac1x\) não são iguais em cada ponto, mas têm o <strong>mesmo limite</strong>: \(\displaystyle\lim_{x\to+\infty}\frac{3x+\ln x}{x+1}\overset{\text{RC}}{=}\lim_{x\to+\infty}\Big(3+\frac1x\Big)=3\).</p>
+</div>
+<div class="grafico" data-config='{"modo":"simples","janela":[0.5,60,0.8,4.6],"altura":390,"funcoes":[{"expr":"(3*x+ln(x))/(x+1)","cor":"azul","rotulo":"f(x)/g(x)","rx":8,"de":1},{"expr":"3+1/x","cor":"laranja","rotulo":"f′(x)/g′(x)","rx":3,"de":1}],"assintotas":[{"m":0,"b":3,"rotulo":"y = 3"}],"info":"Azul: f(x)/g(x). Laranja: f′(x)/g′(x). Ambos se aproximam de 3 quando x → +∞."}'></div>
+</div>
+</div>
+</section>
+
 </main>
 
 <nav class="bottombar" aria-label="Navegação">
@@ -1059,5 +1077,7 @@ window.SLIDE_WIDGETS = Object.assign(window.SLIDE_WIDGETS || {}, { capa: { init(
 <script src="../../assets/js/funcoes-ex.js"></script>
 <script src="../../assets/js/estudo-banco.js"></script>
 <script src="../../assets/js/estudo-ex.js"></script>
+<script src="../../assets/js/indet-banco.js"></script>
+<script src="../../assets/js/indet-ex.js"></script>
 </body>
 </html>
