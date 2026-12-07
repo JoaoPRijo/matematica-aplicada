@@ -50,7 +50,15 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="motivacao" data-title="Motivação" data-sec="Ideia">
+<section class="slide secslide" data-id="sec-mac-laurin" data-title="Polinómio de Mac-Laurin" data-sec="Polinómio de Mac-Laurin">
+<div class="wrap">
+  <p class="kicker">Parte 1</p>
+  <h1>Polinómio de Mac-Laurin</h1>
+  <p class="lead">Aproximar uma função, perto de \(x=0\), por um polinómio</p>
+</div>
+</section>
+
+<section class="slide" data-id="motivacao" data-title="Motivação" data-sec="Polinómio de Mac-Laurin">
 <div class="wrap">
   <h2>Motivação</h2>
   <div class="cols c46">
@@ -59,72 +67,209 @@ window.MathJax={
       <ul class="small">
         <li class="step">Um computador só sabe fazer <strong>somas, subtrações, multiplicações e divisões</strong>.</li>
         <li class="step">Com estas operações conseguimos calcular o valor de qualquer <strong>polinómio</strong>.</li>
-        <li class="step"><strong>Ideia:</strong> substituir \(f\) por um polinómio que se "pareça" o mais possível com \(f\) perto de um ponto \(a\).</li>
+        <li class="step"><strong>Ideia:</strong> substituir \(f\) por um polinómio que se "pareça" o mais possível com \(f\) perto de \(x=0\).</li>
       </ul>
-      <div class="box ideia step"><span class="k">Primeira tentativa: a reta tangente</span><div class="bc small">
-        \(P_1(x)=f(a)+f'(a)(x-a)\) tem o mesmo valor e o mesmo declive que \(f\) em \(a\).<br>
-        Para \(f(x)=e^x\) e \(a=0\): \(P_1(x)=1+x\), logo \(e^{0{,}2}\approx1{,}2\) (o valor exato é \(1{,}2214\ldots\)).
+      <div class="box ideia step"><span class="k">Primeira tentativa: a reta tangente em \(x=0\)</span><div class="bc small">
+        \(P_1(x)=f(0)+f'(0)\,x\) tem, em \(x=0\), o mesmo valor e o mesmo declive que \(f\).<br>
+        Para \(f(x)=e^x\): \(f(0)=1\) e \(f'(0)=1\), logo \(P_1(x)=1+x\).
       </div></div>
+      <p class="small muted step">Para nos "parecermos" mais com \(f\), acrescentamos termos em \(x^2\), \(x^3\), …</p>
     </div>
-    <div class="grafico" data-config='{"modo":"taylor","funcao":"eˣ","n":1,"a":0,"semComparar":true,"janela":[-3,2.5,-1,6],"altura":380}'></div>
+    <div class="grafico" data-config='{"modo":"taylor","funcao":"eˣ","n":1,"a":0,"fixoA":true,"semComparar":true,"funcoes":["eˣ","sin x","cos x","1/(1−x)","arctan x","e^(−x²)"],"janela":[-3,2.5,-1,6],"altura":380}'></div>
   </div>
 </div>
 </section>
 
-<section class="slide" data-id="grau-2" data-title="Da reta tangente ao grau 2" data-sec="Ideia">
+<section class="slide" data-id="logica-dos-coeficientes" data-title="A lógica dos coeficientes" data-sec="Polinómio de Mac-Laurin">
 <div class="wrap">
-  <h2>Da reta tangente ao grau 2</h2>
+  <h2>A lógica dos coeficientes</h2>
   <div class="cols c64">
     <div class="small">
-      <div class="box nota"><span class="k">Grau 1: a reta tangente</span><div class="bc">
-        \(P_1(x)=f(\ca{a})+f'(\ca{a})(x-\ca{a})\) tem, em \(x=\ca{a}\), o mesmo valor e a mesma derivada que \(f\).
+      <div class="box def"><span class="k">O que procuramos</span><div class="bc">
+        Um polinómio \(P(x)=\cc{c_0}+\cc{c_1}\,x+\cc{c_2}\,x^2+\cc{c_3}\,x^3\) com o <strong>mesmo valor e as mesmas derivadas</strong> que \(f\) em \(x=0\).
       </div></div>
-      <div class="box def step"><span class="k">Grau 2: queremos também a mesma 2.ª derivada</span><div class="bc">
-        <p style="margin-top:0">Acrescentamos a \(P_1\) um termo de grau 2, com um coeficiente \(\cc{c_2}\) a determinar:</p>
-        <p class="center">\(P_2(x)=f(\ca{a})+f'(\ca{a})(x-\ca{a})+\cc{c_2}\,(x-\ca{a})^2\)</p>
-        <ol style="margin:.3em 0 0">
-          <li class="step">\(P_2(\ca{a})=f(\ca{a})\) ✓ &nbsp; (o termo novo anula-se em \(x=\ca{a}\))</li>
-          <li class="step">\(P_2'(x)=f'(\ca{a})+2\,\cc{c_2}(x-\ca{a})\ \Rightarrow\ P_2'(\ca{a})=f'(\ca{a})\) ✓</li>
-          <li class="step">\(P_2''(x)=2\,\cc{c_2}\). Para ter \(P_2''(\ca{a})=f''(\ca{a})\): &nbsp; \(2\,\cc{c_2}=f''(\ca{a})\ \Leftrightarrow\ \cc{c_2}=\dfrac{f''(\ca{a})}{2}\)</li>
-        </ol>
-      </div></div>
+      <table class="tab" style="margin-top:.6em">
+        <tr><th>Derivar \(P\)</th><th>Em \(x=0\)</th><th>Igualar a \(f\)</th></tr>
+        <tr class="step"><td>\(P(x)=\cc{c_0}+\cc{c_1}x+\cc{c_2}x^2+\cc{c_3}x^3\)</td><td>\(P(0)=\cc{c_0}\)</td><td>\(\cc{c_0}=f(0)\)</td></tr>
+        <tr class="step"><td>\(P'(x)=\cc{c_1}+2\cc{c_2}x+3\cc{c_3}x^2\)</td><td>\(P'(0)=\cc{c_1}\)</td><td>\(\cc{c_1}=f'(0)\)</td></tr>
+        <tr class="step"><td>\(P''(x)=2\cc{c_2}+3\cdot2\,\cc{c_3}x\)</td><td>\(P''(0)=2\,\cc{c_2}\)</td><td>\(\cc{c_2}=\dfrac{f''(0)}{2}\)</td></tr>
+        <tr class="step"><td>\(P'''(x)=3\cdot2\cdot1\,\cc{c_3}\)</td><td>\(P'''(0)=3!\,\cc{c_3}\)</td><td>\(\cc{c_3}=\dfrac{f'''(0)}{3!}\)</td></tr>
+      </table>
+      <p class="step">Ao derivar, cada termo \(\cc{c_k}x^k\) "perde" um grau; em \(x=0\) só sobrevive o termo constante. Por isso, cada derivada em \(0\) dá-nos <strong>um</strong> coeficiente.</p>
     </div>
-    <div class="grafico" data-config='{"modo":"taylor","funcao":"eˣ","n":2,"a":0,"semComparar":true,"janela":[-3,2.5,-1,6],"altura":360}'></div>
+    <div>
+      <div class="grafico" data-config='{"modo":"taylor","funcao":"eˣ","n":3,"a":0,"fixoA":true,"semComparar":true,"funcoes":["eˣ","sin x","cos x","1/(1−x)","arctan x","e^(−x²)"],"janela":[-3,2.5,-1,6],"altura":340}'></div>
+      <p class="small muted">Muda o grau: cada novo termo faz o polinómio acompanhar \(f\) durante mais tempo perto de \(0\).</p>
+    </div>
   </div>
-  <p class="small muted step" style="margin-top:.4em">No gráfico, com \(f(x)=e^x\) e \(\ca{a}=0\): muda o grau de 1 para 2 e compara as duas aproximações.</p>
 </div>
 </section>
 
-<section class="slide" data-id="grau-3-e-padrao" data-title="Grau 3, grau 4, …: o padrão" data-sec="Ideia">
+<section class="slide" data-id="o-padrao" data-title="O padrão: c_k = f^(k)(0)/k!" data-sec="Polinómio de Mac-Laurin">
 <div class="wrap">
-  <h2>Grau 3, grau 4, …: o padrão</h2>
+  <h2>O padrão: \(\cc{c_k}=f^{(k)}(0)/k!\)</h2>
   <div class="cols">
     <div class="small">
-      <div class="box def"><span class="k">Grau 3</span><div class="bc">
-        <p class="center" style="margin-top:0">\(P_3(x)=P_2(x)+\cc{c_3}\,(x-\ca{a})^3\)</p>
-        <p class="step">As derivadas de ordem 0, 1 e 2 em \(\ca{a}\) não mudam (o termo novo e as suas duas primeiras derivadas anulam-se em \(x=\ca{a}\)).</p>
-        <p class="step">Derivando três vezes: \(P_3'''(x)=3\cdot2\cdot1\cdot\cc{c_3}=3!\,\cc{c_3}\), logo \(\ 3!\,\cc{c_3}=f'''(\ca{a})\Leftrightarrow\cc{c_3}=\dfrac{f'''(\ca{a})}{3!}\)</p>
+      <div class="box ideia"><span class="k">Em geral</span><div class="bc">
+        <p style="margin-top:0">Derivando \(x^k\) \(k\) vezes obtém-se \(k\cdot(k-1)\cdots2\cdot1=k!\) (uma constante).</p>
+        <p class="step">Em \(x=0\), a derivada de ordem \(k\) de \(P\) é \(k!\,\cc{c_k}\): os termos de grau menor já desapareceram e os de grau maior ainda têm um fator \(x\).</p>
+        <p class="step center" style="margin-bottom:0">\(k!\,\cc{c_k}=f^{(k)}(0)\ \Leftrightarrow\ \cc{c_k}=\dfrac{f^{(k)}(0)}{k!}\)</p>
       </div></div>
-      <div class="box ideia step"><span class="k">Em geral</span><div class="bc">
-        A derivada de ordem \(k\) de \((x-\ca{a})^k\) é \(k!\), por isso o coeficiente de \((x-\ca{a})^k\) é
-        <p class="center" style="margin-bottom:0">\(\cc{c_k}=\dfrac{f^{(k)}(\ca{a})}{k!}\)</p>
-      </div></div>
+      <table class="tab step" style="margin-top:.8em">
+        <tr><th>\(k\)</th><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td><td>\(\cdots\)</td><td>\(\cn{n}\)</td></tr>
+        <tr><th>\(\cc{c_k}\)</th><td>\(f(0)\)</td><td>\(f'(0)\)</td><td>\(\frac{f''(0)}{2!}\)</td><td>\(\frac{f'''(0)}{3!}\)</td><td>\(\cdots\)</td><td>\(\frac{f^{(\cn{n})}(0)}{\cn{n}!}\)</td></tr>
+      </table>
     </div>
     <div class="small">
-      <table class="tab step" style="margin-bottom:.8em">
-        <tr><th>\(k\)</th><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td><td>\(\cdots\)</td><td>\(\cn{n}\)</td></tr>
-        <tr><th>\(\cc{c_k}\)</th><td>\(f(\ca{a})\)</td><td>\(f'(\ca{a})\)</td><td>\(\frac{f''(\ca{a})}{2!}\)</td><td>\(\frac{f'''(\ca{a})}{3!}\)</td><td>\(\cdots\)</td><td>\(\frac{f^{(\cn{n})}(\ca{a})}{\cn{n}!}\)</td></tr>
-      </table>
-      <div class="box nota step"><span class="k">Relembrar: fatorial</span><div class="bc">
+      <div class="box nota"><span class="k">Relembrar: fatorial</span><div class="bc">
         \(k!=1\times2\times3\times\cdots\times k\), com \(0!=1\)
         <p class="center" style="margin-bottom:0">\(1!=1,\ 2!=2,\ 3!=6,\ 4!=24,\ 5!=120,\ 6!=720\)</p>
       </div></div>
+      <div class="box nota step"><span class="k">Atenção</span><div class="bc">Divide-se por \(k!\), não por \(k\): o coeficiente de \(x^3\) é \(\frac{f'''(0)}{6}\), não \(\frac{f'''(0)}{3}\).</div></div>
     </div>
   </div>
 </div>
 </section>
 
-<section class="slide" data-id="polinomio-de-taylor" data-title="Polinómio de Taylor" data-sec="Definição">
+<section class="slide" data-id="polinomio-de-mac-laurin" data-title="Polinómio de Mac-Laurin: definição e método" data-sec="Polinómio de Mac-Laurin">
+<div class="wrap">
+  <h2>Polinómio de Mac-Laurin</h2>
+  <div class="box def"><span class="k">Definição</span><div class="bc">
+    Seja \(f\) uma função com derivadas até à ordem \(\cn{n}\) em \(x=0\). O <strong>polinómio de Mac-Laurin de grau \(\cn{n}\)</strong> de \(f\) é
+    <p class="center" style="font-size:1.05em">\(\displaystyle P_{\cn{n}}(x)=f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\cdots+\frac{f^{(\cn{n})}(0)}{\cn{n}!}x^{\cn{n}}=\sum_{k=0}^{\cn{n}}\frac{f^{(k)}(0)}{k!}x^k\)</p>
+    <p class="small" style="margin-bottom:0">\(P_{\cn{n}}\) e \(f\) têm o mesmo valor e as mesmas derivadas até à ordem \(\cn{n}\) em \(x=0\).</p>
+  </div></div>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:12px">
+    <div class="box ex step"><span class="k">Passo 1</span><div class="bc small">Calcular as derivadas \(f'(x),\ f''(x),\ \dots,\ f^{(\cn{n})}(x)\)</div></div>
+    <div class="box ex step"><span class="k">Passo 2</span><div class="bc small">Calcular os valores em \(0\): \(f(0),\ f'(0),\ \dots,\ f^{(\cn{n})}(0)\)</div></div>
+    <div class="box ex step"><span class="k">Passo 3</span><div class="bc small">Substituir na fórmula (cada \(f^{(k)}(0)\) dividido por \(k!\)) e simplificar</div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-completo-mac-laurin" data-title="Exemplo completo: f(x)=ln(1+x)" data-sec="Polinómio de Mac-Laurin">
+<div class="wrap">
+  <h2>Exemplo: Mac-Laurin de grau \(\cn{3}\) de \(f(x)=\ln(1+x)\)</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1.3fr">
+    <div class="box ex"><span class="k">Passo 1: derivadas</span><div class="bc small">
+      <p>\(f(x)=\ln(1+x)\)</p>
+      <p class="step">\(f'(x)=\dfrac{1}{1+x}=(1+x)^{-1}\)</p>
+      <p class="step">\(f''(x)=-(1+x)^{-2}=-\dfrac{1}{(1+x)^2}\)</p>
+      <p class="step">\(f'''(x)=2(1+x)^{-3}=\dfrac{2}{(1+x)^3}\)</p>
+    </div></div>
+    <div class="box ex step"><span class="k">Passo 2: valores em \(0\)</span><div class="bc small">
+      <p class="step">\(f(0)=\ln1=0\)</p>
+      <p class="step">\(f'(0)=\dfrac{1}{1}=1\)</p>
+      <p class="step">\(f''(0)=-\dfrac{1}{1}=-1\)</p>
+      <p class="step">\(f'''(0)=\dfrac{2}{1}=2\)</p>
+    </div></div>
+    <div class="box ex step"><span class="k">Passo 3: substituir na fórmula</span><div class="bc small">
+      <p class="step">\(\displaystyle P_{\cn{3}}(x)=f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3\)</p>
+      <p class="step">\(\displaystyle =0+1\cdot x+\frac{-1}{2}x^2+\frac{2}{6}x^3\)</p>
+      <p class="step">\(\displaystyle =x-\frac{x^2}{2}+\frac{x^3}{3}\)</p>
+    </div></div>
+  </div>
+  <p class="small muted step" style="margin-top:.5em">Repara: os coeficientes \(1,\ -\frac12,\ \frac13\) aparecem porque as derivadas \(1,-1,2\) são divididas por \(1!,\ 2!,\ 3!\).</p>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-funcao-exponencial" data-title="Exemplo: função exponencial" data-sec="Polinómio de Mac-Laurin">
+<div class="wrap">
+  <h2>Exemplo: \(f(x)=e^x\)</h2>
+  <div class="cols c64">
+    <div class="box ex"><span class="k">Mac-Laurin de grau \(\cn{n}\)</span><div class="bc small">
+      <p class="step"><b>Passo 1:</b> \(f'(x)=f''(x)=\cdots=f^{(\cn{n})}(x)=e^x\)</p>
+      <p class="step"><b>Passo 2:</b> \(f(0)=f'(0)=\cdots=f^{(\cn{n})}(0)=e^0=1\)</p>
+      <p class="step"><b>Passo 3:</b></p>
+      <p class="step center">\(\displaystyle P_{\cn{n}}(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^{\cn{n}}}{\cn{n}!}\)</p>
+      <p class="step">Por exemplo, \(P_{\cn{3}}(x)=1+x+\dfrac{x^2}{2}+\dfrac{x^3}{6}\).</p>
+    </div></div>
+    <div class="box nota step"><span class="k">E com \(e^{2x}\)?</span><div class="bc small">
+      Cada derivada multiplica por \(2\): \(f^{(k)}(x)=2^k e^{2x}\), logo \(f^{(k)}(0)=2^k\) e
+      <p class="center">\(\displaystyle P_{\cn{3}}(x)=1+2x+\frac{4}{2!}x^2+\frac{8}{3!}x^3=1+2x+2x^2+\frac43x^3\)</p>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-seno-e-cosseno" data-title="Exemplo: seno e cosseno" data-sec="Polinómio de Mac-Laurin">
+<div class="wrap">
+  <h2>Exemplo: seno e cosseno</h2>
+  <div class="cols">
+    <div class="box ex"><span class="k">Derivadas de \(\sin x\) em \(0\)</span><div class="bc small">
+      <table class="tab">
+        <tr><th>\(k\)</th><th>\(f^{(k)}(x)\)</th><th>\(f^{(k)}(0)\)</th></tr>
+        <tr><td>0</td><td>\(\sin x\)</td><td><span class="revelar">\(0\)</span></td></tr>
+        <tr><td>1</td><td>\(\cos x\)</td><td><span class="revelar">\(1\)</span></td></tr>
+        <tr><td>2</td><td>\(-\sin x\)</td><td><span class="revelar">\(0\)</span></td></tr>
+        <tr><td>3</td><td>\(-\cos x\)</td><td><span class="revelar">\(-1\)</span></td></tr>
+        <tr><td>4</td><td>\(\sin x\)</td><td><span class="revelar">\(0\)</span></td></tr>
+      </table>
+      <p class="small">A sequência repete-se de 4 em 4.</p>
+    </div></div>
+    <div>
+      <div class="box def step"><span class="k">Polinómios de Mac-Laurin</span><div class="bc">
+        \(\displaystyle\sin x:\quad x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots\)<br><br>
+        \(\displaystyle\cos x:\quad 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\)
+      </div></div>
+      <div class="box nota step"><span class="k">Observação</span><div class="bc small">O seno é ímpar e só tem potências ímpares; o cosseno é par e só tem potências pares.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-exame-2023-24" data-title="Exemplo (exame 2023/24): f(x)=sin(3x)" data-sec="Polinómio de Mac-Laurin">
+<div class="wrap">
+  <h2>Exemplo (exame 2023/24): \(f(x)=\sin(3x)\)</h2>
+  <div class="box exr"><span class="k">Enunciado</span><div class="bc small">Calcule o polinómio de Mac-Laurin de grau \(\cn{3}\) de \(f\).</div></div>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div class="box ex step"><span class="k">Passo 1</span><div class="bc small">\(f'(x)=3\cos(3x)\)<br>\(f''(x)=-9\sin(3x)\)<br>\(f'''(x)=-27\cos(3x)\)</div></div>
+    <div class="box ex step"><span class="k">Passo 2</span><div class="bc small">\(f(0)=0,\ f'(0)=3\)<br>\(f''(0)=0,\ f'''(0)=-27\)</div></div>
+    <div class="box ex step"><span class="k">Passo 3</span><div class="bc small">\(\displaystyle P_{\cn{3}}(x)=0+3x+\frac{0}{2!}x^2+\frac{-27}{3!}x^3\)<p class="center">\(=3x-\dfrac92x^3\)</p></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exercicio-mac-laurin" data-title="Exercício aleatório: polinómio de Mac-Laurin" data-sec="Polinómio de Mac-Laurin">
+<div class="wrap">
+  <h2>Exercício aleatório: polinómio de Mac-Laurin</h2>
+  <div class="taylor-guiado" data-tipo="maclaurin"></div>
+</div>
+</section>
+
+<section class="slide secslide" data-id="sec-taylor" data-title="Polinómio de Taylor em torno de a" data-sec="Polinómio de Taylor">
+<div class="wrap">
+  <p class="kicker">Parte 2</p>
+  <h1>Polinómio de Taylor</h1>
+  <p class="lead">A mesma ideia, mas perto de um ponto \(\ca{a}\) qualquer</p>
+</div>
+</section>
+
+<section class="slide" data-id="de-mac-laurin-para-taylor" data-title="De Mac-Laurin para Taylor: mudar o centro" data-sec="Polinómio de Taylor">
+<div class="wrap">
+  <h2>De Mac-Laurin para Taylor: mudar o centro</h2>
+  <div class="cols c64">
+    <div class="small">
+      <p>E se quisermos aproximar \(f\) perto de outro ponto, por exemplo \(\ln x\) perto de \(1\) (em \(0\) nem está definida)?</p>
+      <div class="box ideia step"><span class="k">A estrutura é a mesma: só fazemos um "shift"</span><div class="bc">
+        <table class="tab" style="margin:.2em 0">
+          <tr><th></th><th>Mac-Laurin (centro \(0\))</th><th>Taylor (centro \(\ca{a}\))</th></tr>
+          <tr><td>potências</td><td>\(x^k\)</td><td>\((x-\ca{a})^k\)</td></tr>
+          <tr><td>derivadas em</td><td>\(0\)</td><td>\(\ca{a}\)</td></tr>
+          <tr><td>coeficiente</td><td>\(\dfrac{f^{(k)}(0)}{k!}\)</td><td>\(\dfrac{f^{(k)}(\ca{a})}{k!}\)</td></tr>
+        </table>
+      </div></div>
+      <p class="step">Porquê? \((x-\ca{a})^k\) comporta-se em \(x=\ca{a}\) como \(x^k\) em \(x=0\): anula-se, e às suas primeiras \(k-1\) derivadas, e a derivada de ordem \(k\) é \(k!\). As contas dos coeficientes são as mesmas, com \(\ca{a}\) no lugar de \(0\).</p>
+    </div>
+    <div>
+      <div class="grafico" data-config='{"modo":"taylor","funcao":"sin x","n":2,"a":1,"semComparar":true,"altura":340,"eixoX":"pi"}'></div>
+      <p class="small muted">Move o ponto \(\ca{a}\): o polinómio "acompanha" \(f\) perto do novo centro.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="polinomio-de-taylor" data-title="Polinómio de Taylor: definição" data-sec="Polinómio de Taylor">
 <div class="wrap">
   <h2>Polinómio de Taylor</h2>
   <div class="box def"><span class="k">Definição</span><div class="bc">
@@ -133,35 +278,14 @@ window.MathJax={
     <p class="center small">ou seja, \(\displaystyle P_{\cn{n}}(x)=\sum_{k=0}^{\cn{n}}\frac{f^{(k)}(\ca{a})}{k!}(x-\ca{a})^k\)</p>
   </div></div>
   <div class="cols">
-    <div class="box nota step"><span class="k">Propriedade</span><div class="bc small">\(P_{\cn{n}}\) e \(f\) têm o mesmo valor e as mesmas derivadas até à ordem \(\cn{n}\) no ponto \(\ca{a}\). Perto de \(\ca{a}\), \(\ f(x)\approx P_{\cn{n}}(x)\).</div></div>
-    <div class="box def step"><span class="k">Polinómio de Mac-Laurin</span><div class="bc small">
-      Quando \(\ca{a}=\ca{0}\):
-      \(\displaystyle P_{\cn{n}}(x)=f(\ca{0})+f'(\ca{0})\,x+\frac{f''(\ca{0})}{2!}x^2+\cdots+\frac{f^{(\cn{n})}(\ca{0})}{\cn{n}!}x^{\cn{n}}\)
-    </div></div>
+    <div class="box nota step"><span class="k">Propriedade</span><div class="bc small">\(P_{\cn{n}}\) e \(f\) têm o mesmo valor e as mesmas derivadas até à ordem \(\cn{n}\) no ponto \(\ca{a}\).</div></div>
+    <div class="box nota step"><span class="k">Caso particular</span><div class="bc small">Com \(\ca{a}=\ca{0}\) obtém-se o polinómio de Mac-Laurin da Parte 1.</div></div>
   </div>
   <p class="small muted" style="margin-top:.3em">Para calcular \(P_{\cn{n}}\) precisamos de três coisas: a função \(f\), o <span class="ta">ponto \(\ca{a}\)</span> e o <span class="tn">grau \(\cn{n}\)</span>.</p>
 </div>
 </section>
 
-<section class="slide" data-id="explorador-polinomios-de-taylor" data-title="Explorador: polinómios de Taylor" data-sec="Definição">
-<div class="wrap">
-  <h2>Explorador: polinómios de Taylor</h2>
-  <div class="cols c64">
-    <div class="grafico" data-config='{"modo":"taylor","funcao":"sin x","n":1,"altura":400,"eixoX":"pi"}'></div>
-    <div class="small">
-      <p>Escolhe uma função, o ponto \(a\) e o grau \(n\) (ou carrega em <b>▶ Aumentar o grau</b>).</p>
-      <ul class="small" style="line-height:1.45">
-        <li>Quanto maior o grau, melhor a aproximação e maior o intervalo onde ela é boa.</li>
-        <li>Longe de \(a\) o erro pode ser enorme.</li>
-        <li>Clica no gráfico para comparar \(f(x)\) com \(P_n(x)\) e ver o erro.</li>
-        <li>Para \(\ln x\), \(\sqrt x\) e \(\frac{1}{1-x}\) os polinómios só aproximam bem num intervalo limitado, por mais que se aumente o grau.</li>
-      </ul>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="metodo" data-title="Método: calcular o polinómio de Taylor" data-sec="Método">
+<section class="slide" data-id="metodo" data-title="Método: calcular o polinómio de Taylor" data-sec="Polinómio de Taylor">
 <div class="wrap">
   <h2>Método: polinómio de Taylor de grau \(\cn{n}\) centrado em \(x=\ca{a}\)</h2>
   <div class="box nota"><span class="k">Dados</span><div class="bc small">A função \(f\), o ponto \(\ca{a}\) e o grau \(\cn{n}\).</div></div>
@@ -174,11 +298,11 @@ window.MathJax={
   <div class="box def step"><span class="k">Passo 3 — Substituir na fórmula do polinómio de Taylor</span><div class="bc">
     \(\displaystyle P_{\cn{n}}(x)=f(\ca{a})+f'(\ca{a})(x-\ca{a})+\frac{f''(\ca{a})}{2!}(x-\ca{a})^2+\cdots+\frac{f^{(\cn{n})}(\ca{a})}{\cn{n}!}(x-\ca{a})^{\cn{n}}\)
   </div></div>
-  <div class="box nota step"><span class="k">Cuidados</span><div class="bc small">Cada \(f^{(k)}(\ca{a})\) é dividido por \(k!\) (não por \(k\)); as potências são de \((x-\ca{a})\): por exemplo, se \(\ca{a}=\ca{-1}\), aparece \((x+1)\).</div></div>
+  <div class="box nota step"><span class="k">Cuidados</span><div class="bc small">Cada \(f^{(k)}(\ca{a})\) é dividido por \(k!\) (não por \(k\)); as potências são de \((x-\ca{a})\): por exemplo, se \(\ca{a}=\ca{-1}\), aparece \((x+1)\). Não se desenvolvem as potências \((x-\ca{a})^k\).</div></div>
 </div>
 </section>
 
-<section class="slide" data-id="exemplo-metodo" data-title="Exemplo: aplicar o método" data-sec="Método">
+<section class="slide" data-id="exemplo-metodo" data-title="Exemplo: f(x)=√x em torno de a=4" data-sec="Polinómio de Taylor">
 <div class="wrap">
   <h2>Exemplo: \(f(x)=\sqrt x\), grau \(\cn{n}=\cn{2}\), centrado em \(\ca{a}=\ca{4}\)</h2>
   <div class="cols" style="grid-template-columns:1fr 1fr 1.25fr">
@@ -198,115 +322,33 @@ window.MathJax={
       <p class="step">\(\displaystyle =2+\frac{x-\ca{4}}{4}-\frac{(x-\ca{4})^2}{64}\)</p>
     </div></div>
   </div>
-  <div class="box exr step"><span class="k">Aplicação</span><div class="bc small">
-    \(\sqrt{4{,}1}=f(4{,}1)\approx P_{\cn{2}}(4{,}1)=2+\dfrac{0{,}1}{4}-\dfrac{0{,}01}{64}=\) <span class="revelar">\(2{,}0248437\ldots\)</span> &nbsp; <span class="muted">(valor exato: \(2{,}0248457\ldots\))</span>
-  </div></div>
 </div>
 </section>
 
-<section class="slide" data-id="exercicio-guiado-polinomio-de-taylor" data-title="Exercício guiado: polinómio de Taylor" data-sec="Método">
+<section class="slide" data-id="exemplo-exame-2022-23" data-title="Exemplo (exame 2022/23): f(x)=ln x em torno de a=1" data-sec="Polinómio de Taylor">
 <div class="wrap">
-  <h2>Exercício guiado: polinómio de Taylor</h2>
-  <div class="taylor-guiado"></div>
-</div>
-</section>
-
-<section class="slide" data-id="exemplo-1-funcao-exponencial" data-title="Exemplo 1: função exponencial" data-sec="Exemplos">
-<div class="wrap">
-  <h2>Exemplo 1: função exponencial</h2>
+  <h2>Exemplo (exame 2022/23): \(f(x)=\ln x\) em torno de \(\ca{a}=\ca{1}\)</h2>
+  <div class="box exr"><span class="k">Enunciado</span><div class="bc small">Determine o polinómio de Taylor de grau \(\cn{3}\) de \(f(x)=\ln x\) em torno de \(\ca{a}=\ca{1}\).</div></div>
   <div class="cols">
-    <div class="box ex"><span class="k">Mac-Laurin de \(e^x\)</span><div class="bc small">
-      <p class="step">\(f(x)=e^x\Rightarrow f'(x)=f''(x)=\cdots=f^{(n)}(x)=e^x\)</p>
-      <p class="step">Em \(a=0\): \(\ f(0)=f'(0)=\cdots=f^{(n)}(0)=e^0=1\)</p>
-      <p class="step center">\(\displaystyle P_n(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}\)</p>
-    </div></div>
-    <div>
-      <div class="box exr step"><span class="k">Aplicação (ficha)</span><div class="bc small">
-        Aproxime \(e^{0{,}2}\) com o polinómio de grau 4.
-        <p class="center"><span class="revelar">\(e^{0{,}2}\approx1+0{,}2+\frac{0{,}04}{2}+\frac{0{,}008}{6}+\frac{0{,}0016}{24}=1{,}2214\)</span></p>
-      </div></div>
-      <div class="box exr step"><span class="k">E o número \(e\)?</span><div class="bc small">
-        \(e=f(1)\approx P_8(1)=1+1+\frac1{2!}+\frac1{3!}+\cdots+\frac1{8!}=\) <span class="revelar">\(2{,}71828\ldots\)</span>
-      </div></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="exemplo-2-seno-e-cosseno" data-title="Exemplo 2: seno e cosseno" data-sec="Exemplos">
-<div class="wrap">
-  <h2>Exemplo 2: seno e cosseno</h2>
-  <div class="cols">
-    <div class="box ex"><span class="k">Derivadas de \(\sin x\) em \(a=0\)</span><div class="bc small">
+    <div class="box ex step"><span class="k">Passos 1 e 2: derivadas e valores em \(\ca{a}=\ca{1}\)</span><div class="bc small">
       <table class="tab">
-        <tr><th>\(k\)</th><th>\(f^{(k)}(x)\)</th><th>\(f^{(k)}(0)\)</th></tr>
-        <tr><td>0</td><td>\(\sin x\)</td><td><span class="revelar">\(0\)</span></td></tr>
-        <tr><td>1</td><td>\(\cos x\)</td><td><span class="revelar">\(1\)</span></td></tr>
-        <tr><td>2</td><td>\(-\sin x\)</td><td><span class="revelar">\(0\)</span></td></tr>
-        <tr><td>3</td><td>\(-\cos x\)</td><td><span class="revelar">\(-1\)</span></td></tr>
-        <tr><td>4</td><td>\(\sin x\)</td><td><span class="revelar">\(0\)</span></td></tr>
-      </table>
-      <p class="small">A sequência repete-se de 4 em 4.</p>
-    </div></div>
-    <div>
-      <div class="box def step"><span class="k">Polinómios de Mac-Laurin</span><div class="bc">
-        \(\displaystyle\sin x\approx x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots\)<br><br>
-        \(\displaystyle\cos x\approx 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\)
-      </div></div>
-      <div class="box nota step"><span class="k">Observação</span><div class="bc small">O seno é ímpar e só tem potências ímpares; o cosseno é par e só tem potências pares.</div></div>
-      <div class="box exr step"><span class="k">Aplicação</span><div class="bc small">\(\sin(0{,}1)\approx0{,}1-\dfrac{0{,}1^3}{6}=\) <span class="revelar">\(0{,}099833\ldots\)</span><br><span class="muted">Com mais um termo, \(+\frac{0{,}1^5}{5!}\), já se obtêm nove casas decimais corretas.</span></div></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="exemplo-3-exame-2022-23-em-torno-de" data-title="Exemplo 3 (exame 2022/23): f(x)=ln x em torno de a=1" data-sec="Exemplos">
-<div class="wrap">
-  <h2>Exemplo 3 (exame 2022/23): \(f(x)=\ln x\) em torno de \(a=1\)</h2>
-  <div class="cols">
-    <div class="box ex"><span class="k">(a) Passos 1 e 2: derivadas e valores em \(\ca{a}=\ca{1}\)</span><div class="bc small">
-      <table class="tab">
-        <tr><th></th><th>\(f^{(k)}(x)\)</th><th>\(f^{(k)}(1)\)</th></tr>
+        <tr><th></th><th>\(f^{(k)}(x)\)</th><th>\(f^{(k)}(\ca{1})\)</th></tr>
         <tr><td>\(f\)</td><td>\(\ln x\)</td><td class="step">\(0\)</td></tr>
         <tr><td>\(f'\)</td><td class="step">\(\frac1x\)</td><td class="step">\(1\)</td></tr>
         <tr><td>\(f''\)</td><td class="step">\(-\frac{1}{x^2}\)</td><td class="step">\(-1\)</td></tr>
         <tr><td>\(f'''\)</td><td class="step">\(\frac{2}{x^3}\)</td><td class="step">\(2\)</td></tr>
       </table>
     </div></div>
-    <div>
-      <div class="box ex step"><span class="k">(b) Passo 3: polinómio de grau \(\cn{3}\)</span><div class="bc small">
-        \(\displaystyle P_{\cn{3}}(x)=0+1\,(x-\ca{1})+\frac{-1}{2!}(x-\ca{1})^2+\frac{2}{3!}(x-\ca{1})^3\)
-        <p class="center">\(\displaystyle =(x-\ca{1})-\frac{(x-\ca{1})^2}{2}+\frac{(x-\ca{1})^3}{3}\)</p>
-      </div></div>
-      <div class="box ex step"><span class="k">(c) Aproximação de \(f(1{,}1)=\ln(1{,}1)\)</span><div class="bc small">
-        \(\displaystyle \ln(1{,}1)\approx P_3(1{,}1)=0{,}1-\frac{0{,}01}{2}+\frac{0{,}001}{3}=0{,}09533\ldots\)
-        <p class="small muted">Valor exato: \(0{,}09531\ldots\)</p>
-      </div></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="exemplo-4-exame-2023-24" data-title="Exemplo 4 (exame 2023/24): f(x)=sin(3x)" data-sec="Exemplos">
-<div class="wrap">
-  <h2>Exemplo 4 (exame 2023/24): \(f(x)=\sin(3x)\)</h2>
-  <div class="box exr"><span class="k">Enunciado</span><div class="bc small">(a) Calcule o polinómio de Mac-Laurin (\(\ca{a}=\ca{0}\)) de grau \(\cn{n}=\cn{3}\) de \(f\). &nbsp; (b) Utilize-o para aproximar \(\sin(0{,}3)\).</div></div>
-  <div class="cols">
-    <div class="box ex step"><span class="k">(a)</span><div class="bc small">
-      <p><b>Passo 1:</b> \(f'(x)=3\cos(3x)\), \(\ f''(x)=-9\sin(3x)\), \(\ f'''(x)=-27\cos(3x)\)</p>
-      <p class="step"><b>Passo 2:</b> \(f(\ca{0})=0,\ f'(\ca{0})=3,\ f''(\ca{0})=0,\ f'''(\ca{0})=-27\)</p>
-      <p class="step"><b>Passo 3:</b> \(\displaystyle P_{\cn{3}}(x)=0+3x+\frac{0}{2!}x^2+\frac{-27}{3!}x^3=3x-\frac92x^3\)</p>
-    </div></div>
-    <div class="box ex step"><span class="k">(b)</span><div class="bc small">
-      <p>\(\sin(0{,}3)=f(0{,}1)\), logo</p>
-      <p class="center">\(\sin(0{,}3)\approx P_3(0{,}1)=0{,}3-\frac92\cdot0{,}001=0{,}2955\)</p>
-      <p class="small muted">Valor exato: \(0{,}29552\ldots\)</p>
+    <div class="box ex step"><span class="k">Passo 3: polinómio de grau \(\cn{3}\)</span><div class="bc small">
+      \(\displaystyle P_{\cn{3}}(x)=0+1\,(x-\ca{1})+\frac{-1}{2!}(x-\ca{1})^2+\frac{2}{3!}(x-\ca{1})^3\)
+      <p class="center step">\(\displaystyle =(x-\ca{1})-\frac{(x-\ca{1})^2}{2}+\frac{(x-\ca{1})^3}{3}\)</p>
+      <p class="small muted step">Compara com o Mac-Laurin de \(\ln(1+x)\): é o mesmo polinómio com \(x\) trocado por \(x-1\), porque \(\ln x=\ln(1+(x-1))\).</p>
     </div></div>
   </div>
 </div>
 </section>
 
-<section class="slide" data-id="o-caso-dos-polinomios-e-a-relacao-com-a-derivada" data-title="O caso dos polinómios e a relação com a derivada" data-sec="Propriedades">
+<section class="slide" data-id="o-caso-dos-polinomios-e-a-relacao-com-a-derivada" data-title="O caso dos polinómios e a relação com a derivada" data-sec="Polinómio de Taylor">
 <div class="wrap">
   <h2>O caso dos polinómios e a relação com a derivada</h2>
   <div class="cols">
@@ -332,7 +374,106 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="aplicacao-aproximar" data-title="Aplicação: aproximar π" data-sec="Aplicações">
+<section class="slide" data-id="exercicio-taylor" data-title="Exercício aleatório: polinómio de Taylor" data-sec="Polinómio de Taylor">
+<div class="wrap">
+  <h2>Exercício aleatório: polinómio de Taylor</h2>
+  <div class="taylor-guiado" data-tipo="taylor"></div>
+</div>
+</section>
+
+<section class="slide secslide" data-id="sec-aproximacoes" data-title="Aproximações" data-sec="Aproximações">
+<div class="wrap">
+  <p class="kicker">Parte 3</p>
+  <h1>Aproximações</h1>
+  <p class="lead">Usar o polinómio de Taylor para calcular valores aproximados de funções</p>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-calcular-valores-de-funcoes" data-title="Calcular valores aproximados" data-sec="Aproximações">
+<div class="wrap">
+  <h2>Calcular valores aproximados</h2>
+  <div class="cols">
+    <div class="box def"><span class="k">Estratégia</span><div class="bc small">
+      <ol>
+        <li>Escrever o número pedido como \(f(x_0)\) para uma função \(f\) adequada</li>
+        <li>Escolher um ponto \(\ca{a}\) <strong>perto de \(x_0\)</strong> onde \(f\) e as suas derivadas sejam fáceis de calcular</li>
+        <li>Calcular \(P_{\cn{n}}\) em torno de \(\ca{a}\) e usar \(f(x_0)\approx P_{\cn{n}}(x_0)\)</li>
+      </ol>
+    </div></div>
+    <div class="box ex step"><span class="k">Exemplos</span><div class="bc small">
+      <ul style="line-height:1.7">
+        <li>\(e^{0{,}2}=f(0{,}2)\) com \(f(x)=e^x\) e \(\ca{a}=\ca{0}\)</li>
+        <li>\(\sqrt{4{,}1}=f(4{,}1)\) com \(f(x)=\sqrt x\) e \(\ca{a}=\ca{4}\)</li>
+        <li>\(\ln(1{,}1)=f(1{,}1)\) com \(f(x)=\ln x\) e \(\ca{a}=\ca{1}\)</li>
+        <li>\(e^{0{,}3}=f(0{,}1)\) com \(f(x)=e^{3x}\) e \(\ca{a}=\ca{0}\)</li>
+        <li>\(\sin(2\pi+0{,}1)=\sin(0{,}1)\): primeiro usar a periodicidade para ficar perto de \(0\)</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aproximacoes-mac-laurin" data-title="Aproximações com o polinómio de Mac-Laurin" data-sec="Aproximações">
+<div class="wrap">
+  <h2>Aproximações com o polinómio de Mac-Laurin</h2>
+  <div class="cols">
+    <div>
+      <div class="box exr"><span class="k">\(e^{0{,}2}\) com o polinómio de grau 4 (ficha)</span><div class="bc small">
+        \(P_4(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}\), logo
+        <p class="center"><span class="revelar">\(e^{0{,}2}\approx1+0{,}2+\frac{0{,}04}{2}+\frac{0{,}008}{6}+\frac{0{,}0016}{24}=1{,}2214\)</span></p>
+      </div></div>
+      <div class="box exr step"><span class="k">E o número \(e\)?</span><div class="bc small">
+        \(e=f(1)\approx P_8(1)=1+1+\frac1{2!}+\frac1{3!}+\cdots+\frac1{8!}=\) <span class="revelar">\(2{,}71828\ldots\)</span>
+      </div></div>
+    </div>
+    <div>
+      <div class="box exr step"><span class="k">\(\sin(0{,}1)\)</span><div class="bc small">\(\sin(0{,}1)\approx0{,}1-\dfrac{0{,}1^3}{6}=\) <span class="revelar">\(0{,}099833\ldots\)</span><br><span class="muted">Com mais um termo, \(+\frac{0{,}1^5}{5!}\), já se obtêm nove casas decimais corretas.</span></div></div>
+      <div class="box exr step"><span class="k">Exame 2023/24: \(\sin(0{,}3)\) com \(f(x)=\sin(3x)\)</span><div class="bc small">
+        Já vimos que \(P_3(x)=3x-\frac92x^3\). Como \(\sin(0{,}3)=f(0{,}1)\):
+        <p class="center"><span class="revelar">\(\sin(0{,}3)\approx P_3(0{,}1)=0{,}3-\frac92\cdot0{,}001=0{,}2955\)</span></p>
+      </div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aproximacoes-taylor" data-title="Aproximações com o polinómio de Taylor" data-sec="Aproximações">
+<div class="wrap">
+  <h2>Aproximações com o polinómio de Taylor</h2>
+  <div class="cols">
+    <div class="box exr"><span class="k">\(\sqrt{4{,}1}\) com \(f(x)=\sqrt x\), \(\ca{a}=\ca{4}\)</span><div class="bc small">
+      Já vimos que \(P_2(x)=2+\frac{x-4}{4}-\frac{(x-4)^2}{64}\). Com \(x_0=4{,}1\), \(x_0-4=0{,}1\):
+      <p class="center"><span class="revelar">\(\sqrt{4{,}1}\approx P_2(4{,}1)=2+\dfrac{0{,}1}{4}-\dfrac{0{,}01}{64}=2{,}0248437\ldots\)</span></p>
+      <p class="small muted">Valor exato: \(2{,}0248457\ldots\)</p>
+    </div></div>
+    <div class="box exr step"><span class="k">Exame 2022/23: \(\ln(1{,}1)\) com \(f(x)=\ln x\), \(\ca{a}=\ca{1}\)</span><div class="bc small">
+      Já vimos que \(P_3(x)=(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}\). Com \(x_0=1{,}1\):
+      <p class="center"><span class="revelar">\(\ln(1{,}1)\approx P_3(1{,}1)=0{,}1-\dfrac{0{,}01}{2}+\dfrac{0{,}001}{3}=0{,}09533\ldots\)</span></p>
+      <p class="small muted">Valor exato: \(0{,}09531\ldots\)</p>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="qualidade-da-aproximacao" data-title="Qualidade da aproximação" data-sec="Aproximações">
+<div class="wrap">
+  <h2>Qualidade da aproximação</h2>
+  <div class="cols c64">
+    <div class="grafico" data-config='{"modo":"taylor","funcao":"sin x","n":1,"altura":400,"eixoX":"pi"}'></div>
+    <div class="small">
+      <p>Escolhe uma função, o ponto \(a\) e o grau \(n\) (ou carrega em <b>▶ Aumentar o grau</b>). Clica no gráfico para comparar \(f(x)\) com \(P_n(x)\) e ver o erro.</p>
+      <ul class="small" style="line-height:1.45">
+        <li class="step"><strong>Perto de \(a\)</strong>, quanto maior o grau, melhor a aproximação.</li>
+        <li class="step"><strong>Longe de \(a\)</strong>, aumentar o grau não garante uma aproximação melhor: para \(\ln x\), \(\sqrt x\) e \(\frac{1}{1-x}\), os polinómios só se aproximam de \(f\) num intervalo limitado à volta de \(a\) e, fora dele, o erro aumenta com o grau.</li>
+        <li class="step">Para \(e^x\), \(\sin x\) e \(\cos x\), aumentar o grau alarga o intervalo onde a aproximação é boa, mas quanto mais longe de \(a\), maior o grau necessário.</li>
+        <li class="step">Por isso escolhemos sempre \(a\) <strong>perto</strong> do ponto onde queremos calcular \(f\).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-aproximar" data-title="Aplicação: aproximar π" data-sec="Aproximações">
 <div class="wrap">
   <h2>Aplicação: aproximar \(\pi\)</h2>
   <div class="cols c64">
@@ -348,26 +489,18 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="aplicacao-calcular-valores-de-funcoes" data-title="Aplicação: calcular valores de funções" data-sec="Aplicações">
+<section class="slide" data-id="exercicio-aproximacao" data-title="Exercício aleatório: polinómio e aproximação" data-sec="Aproximações">
 <div class="wrap">
-  <h2>Aplicação: calcular valores de funções</h2>
-  <div class="cols">
-    <div class="box def"><span class="k">Estratégia</span><div class="bc small">
-      <ol>
-        <li>Escrever o número pedido como \(f(x_0)\) para uma função \(f\) adequada</li>
-        <li>Escolher um ponto \(a\) <strong>perto de \(x_0\)</strong> onde \(f\) e as suas derivadas sejam fáceis de calcular</li>
-        <li>Calcular \(P_n(x_0)\)</li>
-      </ol>
-    </div></div>
-    <div class="box ex step"><span class="k">Exemplos</span><div class="bc small">
-      <ul style="line-height:1.7">
-        <li>\(\sqrt{4{,}1}=f(4{,}1)\) com \(f(x)=\sqrt x\) e \(a=4\)</li>
-        <li>\(\ln(1{,}1)=f(1{,}1)\) com \(f(x)=\ln x\) e \(a=1\)</li>
-        <li>\(e^{0{,}3}=f(0{,}1)\) com \(f(x)=e^{3x}\) e \(a=0\)</li>
-        <li>\(\sin(2\pi+0{,}1)=\sin(0{,}1)\): primeiro usar a periodicidade para ficar perto de \(0\)</li>
-      </ul>
-    </div></div>
-  </div>
+  <h2>Exercício aleatório: polinómio de Taylor e aproximação</h2>
+  <div class="taylor-guiado" data-tipo="todos" data-aprox="1"></div>
+</div>
+</section>
+
+<section class="slide secslide" data-id="sec-exercicios" data-title="Exercícios" data-sec="Exercícios">
+<div class="wrap">
+  <p class="kicker">Parte 4</p>
+  <h1>Exercícios</h1>
+  <p class="lead">Perguntas rápidas, ficha, flashcards, resumo e exames anteriores</p>
 </div>
 </section>
 
@@ -424,7 +557,7 @@ window.MathJax={
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Mac-Laurin de grau 3 de \(\sin x\)</div></div><div class="fc-b"><div>\(x-\frac{x^3}{6}\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Mac-Laurin de grau 4 de \(\cos x\)</div></div><div class="fc-b"><div>\(1-\frac{x^2}{2}+\frac{x^4}{24}\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto vale \(5!\)?</div></div><div class="fc-b"><div>\(120\)</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que a aproximação \(f(x)\approx P_n(x)\) é melhor?</div></div><div class="fc-b"><div>Para \(x\) perto de \(a\) e graus \(n\) maiores</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que a aproximação \(f(x)\approx P_n(x)\) é boa?</div></div><div class="fc-b"><div>Para \(x\) perto de \(a\); perto de \(a\), aumentar o grau \(n\) melhora a aproximação</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como aproximar \(\ln(1{,}1)\)?</div></div><div class="fc-b"><div>\(f(x)=\ln x\), \(a=1\), calcular \(P_n(1{,}1)\)</div></div></div></div>
   </div>
 </div>
@@ -506,7 +639,7 @@ window.SLIDE_WIDGETS = Object.assign(window.SLIDE_WIDGETS || {}, { capa: { init(
   const mac = n => x => { let s = 0; for (let k = 1; k <= n; k += 2) s += ((k - 1) / 2 % 2 ? -1 : 1) * x ** k / fact(k); return s; };
   const graus = [1, 3, 5, 7, 9, 11, 13];
   let i = 0;
-  const mostra = () => { const n = graus[i]; P.setAttribute('d', pts(mac(n))); if (cap) cap.textContent = `Mac-Laurin de grau ${n} de sin x: quanto maior o grau, maior o intervalo onde a aproximação é boa.`; };
+  const mostra = () => { const n = graus[i]; P.setAttribute('d', pts(mac(n))); if (cap) cap.textContent = `Mac-Laurin de grau ${n} de sin x: perto de 0, quanto maior o grau, melhor a aproximação (no caso do seno, o intervalo onde ela é boa também aumenta).`; };
   mostra();
   if (RM) return;
   let tm = 0;
@@ -516,6 +649,7 @@ window.SLIDE_WIDGETS = Object.assign(window.SLIDE_WIDGETS || {}, { capa: { init(
 </script>
 <script src="../../assets/js/slides.js"></script>
 <script src="../../assets/js/grafico.js"></script>
+<script src="../../assets/js/resolucao.js"></script>
 <script src="../../assets/js/taylor-banco.js"></script>
 <script src="../../assets/js/taylor-ex.js"></script>
 </body>

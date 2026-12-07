@@ -83,7 +83,26 @@ for it in I:
     assert sp.simplify(valor - (sp.exp(sp.sympify(lim(q, a, lado))) if it['expo'] else lim(q, a, lado))) == 0
     vt = L(valor)
     fops = [vt] + [v for v in VALS if v != vt and not (vt == 'e^{-1}' and v == '\\frac1e') and not (vt == '\\frac{1}{e}' and v in ('e^{-1}', '\\frac1e'))]
-    banco.append(dict(lim=f'{s_}{it["tex"]}', tipo=it['tipo'], tipos=[t for t in TIPOS if t != it['tipo'].replace('\\infty\\times0', '0\\times\\infty')],
+    # partes da expressão original e os seus limites (para identificar o tipo de indeterminação)
+    o = it['orig']
+    if it['expo']: b_, e_ = o.as_base_exp(); partes = [('base', b_), ('expoente', e_)]
+    elif it['tipo'] == '\\infty-\\infty': partes = [('parcela', t) for t in sp.Add.make_args(o)]
+    else:
+        c_, r_ = o.as_coeff_Mul(); fs = list(sp.Mul.make_args(r_))
+        if len(fs) > 2: fs = [fs[0], sp.Mul(*fs[1:])]
+        if c_ != 1: fs[0] = c_ * fs[0]
+        partes = [('fator', f_) for f_ in fs]
+    def limtex(e):
+        if a in (oo, -oo) or lado:
+            v = lim(e, a, lado); return '+\\infty' if v == oo else L(v)
+        vl, vr = sp.limit(e, x, a, '-'), sp.limit(e, x, a, '+')
+        if vl == vr: return '+\\infty' if vr == oo else L(vr)
+        if {vl, vr} == {oo, -oo}: return '\\infty'
+        raise ValueError((e, vl, vr))
+    partes = [(nm, -e if e.could_extract_minus_sign() else e) for nm, e in partes]
+    pt = [dict(nome=nm, tex=L(e), lim=limtex(e)) for nm, e in partes]
+    glnf = L(sp.Mul(partes[1][1], sp.log(partes[0][1]), evaluate=False)) if it['expo'] else ''
+    banco.append(dict(partes=pt, glnf=glnf, lim=f'{s_}{it["tex"]}', tipo=it['tipo'], tipos=[t for t in TIPOS if t != it['tipo'].replace('\\infty\\times0', '0\\times\\infty')],
         trans=certoT, transErr=erradosT[:3], expo=it['expo'], novo=novo, passos=passos, sub=s_,
         L=Lexp, valor=vt, valorOps=fops[:4]))
     print(it['tex'], '→', vt, '| passos', len(passos))

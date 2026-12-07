@@ -1,6 +1,19 @@
 /* Banco gerado com sympy (outras indeterminações). Não editar à mão: python3 tools/indet-banco.py */
 window.INDET_BANCO = [
 {
+"partes": [
+{
+"nome": "fator",
+"tex": "x",
+"lim": "0"
+},
+{
+"nome": "fator",
+"tex": "\\ln{\\left(x \\right)}",
+"lim": "-\\infty"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to 0^+}x\\ln x",
 "tipo": "0\\times\\infty",
 "tipos": [
@@ -47,6 +60,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "fator",
+"tex": "x^{2}",
+"lim": "0"
+},
+{
+"nome": "fator",
+"tex": "\\ln{\\left(x \\right)}",
+"lim": "-\\infty"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to 0^+}x^2\\ln x",
 "tipo": "0\\times\\infty",
 "tipos": [
@@ -94,6 +120,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "fator",
+"tex": "x",
+"lim": "+\\infty"
+},
+{
+"nome": "fator",
+"tex": "e^{- x}",
+"lim": "0"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to +\\infty}x\\,e^{-x}",
 "tipo": "0\\times\\infty",
 "tipos": [
@@ -140,6 +179,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "fator",
+"tex": "x",
+"lim": "-\\infty"
+},
+{
+"nome": "fator",
+"tex": "e^{x}",
+"lim": "0"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to -\\infty}x\\,e^{x}",
 "tipo": "0\\times\\infty",
 "tipos": [
@@ -186,6 +238,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "fator",
+"tex": "x",
+"lim": "+\\infty"
+},
+{
+"nome": "fator",
+"tex": "\\sin{\\left(\\frac{1}{x} \\right)}",
+"lim": "0"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to +\\infty}x\\sin\\left(\\frac1x\\right)",
 "tipo": "\\infty\\times0",
 "tipos": [
@@ -233,6 +298,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "fator",
+"tex": "x",
+"lim": "+\\infty"
+},
+{
+"nome": "fator",
+"tex": "\\arctan{\\left(x \\right)} - \\frac{\\pi}{2}",
+"lim": "0"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to +\\infty}x\\left(\\arctan x-\\frac\\pi2\\right)",
 "tipo": "\\infty\\times0",
 "tipos": [
@@ -280,6 +358,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "parcela",
+"tex": "\\frac{1}{x}",
+"lim": "\\infty"
+},
+{
+"nome": "parcela",
+"tex": "\\frac{1}{e^{x} - 1}",
+"lim": "\\infty"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to 0}\\left(\\frac1x-\\frac{1}{e^x-1}\\right)",
 "tipo": "\\infty-\\infty",
 "tipos": [
@@ -345,6 +436,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "parcela",
+"tex": "\\frac{1}{\\sin{\\left(x \\right)}}",
+"lim": "\\infty"
+},
+{
+"nome": "parcela",
+"tex": "\\frac{1}{x}",
+"lim": "\\infty"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to 0}\\left(\\frac{1}{\\sin x}-\\frac1x\\right)",
 "tipo": "\\infty-\\infty",
 "tipos": [
@@ -410,6 +514,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "parcela",
+"tex": "\\frac{1}{\\ln{\\left(x \\right)}}",
+"lim": "\\infty"
+},
+{
+"nome": "parcela",
+"tex": "\\frac{1}{x - 1}",
+"lim": "\\infty"
+}
+],
+"glnf": "",
 "lim": "\\lim_{x\\to 1}\\left(\\frac{1}{\\ln x}-\\frac{1}{x-1}\\right)",
 "tipo": "\\infty-\\infty",
 "tipos": [
@@ -475,6 +592,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "base",
+"tex": "x + 1",
+"lim": "1"
+},
+{
+"nome": "expoente",
+"tex": "\\frac{1}{x}",
+"lim": "\\infty"
+}
+],
+"glnf": "\\frac{\\ln{\\left(x + 1 \\right)}}{x}",
 "lim": "\\lim_{x\\to 0}(1+x)^{\\frac1x}",
 "tipo": "1^\\infty",
 "tipos": [
@@ -522,6 +652,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "base",
+"tex": "1 + \\frac{2}{x}",
+"lim": "1"
+},
+{
+"nome": "expoente",
+"tex": "x",
+"lim": "+\\infty"
+}
+],
+"glnf": "x \\ln{\\left(1 + \\frac{2}{x} \\right)}",
 "lim": "\\lim_{x\\to +\\infty}\\left(1+\\frac2x\\right)^{x}",
 "tipo": "1^\\infty",
 "tipos": [
@@ -569,6 +712,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "base",
+"tex": "x",
+"lim": "1"
+},
+{
+"nome": "expoente",
+"tex": "\\frac{1}{1 - x}",
+"lim": "\\infty"
+}
+],
+"glnf": "\\frac{\\ln{\\left(x \\right)}}{1 - x}",
 "lim": "\\lim_{x\\to 1}x^{\\frac{1}{1-x}}",
 "tipo": "1^\\infty",
 "tipos": [
@@ -616,6 +772,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "base",
+"tex": "x",
+"lim": "0"
+},
+{
+"nome": "expoente",
+"tex": "x",
+"lim": "0"
+}
+],
+"glnf": "x \\ln{\\left(x \\right)}",
 "lim": "\\lim_{x\\to 0^+}x^{x}",
 "tipo": "0^0",
 "tipos": [
@@ -663,6 +832,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "base",
+"tex": "x",
+"lim": "+\\infty"
+},
+{
+"nome": "expoente",
+"tex": "\\frac{1}{x}",
+"lim": "0"
+}
+],
+"glnf": "\\frac{\\ln{\\left(x \\right)}}{x}",
 "lim": "\\lim_{x\\to +\\infty}x^{\\frac1x}",
 "tipo": "\\infty^0",
 "tipos": [
@@ -710,6 +892,19 @@ window.INDET_BANCO = [
 ]
 },
 {
+"partes": [
+{
+"nome": "base",
+"tex": "x + 1",
+"lim": "+\\infty"
+},
+{
+"nome": "expoente",
+"tex": "\\frac{1}{x}",
+"lim": "0"
+}
+],
+"glnf": "\\frac{\\ln{\\left(x + 1 \\right)}}{x}",
 "lim": "\\lim_{x\\to +\\infty}(1+x)^{\\frac1x}",
 "tipo": "\\infty^0",
 "tipos": [

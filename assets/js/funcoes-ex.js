@@ -214,45 +214,30 @@
     let k = i + 6, n = 1; while (k < t.length && n > 0) { if (t[k] === '{') n++; else if (t[k] === '}') n--; k++; }
     return t.slice(i, k);
   }
+  /* regra de Cauchy: resolução completa passo a passo (window.Resolucao) */
   function cauchyGuiado(el) {
-    el.classList.add('diag-ex');
-    el.innerHTML = `<div class="dx-esq"><div class="dx-tam"><button class="btn primario" data-nova>Novo limite ↻</button></div><div class="dx-mat"></div><div class="dx-resumo"></div></div>
-      <div class="dx-dir"><div class="dx-fases"></div><div class="dx-passo"></div></div>`;
-    const $ = (s) => el.querySelector(s), box = $('.dx-passo');
-    let L, k, ult = -1; const resumo = [];
-    const FASES = ['Indeterminação', 'Derivar', 'Calcular'];
-    const barra = (f) => { $('.dx-fases').innerHTML = FASES.map((t, i) => `<span class="dx-f ${i < f ? 'feito' : i === f ? 'atual' : ''}">${i + 1}. ${t}</span>`).join(''); };
-    const atualiza = () => { $('.dx-resumo').innerHTML = resumo.map(r => `<div>${r}</div>`).join(''); tex($('.dx-resumo')); };
-    const TABELA = '<p class="small">\\((x^n)\'=nx^{n-1}\\), \\((e^x)\'=e^x\\), \\((\\ln x)\'=\\frac1x\\), \\((\\sin x)\'=\\cos x\\), \\((\\cos x)\'=-\\sin x\\), \\((\\arcsin x)\'=\\frac{1}{\\sqrt{1-x^2}}\\), \\((\\arctan x)\'=\\frac{1}{1+x^2}\\), regra da cadeia: \\((f(g(x)))\'=f\'(g(x))\\,g\'(x)\\).</p>';
-    function novo() {
-      let i; do { i = rnd(0, LIMITES.length - 1); } while (i === ult); ult = i; L = LIMITES[i]; k = 0; resumo.length = 0;
-      $('.dx-mat').innerHTML = `<p>Calcula, usando a regra de Cauchy:</p><p class="center" style="font-size:1.25em">\\(\\displaystyle ${L.lim}\\)</p>`; tex($('.dx-mat')); atualiza();
-      barra(0);
-      const ops = shuffle(['\\(\\frac00\\)', '\\(\\frac\\infty\\infty\\)', '\\(0\\times\\infty\\)', 'Não é indeterminação']);
-      const certo = L.tipo === '0/0' ? '\\(\\frac00\\)' : '\\(\\frac\\infty\\infty\\)';
-      escolha(box, '<b>1.</b> Que tipo de indeterminação obtemos ao substituir?', ops, ops.indexOf(certo), (b) => {
-        resumo.push(`Indeterminação ${certo}`); atualiza(); seguinte(b, 'Aplicar a regra de Cauchy', passoDerivar);
-      }, { explica: L.sub, ajudas: [{ rotulo: 'Como começar?', html: 'Substitui \\(x\\) pelo valor para onde tende (ou pensa no que acontece quando \\(x\\to\\pm\\infty\\)) no numerador e no denominador, separadamente.' }] });
-    }
-    function passoDerivar() {
-      const P = L.passos[k]; barra(1);
-      const certo = `\\(\\dfrac{${P.d[0]}}{${P.d[1]}}\\)`;
-      const ops = shuffle([certo, ...P.errados.map(e => `\\(\\dfrac{${e[0]}}{${e[1]}}\\)`), 'A derivada do quociente: \\(\\left(\\dfrac fg\\right)\'=\\dfrac{f\'g-fg\'}{g^2}\\)']);
-      escolha(box, `<b>2.</b> Derivamos o numerador e o denominador${k ? ' (outra vez)' : ''}. Qual é o novo quociente \\(\\dfrac{f'(x)}{g'(x)}\\)?`, ops, ops.indexOf(certo), (b) => {
-        resumo.push(`\\(\\displaystyle\\overset{\\text{RC}}{=}${limSub(L.lim)}\\dfrac{${P.d[0]}}{${P.d[1]}}\\)`); atualiza(); seguinte(b, 'Substituir', passoCalcular);
-      }, { colunas: 2, dicaErro: 'Atenção: derivamos o numerador e o denominador <b>separadamente</b>.', ajudas: [{ rotulo: 'Atenção', html: 'Na regra de Cauchy <b>não</b> se usa a derivada do quociente: calcula-se \\(f\'\\) e \\(g\'\\) separadamente e faz-se \\(\\dfrac{f\'}{g\'}\\).' }, { rotulo: 'Tabela de derivadas', html: TABELA }] });
-    }
-    function passoCalcular() {
-      const P = L.passos[k]; barra(2);
-      const certoTxt = P.res === 'ind' ? P.resOpts[0] : P.res;
-      const ops = shuffle(P.resOpts.map(o => `\\(${o}\\)`));
-      escolha(box, '<b>3.</b> Qual é agora o valor do limite?', ops, ops.indexOf(`\\(${certoTxt}\\)`), (b) => {
-        if (P.res === 'ind') { resumo.push('ainda indeterminado: aplicar de novo'); atualiza(); k++; seguinte(b, 'Aplicar de novo a regra de Cauchy', passoDerivar); }
-        else { resumo.push(`\\(=${P.res}\\)`); atualiza(); barra(3); box.querySelector('.dx-fb').innerHTML += ` &nbsp; Portanto \\(${L.lim}=${P.res}\\).`; tex(box.querySelector('.dx-fb')); seguinte(b, 'Novo limite', novo); }
-      }, { colunas: 2, explica: P.resTxt, ajudas: [{ rotulo: 'Como fazer?', html: 'Substitui no novo quociente. Se voltares a obter \\(\\frac00\\) ou \\(\\frac\\infty\\infty\\), aplica a regra de Cauchy outra vez.' }] });
-    }
-    $('[data-nova]').addEventListener('click', novo);
-    novo();
+    const sorteia = window.Resolucao.sorteio(LIMITES);
+    window.Resolucao(el, {
+      novo: 'Novo limite',
+      gerar() {
+        const L = sorteia(), sub = limSub(L.lim), tipo = L.tipo === '0/0' ? '\\frac00' : '\\frac\\infty\\infty';
+        const fases = [{ titulo: 'Indeterminação', linhas: [
+          { k: 'Substituir', html: L.sub },
+          { html: `Obtém-se \\(${tipo}\\): é uma indeterminação a que podemos aplicar a regra de Cauchy.`, fin: true }
+        ], resumo: `Indeterminação \\(${tipo}\\)` }];
+        const lr = [], cadeia = [`${L.lim}`];
+        L.passos.forEach((P, i) => {
+          lr.push({ k: i ? 'Aplicar outra vez a regra de Cauchy' : 'Derivar o numerador e o denominador (separadamente)', html: `\\((\\text{num.})'=${P.d[0]},\\quad (\\text{den.})'=${P.d[1]}\\)` });
+          lr.push(`\\(\\displaystyle ${i ? '' : L.lim}\\overset{\\text{RC}}{=}${sub}\\dfrac{${P.d[0]}}{${P.d[1]}}\\)`);
+          lr.push({ k: 'Substituir', html: P.resTxt, fin: P.res !== 'ind' });
+          cadeia.push(`\\overset{\\text{RC}}{=}${sub}\\dfrac{${P.d[0]}}{${P.d[1]}}`);
+        });
+        fases.push({ titulo: 'Regra de Cauchy', linhas: lr, resumo: L.passos.length > 1 ? `Regra de Cauchy aplicada ${L.passos.length} vezes` : 'Regra de Cauchy aplicada uma vez' });
+        const res = L.passos[L.passos.length - 1].res;
+        fases.push({ titulo: 'Resultado', linhas: [{ html: `\\(\\displaystyle ${cadeia.join('')}=${res}\\)`, fin: true }], resumo: `\\(\\displaystyle ${L.lim}=${res}\\)` });
+        return { enunciado: `<p>Calcula, usando a regra de Cauchy:</p><p class="center" style="font-size:1.25em">\\(\\displaystyle ${L.lim}\\)</p><p class="small muted">Tenta resolver no caderno e vai comparando com a resolução.</p>`, fases };
+      }
+    });
   }
 
   function init() {

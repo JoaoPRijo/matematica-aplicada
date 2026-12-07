@@ -404,3 +404,14 @@ svg.fig text{fill:var(--ink)}
 /* cores do ponto a e do grau n nas fórmulas de Taylor (\ca, \cn, \cc) */
 .ta{color:var(--accent);fill:var(--accent)} .tn{color:var(--teal);fill:var(--teal)} .tc{color:var(--purple);fill:var(--purple)}
 mjx-container .ta,mjx-container .tn,mjx-container .tc{stroke:none}
+/* resolução passo a passo (exercícios aleatórios extensos) */
+.rs .rs-ctrl{display:flex;flex-wrap:wrap;gap:.45em;justify-content:flex-end;margin-top:.6em;font-size:.9em}
+.rs .rs-corpo{max-height:54vh}
+.rs .rs-painel .xsteps{font-size:.95em}
+.rs .xstep .tab{margin:.3em 0;font-size:.92em}
+.rs .rs-gl{border-left:0;padding-left:0}
+.rs .xstep{overflow-x:auto}
+.rs .quadro{font-size:.82em;margin:.3em 0;white-space:nowrap}
+.rs .quadro td,.rs .quadro th{text-align:center;padding:.15em .45em}
+.rs .quadro .seta{font-size:1.15em}
+.rs .quadro .small{font-size:.8em;color:var(--muted)}

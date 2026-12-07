@@ -332,11 +332,12 @@
       this.T = F; this.fn = c.funcao || 'eˣ'; this.n = c.n ?? 1; this.xt = c.x ?? null;
       const ini = (nome) => { const o = F[nome]; this.jan = (c.janela || o.jan).slice(); this.a = o.fixo ?? (c.a ?? o.a0 ?? 0); };
       ini(this.fn);
-      const sel = this.seletor(Object.keys(F), (v) => { this.fn = v; c.janela = null; ini(v); sa.value = this.a; sa._v.textContent = num(this.a, 2); sa.disabled = F[v].fixo != null; });
+      const sel = this.seletor(c.funcoes || Object.keys(F), (v) => { this.fn = v; c.janela = null; ini(v); sa.value = this.a; sa._v.textContent = num(this.a, 2); sa.disabled = F[v].fixo != null; });
       sel.value = this.fn;
       const sn = this.slider('grau n', 0, 15, 1, this.n, (v) => this.n = v, 120);
       const sa = this.slider('a', -3, 4, 0.1, this.a, (v) => { const o = F[this.fn]; this.a = Math.min(o.amax ?? 99, Math.max(o.amin ?? -99, v)); }, 100);
       sa.disabled = F[this.fn].fixo != null;
+      if (c.fixoA) sa.parentElement.hidden = true;  // fixoA: centro fixo (ex. a = 0 nos slides de Mac-Laurin)
       this.botao('▶ Aumentar o grau', () => {
         clearTimeout(this.tim);
         let k = 0; const passo = () => { this.n = k; sn.value = k; sn._v.textContent = k; this.draw(); if (k++ < 12) this.tim = setTimeout(passo, 650); };
