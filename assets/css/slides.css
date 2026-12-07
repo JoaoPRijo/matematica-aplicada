@@ -401,3 +401,6 @@ svg.fig text{fill:var(--ink)}
 .diag-ex .dx-f.nav:hover{outline:2px solid var(--line)}
 .diag-ex .dx-f.vista{outline:2px solid var(--accent);outline-offset:1px}
 .diag-ex .dx-sub+.dx-sub{margin-top:.9em;padding-top:.8em;border-top:1px dashed var(--line)}
+/* cores do ponto a e do grau n nas fórmulas de Taylor (\ca, \cn, \cc) */
+.ta{color:var(--accent);fill:var(--accent)} .tn{color:var(--teal);fill:var(--teal)} .tc{color:var(--purple);fill:var(--purple)}
+mjx-container .ta,mjx-container .tn,mjx-container .tc{stroke:none}

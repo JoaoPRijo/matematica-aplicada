@@ -12,6 +12,32 @@ window.TAYLOR_BANCO = [
    "e^{x}",
    "e^{x}"
   ],
+  "dersOps": [
+   [
+    "e^{x}",
+    "e^{x}",
+    "e^{x}",
+    "e^{x}"
+   ],
+   [
+    "e^{x}",
+    "- e^{x}",
+    "e^{x}",
+    "- e^{x}"
+   ],
+   [
+    "e^{x}",
+    "e^{x}",
+    "e^{x}",
+    "- e^{x}"
+   ],
+   [
+    "e^{x}",
+    "e^{x}",
+    "\\frac{e^{x}}{2}",
+    "\\frac{e^{x}}{3}"
+   ]
+  ],
   "vals": [
    "1",
    "1",
@@ -72,6 +98,32 @@ window.TAYLOR_BANCO = [
    "2 e^{2 x}",
    "4 e^{2 x}",
    "8 e^{2 x}"
+  ],
+  "dersOps": [
+   [
+    "e^{2 x}",
+    "2 e^{2 x}",
+    "4 e^{2 x}",
+    "8 e^{2 x}"
+   ],
+   [
+    "e^{2 x}",
+    "- 2 e^{2 x}",
+    "4 e^{2 x}",
+    "- 8 e^{2 x}"
+   ],
+   [
+    "e^{2 x}",
+    "2 e^{2 x}",
+    "2 e^{2 x}",
+    "2 e^{2 x}"
+   ],
+   [
+    "e^{2 x}",
+    "2 e^{2 x}",
+    "4 e^{2 x}",
+    "- 8 e^{2 x}"
+   ]
   ],
   "vals": [
    "1",
@@ -134,6 +186,32 @@ window.TAYLOR_BANCO = [
    "9 e^{3 x}",
    "27 e^{3 x}"
   ],
+  "dersOps": [
+   [
+    "e^{3 x}",
+    "3 e^{3 x}",
+    "9 e^{3 x}",
+    "27 e^{3 x}"
+   ],
+   [
+    "e^{3 x}",
+    "- 3 e^{3 x}",
+    "9 e^{3 x}",
+    "- 27 e^{3 x}"
+   ],
+   [
+    "e^{3 x}",
+    "3 e^{3 x}",
+    "3 e^{3 x}",
+    "3 e^{3 x}"
+   ],
+   [
+    "e^{3 x}",
+    "3 e^{3 x}",
+    "9 e^{3 x}",
+    "- 27 e^{3 x}"
+   ]
+  ],
   "vals": [
    "1",
    "3",
@@ -194,6 +272,32 @@ window.TAYLOR_BANCO = [
    "- e^{- x}",
    "e^{- x}",
    "- e^{- x}"
+  ],
+  "dersOps": [
+   [
+    "e^{- x}",
+    "- e^{- x}",
+    "e^{- x}",
+    "- e^{- x}"
+   ],
+   [
+    "e^{- x}",
+    "e^{- x}",
+    "e^{- x}",
+    "e^{- x}"
+   ],
+   [
+    "e^{- x}",
+    "- e^{- x}",
+    "- e^{- x}",
+    "- e^{- x}"
+   ],
+   [
+    "e^{- x}",
+    "- e^{- x}",
+    "e^{- x}",
+    "e^{- x}"
+   ]
   ],
   "vals": [
    "1",
@@ -256,6 +360,32 @@ window.TAYLOR_BANCO = [
    "- \\sin{\\left(x \\right)}",
    "- \\cos{\\left(x \\right)}"
   ],
+  "dersOps": [
+   [
+    "\\sin{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "- \\cos{\\left(x \\right)}"
+   ],
+   [
+    "\\sin{\\left(x \\right)}",
+    "- \\cos{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}"
+   ],
+   [
+    "\\sin{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}"
+   ],
+   [
+    "\\sin{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}"
+   ]
+  ],
   "vals": [
    "0",
    "1",
@@ -316,6 +446,32 @@ window.TAYLOR_BANCO = [
    "3 \\cos{\\left(3 x \\right)}",
    "- 9 \\sin{\\left(3 x \\right)}",
    "- 27 \\cos{\\left(3 x \\right)}"
+  ],
+  "dersOps": [
+   [
+    "\\sin{\\left(3 x \\right)}",
+    "3 \\cos{\\left(3 x \\right)}",
+    "- 9 \\sin{\\left(3 x \\right)}",
+    "- 27 \\cos{\\left(3 x \\right)}"
+   ],
+   [
+    "\\sin{\\left(3 x \\right)}",
+    "- 3 \\cos{\\left(3 x \\right)}",
+    "- 9 \\sin{\\left(3 x \\right)}",
+    "27 \\cos{\\left(3 x \\right)}"
+   ],
+   [
+    "\\sin{\\left(3 x \\right)}",
+    "3 \\cos{\\left(3 x \\right)}",
+    "3 \\cos{\\left(3 x \\right)}",
+    "3 \\cos{\\left(3 x \\right)}"
+   ],
+   [
+    "\\sin{\\left(3 x \\right)}",
+    "3 \\cos{\\left(3 x \\right)}",
+    "- 9 \\sin{\\left(3 x \\right)}",
+    "27 \\cos{\\left(3 x \\right)}"
+   ]
   ],
   "vals": [
    "0",
@@ -378,6 +534,36 @@ window.TAYLOR_BANCO = [
    "- \\cos{\\left(x \\right)}",
    "\\sin{\\left(x \\right)}",
    "\\cos{\\left(x \\right)}"
+  ],
+  "dersOps": [
+   [
+    "\\cos{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "- \\cos{\\left(x \\right)}",
+    "\\sin{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}"
+   ],
+   [
+    "\\cos{\\left(x \\right)}",
+    "\\sin{\\left(x \\right)}",
+    "- \\cos{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "\\cos{\\left(x \\right)}"
+   ],
+   [
+    "\\cos{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}"
+   ],
+   [
+    "\\cos{\\left(x \\right)}",
+    "- \\sin{\\left(x \\right)}",
+    "- \\cos{\\left(x \\right)}",
+    "\\sin{\\left(x \\right)}",
+    "- \\cos{\\left(x \\right)}"
+   ]
   ],
   "vals": [
    "1",
@@ -444,6 +630,28 @@ window.TAYLOR_BANCO = [
    "- 2 \\sin{\\left(2 x \\right)}",
    "- 4 \\cos{\\left(2 x \\right)}"
   ],
+  "dersOps": [
+   [
+    "\\cos{\\left(2 x \\right)}",
+    "- 2 \\sin{\\left(2 x \\right)}",
+    "- 4 \\cos{\\left(2 x \\right)}"
+   ],
+   [
+    "\\cos{\\left(2 x \\right)}",
+    "2 \\sin{\\left(2 x \\right)}",
+    "- 4 \\cos{\\left(2 x \\right)}"
+   ],
+   [
+    "\\cos{\\left(2 x \\right)}",
+    "- 2 \\sin{\\left(2 x \\right)}",
+    "- 2 \\sin{\\left(2 x \\right)}"
+   ],
+   [
+    "\\cos{\\left(2 x \\right)}",
+    "- 2 \\sin{\\left(2 x \\right)}",
+    "4 \\cos{\\left(2 x \\right)}"
+   ]
+  ],
   "vals": [
    "1",
    "0",
@@ -499,6 +707,32 @@ window.TAYLOR_BANCO = [
    "\\frac{1}{x}",
    "- \\frac{1}{x^{2}}",
    "\\frac{2}{x^{3}}"
+  ],
+  "dersOps": [
+   [
+    "\\log{\\left(x \\right)}",
+    "\\frac{1}{x}",
+    "- \\frac{1}{x^{2}}",
+    "\\frac{2}{x^{3}}"
+   ],
+   [
+    "\\log{\\left(x \\right)}",
+    "- \\frac{1}{x}",
+    "- \\frac{1}{x^{2}}",
+    "- \\frac{2}{x^{3}}"
+   ],
+   [
+    "\\log{\\left(x \\right)}",
+    "\\frac{1}{x}",
+    "\\frac{1}{x}",
+    "\\frac{1}{x}"
+   ],
+   [
+    "\\log{\\left(x \\right)}",
+    "\\frac{1}{x}",
+    "- \\frac{1}{x^{2}}",
+    "- \\frac{2}{x^{3}}"
+   ]
   ],
   "vals": [
    "0",
@@ -561,6 +795,32 @@ window.TAYLOR_BANCO = [
    "- \\frac{1}{\\left(x + 1\\right)^{2}}",
    "\\frac{2}{\\left(x + 1\\right)^{3}}"
   ],
+  "dersOps": [
+   [
+    "\\log{\\left(x + 1 \\right)}",
+    "\\frac{1}{x + 1}",
+    "- \\frac{1}{\\left(x + 1\\right)^{2}}",
+    "\\frac{2}{\\left(x + 1\\right)^{3}}"
+   ],
+   [
+    "\\log{\\left(x + 1 \\right)}",
+    "- \\frac{1}{x + 1}",
+    "- \\frac{1}{\\left(x + 1\\right)^{2}}",
+    "- \\frac{2}{\\left(x + 1\\right)^{3}}"
+   ],
+   [
+    "\\log{\\left(x + 1 \\right)}",
+    "\\frac{1}{x + 1}",
+    "\\frac{1}{x + 1}",
+    "\\frac{1}{x + 1}"
+   ],
+   [
+    "\\log{\\left(x + 1 \\right)}",
+    "\\frac{1}{x + 1}",
+    "- \\frac{1}{\\left(x + 1\\right)^{2}}",
+    "- \\frac{2}{\\left(x + 1\\right)^{3}}"
+   ]
+  ],
   "vals": [
    "0",
    "1",
@@ -622,6 +882,32 @@ window.TAYLOR_BANCO = [
    "\\frac{1}{x}",
    "- \\frac{1}{x^{2}}"
   ],
+  "dersOps": [
+   [
+    "x \\log{\\left(x \\right)}",
+    "\\log{\\left(x \\right)} + 1",
+    "\\frac{1}{x}",
+    "- \\frac{1}{x^{2}}"
+   ],
+   [
+    "x \\log{\\left(x \\right)}",
+    "- \\log{\\left(x \\right)} - 1",
+    "\\frac{1}{x}",
+    "\\frac{1}{x^{2}}"
+   ],
+   [
+    "x \\log{\\left(x \\right)}",
+    "\\log{\\left(x \\right)} + 1",
+    "\\log{\\left(x \\right)} + 1",
+    "\\log{\\left(x \\right)} + 1"
+   ],
+   [
+    "x \\log{\\left(x \\right)}",
+    "\\log{\\left(x \\right)} + 1",
+    "\\frac{1}{x}",
+    "\\frac{1}{x^{2}}"
+   ]
+  ],
   "vals": [
    "0",
    "1",
@@ -682,6 +968,28 @@ window.TAYLOR_BANCO = [
    "\\frac{1}{2 \\sqrt{x}}",
    "- \\frac{1}{4 x^{\\frac{3}{2}}}"
   ],
+  "dersOps": [
+   [
+    "\\sqrt{x}",
+    "\\frac{1}{2 \\sqrt{x}}",
+    "- \\frac{1}{4 x^{\\frac{3}{2}}}"
+   ],
+   [
+    "\\sqrt{x}",
+    "- \\frac{1}{2 \\sqrt{x}}",
+    "- \\frac{1}{4 x^{\\frac{3}{2}}}"
+   ],
+   [
+    "\\sqrt{x}",
+    "\\frac{1}{2 \\sqrt{x}}",
+    "\\frac{1}{2 \\sqrt{x}}"
+   ],
+   [
+    "\\sqrt{x}",
+    "\\frac{1}{2 \\sqrt{x}}",
+    "\\frac{1}{4 x^{\\frac{3}{2}}}"
+   ]
+  ],
   "vals": [
    "2",
    "\\frac{1}{4}",
@@ -736,6 +1044,28 @@ window.TAYLOR_BANCO = [
    "\\sqrt{x}",
    "\\frac{1}{2 \\sqrt{x}}",
    "- \\frac{1}{4 x^{\\frac{3}{2}}}"
+  ],
+  "dersOps": [
+   [
+    "\\sqrt{x}",
+    "\\frac{1}{2 \\sqrt{x}}",
+    "- \\frac{1}{4 x^{\\frac{3}{2}}}"
+   ],
+   [
+    "\\sqrt{x}",
+    "- \\frac{1}{2 \\sqrt{x}}",
+    "- \\frac{1}{4 x^{\\frac{3}{2}}}"
+   ],
+   [
+    "\\sqrt{x}",
+    "\\frac{1}{2 \\sqrt{x}}",
+    "\\frac{1}{2 \\sqrt{x}}"
+   ],
+   [
+    "\\sqrt{x}",
+    "\\frac{1}{2 \\sqrt{x}}",
+    "\\frac{1}{4 x^{\\frac{3}{2}}}"
+   ]
   ],
   "vals": [
    "3",
@@ -792,6 +1122,32 @@ window.TAYLOR_BANCO = [
    "- \\frac{1}{x^{2}}",
    "\\frac{2}{x^{3}}",
    "- \\frac{6}{x^{4}}"
+  ],
+  "dersOps": [
+   [
+    "\\frac{1}{x}",
+    "- \\frac{1}{x^{2}}",
+    "\\frac{2}{x^{3}}",
+    "- \\frac{6}{x^{4}}"
+   ],
+   [
+    "\\frac{1}{x}",
+    "\\frac{1}{x^{2}}",
+    "\\frac{2}{x^{3}}",
+    "\\frac{6}{x^{4}}"
+   ],
+   [
+    "\\frac{1}{x}",
+    "- \\frac{1}{x^{2}}",
+    "- \\frac{1}{x^{2}}",
+    "- \\frac{1}{x^{2}}"
+   ],
+   [
+    "\\frac{1}{x}",
+    "- \\frac{1}{x^{2}}",
+    "\\frac{2}{x^{3}}",
+    "\\frac{6}{x^{4}}"
+   ]
   ],
   "vals": [
    "1",
@@ -854,6 +1210,32 @@ window.TAYLOR_BANCO = [
    "- \\frac{2}{\\left(x - 1\\right)^{3}}",
    "\\frac{6}{\\left(x - 1\\right)^{4}}"
   ],
+  "dersOps": [
+   [
+    "- \\frac{1}{x - 1}",
+    "\\frac{1}{\\left(x - 1\\right)^{2}}",
+    "- \\frac{2}{\\left(x - 1\\right)^{3}}",
+    "\\frac{6}{\\left(x - 1\\right)^{4}}"
+   ],
+   [
+    "- \\frac{1}{x - 1}",
+    "- \\frac{1}{\\left(x - 1\\right)^{2}}",
+    "- \\frac{2}{\\left(x - 1\\right)^{3}}",
+    "- \\frac{6}{\\left(x - 1\\right)^{4}}"
+   ],
+   [
+    "- \\frac{1}{x - 1}",
+    "\\frac{1}{\\left(x - 1\\right)^{2}}",
+    "\\frac{1}{\\left(x - 1\\right)^{2}}",
+    "\\frac{1}{\\left(x - 1\\right)^{2}}"
+   ],
+   [
+    "- \\frac{1}{x - 1}",
+    "\\frac{1}{\\left(x - 1\\right)^{2}}",
+    "- \\frac{2}{\\left(x - 1\\right)^{3}}",
+    "- \\frac{6}{\\left(x - 1\\right)^{4}}"
+   ]
+  ],
   "vals": [
    "1",
    "1",
@@ -914,6 +1296,32 @@ window.TAYLOR_BANCO = [
    "2 e^{2 x}",
    "4 e^{2 x}",
    "8 e^{2 x}"
+  ],
+  "dersOps": [
+   [
+    "e^{2 x} + 1",
+    "2 e^{2 x}",
+    "4 e^{2 x}",
+    "8 e^{2 x}"
+   ],
+   [
+    "e^{2 x} + 1",
+    "- 2 e^{2 x}",
+    "4 e^{2 x}",
+    "- 8 e^{2 x}"
+   ],
+   [
+    "e^{2 x} + 1",
+    "2 e^{2 x}",
+    "2 e^{2 x}",
+    "2 e^{2 x}"
+   ],
+   [
+    "e^{2 x} + 1",
+    "2 e^{2 x}",
+    "4 e^{2 x}",
+    "- 8 e^{2 x}"
+   ]
   ],
   "vals": [
    "2",
@@ -976,6 +1384,32 @@ window.TAYLOR_BANCO = [
    "\\left(x + 2\\right) e^{x}",
    "\\left(x + 3\\right) e^{x}"
   ],
+  "dersOps": [
+   [
+    "x e^{x}",
+    "\\left(x + 1\\right) e^{x}",
+    "\\left(x + 2\\right) e^{x}",
+    "\\left(x + 3\\right) e^{x}"
+   ],
+   [
+    "x e^{x}",
+    "\\left(- x - 1\\right) e^{x}",
+    "\\left(x + 2\\right) e^{x}",
+    "\\left(- x - 3\\right) e^{x}"
+   ],
+   [
+    "x e^{x}",
+    "\\left(x + 1\\right) e^{x}",
+    "\\left(x + 1\\right) e^{x}",
+    "\\left(x + 1\\right) e^{x}"
+   ],
+   [
+    "x e^{x}",
+    "\\left(x + 1\\right) e^{x}",
+    "\\left(x + 2\\right) e^{x}",
+    "\\left(- x - 3\\right) e^{x}"
+   ]
+  ],
   "vals": [
    "0",
    "1",
@@ -1037,6 +1471,32 @@ window.TAYLOR_BANCO = [
    "380 x^{18}",
    "6840 x^{17}"
   ],
+  "dersOps": [
+   [
+    "x^{20}",
+    "20 x^{19}",
+    "380 x^{18}",
+    "6840 x^{17}"
+   ],
+   [
+    "x^{20}",
+    "- 20 x^{19}",
+    "380 x^{18}",
+    "- 6840 x^{17}"
+   ],
+   [
+    "x^{20}",
+    "20 x^{19}",
+    "20 x^{19}",
+    "20 x^{19}"
+   ],
+   [
+    "x^{20}",
+    "20 x^{19}",
+    "380 x^{18}",
+    "- 6840 x^{17}"
+   ]
+  ],
   "vals": [
    "1",
    "20",
@@ -1097,6 +1557,28 @@ window.TAYLOR_BANCO = [
    "5 \\left(x + 1\\right)^{4}",
    "20 \\left(x + 1\\right)^{3}"
   ],
+  "dersOps": [
+   [
+    "\\left(x + 1\\right)^{5}",
+    "5 \\left(x + 1\\right)^{4}",
+    "20 \\left(x + 1\\right)^{3}"
+   ],
+   [
+    "\\left(x + 1\\right)^{5}",
+    "- 5 \\left(x + 1\\right)^{4}",
+    "20 \\left(x + 1\\right)^{3}"
+   ],
+   [
+    "\\left(x + 1\\right)^{5}",
+    "5 \\left(x + 1\\right)^{4}",
+    "5 \\left(x + 1\\right)^{4}"
+   ],
+   [
+    "\\left(x + 1\\right)^{5}",
+    "5 \\left(x + 1\\right)^{4}",
+    "- 20 \\left(x + 1\\right)^{3}"
+   ]
+  ],
   "vals": [
    "1",
    "5",
@@ -1152,6 +1634,32 @@ window.TAYLOR_BANCO = [
    "\\frac{1}{x^{2} + 1}",
    "- \\frac{2 x}{\\left(x^{2} + 1\\right)^{2}}",
    "\\frac{2 \\left(3 x^{2} - 1\\right)}{\\left(x^{2} + 1\\right)^{3}}"
+  ],
+  "dersOps": [
+   [
+    "\\operatorname{atan}{\\left(x \\right)}",
+    "\\frac{1}{x^{2} + 1}",
+    "- \\frac{2 x}{\\left(x^{2} + 1\\right)^{2}}",
+    "\\frac{2 \\left(3 x^{2} - 1\\right)}{\\left(x^{2} + 1\\right)^{3}}"
+   ],
+   [
+    "\\operatorname{atan}{\\left(x \\right)}",
+    "- \\frac{1}{x^{2} + 1}",
+    "- \\frac{2 x}{\\left(x^{2} + 1\\right)^{2}}",
+    "\\frac{2 \\left(1 - 3 x^{2}\\right)}{\\left(x^{2} + 1\\right)^{3}}"
+   ],
+   [
+    "\\operatorname{atan}{\\left(x \\right)}",
+    "\\frac{1}{x^{2} + 1}",
+    "\\frac{1}{x^{2} + 1}",
+    "\\frac{1}{x^{2} + 1}"
+   ],
+   [
+    "\\operatorname{atan}{\\left(x \\right)}",
+    "\\frac{1}{x^{2} + 1}",
+    "- \\frac{2 x}{\\left(x^{2} + 1\\right)^{2}}",
+    "\\frac{2 \\left(1 - 3 x^{2}\\right)}{\\left(x^{2} + 1\\right)^{3}}"
+   ]
   ],
   "vals": [
    "0",
@@ -1213,6 +1721,28 @@ window.TAYLOR_BANCO = [
    "e^{x}",
    "e^{x}"
   ],
+  "dersOps": [
+   [
+    "e^{x}",
+    "e^{x}",
+    "e^{x}"
+   ],
+   [
+    "e^{x}",
+    "- e^{x}",
+    "e^{x}"
+   ],
+   [
+    "e^{x}",
+    "e^{x}",
+    "- e^{x}"
+   ],
+   [
+    "e^{x}",
+    "e^{x}",
+    "\\frac{e^{x}}{2}"
+   ]
+  ],
   "vals": [
    "e",
    "e",
@@ -1267,6 +1797,28 @@ window.TAYLOR_BANCO = [
    "x \\left(x^{2} - 2\\right)",
    "3 x^{2} - 2",
    "6 x"
+  ],
+  "dersOps": [
+   [
+    "x \\left(x^{2} - 2\\right)",
+    "3 x^{2} - 2",
+    "6 x"
+   ],
+   [
+    "x \\left(x^{2} - 2\\right)",
+    "2 - 3 x^{2}",
+    "6 x"
+   ],
+   [
+    "x \\left(x^{2} - 2\\right)",
+    "3 x^{2} - 2",
+    "3 x^{2} - 2"
+   ],
+   [
+    "x \\left(x^{2} - 2\\right)",
+    "3 x^{2} - 2",
+    "- 6 x"
+   ]
   ],
   "vals": [
    "4",

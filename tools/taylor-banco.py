@@ -81,12 +81,22 @@ for f,ft,a,n,x0,alvo in items:
     for cand in (alt,[sp.latex(c) for c in cs],[sp.latex(v) for v in vals[:-1]]+[sp.latex(2*vals[-1] if vals[-1]!=0 else 1)], [sp.latex(-v) for v in vals]):
         if cand not in vops: vops.append(cand)
     vops=vops[:4]
+    # opções para as derivadas (passo 1)
+    dt=[sp.latex(d) for d in ders]
+    dops=[dt]
+    cands=[[sp.latex(sp.simplify((-1)**k*ders[k])) for k in range(n+1)],          # sinais trocados nas ordens ímpares
+           [dt[0]]+[sp.latex(ders[1])]*n,                                          # repetir a 1.ª derivada
+           dt[:-1]+[sp.latex(sp.simplify(-ders[-1]))],                              # erro de sinal na última
+           [dt[0]]+[sp.latex(sp.simplify(ders[k]/k)) for k in range(1,n+1)]]       # dividir por k
+    for cand in cands:
+        if cand not in dops: dops.append(cand)
+    dops=dops[:4]
     nums=[fmt(v) for v in avals]
     nops=[]
     for s_ in nums+[fmt(vals[0]), fmt(f.subs(x,x0)+R(1,10))]:
         if s_ not in nops: nops.append(s_)
     banco.append(dict(f=ft, a=sp.latex(a), n=n, x0=fmt(x0), alvo=alvo,
-        ders=[sp.latex(d) for d in ders], vals=vt, valsOps=vops,
+        ders=dt, dersOps=dops, vals=vt, valsOps=vops,
         P=certo, Pops=ops, aprox=nums[0], aproxOps=nops[:4], real=fmt(f.subs(x,x0).evalf(15)),
         erro=fmt(abs((f.subs(x,x0)-P.subs(x,x0)).evalf(15)))))
 js="/* Banco gerado com sympy (polinómios de Taylor verificados). Não editar à mão. */\nwindow.TAYLOR_BANCO = "+json.dumps(banco,ensure_ascii=False,indent=1)+";\n"

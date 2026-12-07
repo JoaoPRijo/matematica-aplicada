@@ -7,6 +7,7 @@
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const tex = (el) => { if (window.renderMathInElement) renderMathInElement(el, window.KATEX_OPTS || {}); };
   const ordem = (k) => k === 0 ? 'f(a)' : k <= 3 ? `f${"'".repeat(k)}(a)` : `f^{(${k})}(a)`;
+  const ordemA = (k, a) => (k === 0 ? 'f' : k <= 3 ? 'f' + "'".repeat(k) : `f^{(${k})}`) + `(\\ca{${a}})`;
   const ordemx = (k) => k === 0 ? 'f(x)' : k <= 3 ? `f${"'".repeat(k)}(x)` : `f^{(${k})}(x)`;
 
   function escolha(box, pergunta, opcoes, iCerto, aoAcertar, opts = {}) {
@@ -32,35 +33,46 @@
       <div class="dx-dir"><div class="dx-fases"></div><div class="dx-passo"></div></div>`;
     const $ = (s) => el.querySelector(s), box = $('.dx-passo'), B = window.TAYLOR_BANCO || [];
     let it, ult = -1; const resumo = [];
-    const FASES = ['Derivadas em a', 'Polinómio', 'Aproximação'];
+    const FASES = ['Passo 1: derivadas', 'Passo 2: valores em a', 'Passo 3: polinómio', 'Aproximação'];
     const barra = (f) => { $('.dx-fases').innerHTML = FASES.map((t, i) => `<span class="dx-f ${i < f ? 'feito' : i === f ? 'atual' : ''}">${i + 1}. ${t}</span>`).join(''); };
     const atualiza = () => { $('.dx-resumo').innerHTML = resumo.map(r => `<div>${r}</div>`).join(''); tex($('.dx-resumo')); };
     const tipo = (it) => it.a === '0' ? 'polinómio de Mac-Laurin' : 'polinómio de Taylor';
-    const FORMULA = `\\(P_n(x)=f(a)+f'(a)(x-a)+\\dfrac{f''(a)}{2!}(x-a)^2+\\cdots+\\dfrac{f^{(n)}(a)}{n!}(x-a)^n\\)`;
+    const FORMULA = `\\(P_{\\cn{n}}(x)=f(\\ca{a})+f'(\\ca{a})(x-\\ca{a})+\\dfrac{f''(\\ca{a})}{2!}(x-\\ca{a})^2+\\cdots+\\dfrac{f^{(\\cn{n})}(\\ca{a})}{\\cn{n}!}(x-\\ca{a})^{\\cn{n}}\\)`;
 
     function novo() {
       let i; do { i = rnd(0, B.length - 1); } while (i === ult && B.length > 1); ult = i; it = B[i]; resumo.length = 0;
-      $('.dx-mat').innerHTML = `<p>Seja \\(f(x)=${it.f}\\).</p><p>(a) Determina o ${tipo(it)} de grau \\(${it.n}\\) de \\(f\\)${it.a === '0' ? '' : ` em torno de \\(a=${it.a}\\)`}.</p><p>(b) Usa-o para aproximar \\(${it.alvo}\\).</p>`;
-      tex($('.dx-mat')); atualiza(); fase1();
+      $('.dx-mat').innerHTML = `<p>Seja \\(f(x)=${it.f}\\).</p><p>(a) Determina o ${tipo(it)} de grau \\(\\cn{n}=\\cn{${it.n}}\\) de \\(f\\) em torno de \\(\\ca{a}=\\ca{${it.a}}\\).</p><p>(b) Usa-o para aproximar \\(${it.alvo}\\).</p>`;
+      tex($('.dx-mat')); atualiza(); fase0();
+    }
+    function fase0() {
+      barra(0);
+      const listaD = (ds) => '\\(' + ds.map((d, k) => `${ordemx(k)}=${d}`).slice(1).join(',\\ ') + '\\)';
+      const certo = JSON.stringify(it.ders), ops = shuffle(it.dersOps.slice());
+      escolha(box, `<b>Passo 1.</b> Calcula as primeiras \\(\\cn{${it.n}}\\) derivadas de \\(f(x)=${it.f}\\):`, ops.map(listaD), ops.findIndex(o => JSON.stringify(o) === certo), (b) => {
+        resumo.push(listaD(it.ders)); atualiza(); seguinte(b, 'Passo 2: valores em a', fase1);
+      }, { ajudas: [
+        { rotulo: 'Como fazer?', html: `Deriva \\(f\\) e depois volta a derivar o resultado, até chegares à derivada de ordem \\(\\cn{${it.n}}\\).` },
+        { rotulo: 'Tabela de derivadas', html: '\\((e^{kx})\'=ke^{kx}\\), \\((\\sin(kx))\'=k\\cos(kx)\\), \\((\\cos(kx))\'=-k\\sin(kx)\\), \\((\\ln x)\'=\\frac1x\\), \\((x^r)\'=rx^{r-1}\\), \\((\\arctan x)\'=\\frac{1}{1+x^2}\\), \\((fg)\'=f\'g+fg\'\\).' }
+      ] });
     }
     function fase1() {
-      barra(0);
-      const lista = (vs) => '\\(' + vs.map((v, k) => `${ordem(k)}=${v}`).join(',\\ ') + '\\)';
+      barra(1);
+      const lista = (vs) => '\\(' + vs.map((v, k) => `${ordemA(k, it.a)}=${v}`).join(',\\ ') + '\\)';
       const certo = JSON.stringify(it.vals);
       const ops = shuffle(it.valsOps.slice());
       const derivs = it.ders.map((d, k) => `\\(${ordemx(k)}=${d}\\)`).join('<br>');
-      escolha(box, `<b>1.</b> Com \\(a=${it.a}\\), quais são os valores de \\(f(a), f'(a), \\dots, ${ordem(it.n)}\\)?`, ops.map(lista), ops.findIndex(o => JSON.stringify(o) === certo), (b) => {
-        resumo.push(lista(it.vals)); atualiza(); seguinte(b, 'Escrever o polinómio', fase2);
+      escolha(box, `<b>Passo 2.</b> Calcula o valor de \\(f\\) e das derivadas no ponto \\(\\ca{a}=\\ca{${it.a}}\\):`, ops.map(lista), ops.findIndex(o => JSON.stringify(o) === certo), (b) => {
+        resumo.push(lista(it.vals)); atualiza(); seguinte(b, 'Passo 3: polinómio', fase2);
       }, { ajudas: [
-        { rotulo: 'Como começar?', html: `Deriva \\(f\\) ${it.n} vezes e substitui \\(x\\) por \\(a=${it.a}\\) em cada derivada.` },
+        { rotulo: 'Como fazer?', html: `Substitui \\(x\\) por \\(\\ca{${it.a}}\\) em \\(f\\) e em cada uma das derivadas do passo 1.` },
         { rotulo: 'Ver as derivadas', html: derivs },
         { rotulo: 'Tabela de derivadas', html: '\\((e^{kx})\'=ke^{kx}\\), \\((\\sin(kx))\'=k\\cos(kx)\\), \\((\\cos(kx))\'=-k\\sin(kx)\\), \\((\\ln x)\'=\\frac1x\\), \\((x^r)\'=rx^{r-1}\\), \\((\\arctan x)\'=\\frac{1}{1+x^2}\\), \\((fg)\'=f\'g+fg\'\\).' }
       ] });
     }
     function fase2() {
-      barra(1);
+      barra(2);
       const ops = shuffle(it.Pops.slice());
-      escolha(box, `<b>2.</b> Qual é \\(P_{${it.n}}(x)\\)?`, ops.map(o => `\\(P_{${it.n}}(x)=${o}\\)`), ops.indexOf(it.P), (b) => {
+      escolha(box, `<b>Passo 3.</b> Substitui na fórmula. Qual é \\(P_{\\cn{${it.n}}}(x)\\)?`, ops.map(o => `\\(P_{${it.n}}(x)=${o}\\)`), ops.indexOf(it.P), (b) => {
         resumo.push(`\\(P_{${it.n}}(x)=${it.P}\\)`); atualiza(); seguinte(b, 'Aproximar', fase3);
       }, { dicaErro: 'Verifica os fatoriais e o sinal de \\((x-a)\\).', ajudas: [
         { rotulo: 'Fórmula', html: FORMULA },
@@ -69,10 +81,10 @@
       ] });
     }
     function fase3() {
-      barra(2);
+      barra(3);
       const ops = shuffle(it.aproxOps.slice());
-      escolha(box, `<b>3.</b> Usando \\(P_{${it.n}}\\), qual é a aproximação de \\(${it.alvo}\\)?`, ops.map(o => `\\(${o}\\)`), ops.indexOf(it.aprox), (b) => {
-        resumo.push(`\\(${it.alvo}\\approx P_{${it.n}}(${it.x0})=${it.aprox}\\)`); atualiza(); barra(3);
+      escolha(box, `<b>Aproximação.</b> Usando \\(P_{${it.n}}\\), qual é a aproximação de \\(${it.alvo}\\)?`, ops.map(o => `\\(${o}\\)`), ops.indexOf(it.aprox), (b) => {
+        resumo.push(`\\(${it.alvo}\\approx P_{${it.n}}(${it.x0})=${it.aprox}\\)`); atualiza(); barra(4);
         const fb = b.querySelector('.dx-fb');
         fb.innerHTML += ` &nbsp; Valor exato (calculadora): \\(${it.real}\\ldots\\), erro \\(\\approx ${it.erro}\\).`; tex(fb);
         seguinte(b, 'Novo exercício', novo);

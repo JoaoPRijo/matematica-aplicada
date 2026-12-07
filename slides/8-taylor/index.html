@@ -13,7 +13,7 @@
 <script>
 window.MathJax={
   tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['html']},
-    macros:{R:'\\mathbb{R}',N:'\\mathbb{N}',Q:'\\mathbb{Q}',Z:'\\mathbb{Z}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',imagem:'\\operatorname{Im}',col:'\\operatorname{col}',ger:'\\operatorname{L}'}},
+    macros:{R:'\\mathbb{R}',N:'\\mathbb{N}',Q:'\\mathbb{Q}',Z:'\\mathbb{Z}',Id:'\\mathrm{I}',tr:'\\operatorname{tr}',nul:'\\operatorname{nul}',car:'\\operatorname{car}',imagem:'\\operatorname{Im}',col:'\\operatorname{col}',ger:'\\operatorname{L}',ca:['\\class{ta}{#1}',1],cn:['\\class{tn}{#1}',1],cc:['\\class{tc}{#1}',1]}},
   svg:{fontCache:'global'},
   options:{enableMenu:false},
   startup:{typeset:true,pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){document.documentElement.classList.add('mj-ok');var l=document.getElementById('loading');if(l)l.classList.add('off');});}}
@@ -71,22 +71,55 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="melhorar-a-aproximacao-grau-2-grau-3" data-title="Melhorar a aproximação: grau 2, grau 3, …" data-sec="Ideia">
+<section class="slide" data-id="grau-2" data-title="Da reta tangente ao grau 2" data-sec="Ideia">
 <div class="wrap">
-  <h2>Melhorar a aproximação: grau 2, grau 3, …</h2>
+  <h2>Da reta tangente ao grau 2</h2>
+  <div class="cols c64">
+    <div class="small">
+      <div class="box nota"><span class="k">Grau 1: a reta tangente</span><div class="bc">
+        \(P_1(x)=f(\ca{a})+f'(\ca{a})(x-\ca{a})\) tem, em \(x=\ca{a}\), o mesmo valor e a mesma derivada que \(f\).
+      </div></div>
+      <div class="box def step"><span class="k">Grau 2: queremos também a mesma 2.ª derivada</span><div class="bc">
+        <p style="margin-top:0">Acrescentamos a \(P_1\) um termo de grau 2, com um coeficiente \(\cc{c_2}\) a determinar:</p>
+        <p class="center">\(P_2(x)=f(\ca{a})+f'(\ca{a})(x-\ca{a})+\cc{c_2}\,(x-\ca{a})^2\)</p>
+        <ol style="margin:.3em 0 0">
+          <li class="step">\(P_2(\ca{a})=f(\ca{a})\) ✓ &nbsp; (o termo novo anula-se em \(x=\ca{a}\))</li>
+          <li class="step">\(P_2'(x)=f'(\ca{a})+2\,\cc{c_2}(x-\ca{a})\ \Rightarrow\ P_2'(\ca{a})=f'(\ca{a})\) ✓</li>
+          <li class="step">\(P_2''(x)=2\,\cc{c_2}\). Para ter \(P_2''(\ca{a})=f''(\ca{a})\): &nbsp; \(2\,\cc{c_2}=f''(\ca{a})\ \Leftrightarrow\ \cc{c_2}=\dfrac{f''(\ca{a})}{2}\)</li>
+        </ol>
+      </div></div>
+    </div>
+    <div class="grafico" data-config='{"modo":"taylor","funcao":"eˣ","n":2,"a":0,"x":0.8,"janela":[-3,2.5,-1,6],"altura":360}'></div>
+  </div>
+  <p class="small muted step" style="margin-top:.4em">No gráfico, com \(f(x)=e^x\) e \(\ca{a}=0\): muda o grau de 1 para 2 e compara as duas aproximações.</p>
+</div>
+</section>
+
+<section class="slide" data-id="grau-3-e-padrao" data-title="Grau 3, grau 4, …: o padrão" data-sec="Ideia">
+<div class="wrap">
+  <h2>Grau 3, grau 4, …: o padrão</h2>
   <div class="cols">
     <div class="small">
-      <p>Procuramos \(P_2\), de grau 2, com <strong>o mesmo valor, a mesma 1.ª derivada e a mesma 2.ª derivada</strong> que \(f\) em \(a\):</p>
-      <p class="center">\(P_2(a)=f(a),\quad P_2'(a)=f'(a),\quad P_2''(a)=f''(a)\)</p>
-      <p class="step">Tentamos \(P_2(x)=f(a)+f'(a)(x-a)+c\,(x-a)^2\). As duas primeiras condições já estão satisfeitas e</p>
-      <p class="step center">\(P_2''(x)=2c\ \Rightarrow\ 2c=f''(a)\ \Rightarrow\ c=\dfrac{f''(a)}{2}\)</p>
-      <p class="step">Da mesma forma, no grau 3 o coeficiente de \((x-a)^3\) é \(\dfrac{f'''(a)}{3\cdot2}=\dfrac{f'''(a)}{3!}\), e assim sucessivamente.</p>
+      <div class="box def"><span class="k">Grau 3</span><div class="bc">
+        <p class="center" style="margin-top:0">\(P_3(x)=P_2(x)+\cc{c_3}\,(x-\ca{a})^3\)</p>
+        <p class="step">As derivadas de ordem 0, 1 e 2 em \(\ca{a}\) não mudam (o termo novo e as suas duas primeiras derivadas anulam-se em \(x=\ca{a}\)).</p>
+        <p class="step">Derivando três vezes: \(P_3'''(x)=3\cdot2\cdot1\cdot\cc{c_3}=3!\,\cc{c_3}\), logo \(\ 3!\,\cc{c_3}=f'''(\ca{a})\Leftrightarrow\cc{c_3}=\dfrac{f'''(\ca{a})}{3!}\)</p>
+      </div></div>
+      <div class="box ideia step"><span class="k">Em geral</span><div class="bc">
+        A derivada de ordem \(k\) de \((x-\ca{a})^k\) é \(k!\), por isso o coeficiente de \((x-\ca{a})^k\) é
+        <p class="center" style="margin-bottom:0">\(\cc{c_k}=\dfrac{f^{(k)}(\ca{a})}{k!}\)</p>
+      </div></div>
     </div>
-    <div class="box nota step"><span class="k">Relembrar: fatorial</span><div class="bc small">
-      \(n!=1\times2\times3\times\cdots\times n\), &nbsp; com \(0!=1\)
-      <p class="center">\(1!=1,\ 2!=2,\ 3!=6,\ 4!=24,\ 5!=120,\ 6!=720\)</p>
-      <p>A derivada de ordem \(k\) de \((x-a)^k\) é \(k!\): é por isso que aparecem os fatoriais.</p>
-    </div></div>
+    <div class="small">
+      <table class="tab step" style="margin-bottom:.8em">
+        <tr><th>\(k\)</th><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td><td>\(\cdots\)</td><td>\(\cn{n}\)</td></tr>
+        <tr><th>\(\cc{c_k}\)</th><td>\(f(\ca{a})\)</td><td>\(f'(\ca{a})\)</td><td>\(\frac{f''(\ca{a})}{2!}\)</td><td>\(\frac{f'''(\ca{a})}{3!}\)</td><td>\(\cdots\)</td><td>\(\frac{f^{(\cn{n})}(\ca{a})}{\cn{n}!}\)</td></tr>
+      </table>
+      <div class="box nota step"><span class="k">Relembrar: fatorial</span><div class="bc">
+        \(k!=1\times2\times3\times\cdots\times k\), com \(0!=1\)
+        <p class="center" style="margin-bottom:0">\(1!=1,\ 2!=2,\ 3!=6,\ 4!=24,\ 5!=120,\ 6!=720\)</p>
+      </div></div>
+    </div>
   </div>
 </div>
 </section>
@@ -95,17 +128,18 @@ window.MathJax={
 <div class="wrap">
   <h2>Polinómio de Taylor</h2>
   <div class="box def"><span class="k">Definição</span><div class="bc">
-    Seja \(f\) uma função com derivadas até à ordem \(n\) no ponto \(a\). O <strong>polinómio de Taylor de grau \(n\)</strong> de \(f\) em torno de \(a\) é
-    <p class="center" style="font-size:1.05em">\(\displaystyle P_n(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n\)</p>
-    <p class="center small">ou seja, \(\displaystyle P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\)</p>
+    Seja \(f\) uma função com derivadas até à ordem \(\cn{n}\) no ponto \(\ca{a}\). O <strong>polinómio de Taylor de grau \(\cn{n}\)</strong> de \(f\) em torno de \(\ca{a}\) (ou centrado em \(\ca{a}\)) é
+    <p class="center" style="font-size:1.05em">\(\displaystyle P_{\cn{n}}(x)=f(\ca{a})+f'(\ca{a})(x-\ca{a})+\frac{f''(\ca{a})}{2!}(x-\ca{a})^2+\cdots+\frac{f^{(\cn{n})}(\ca{a})}{\cn{n}!}(x-\ca{a})^{\cn{n}}\)</p>
+    <p class="center small">ou seja, \(\displaystyle P_{\cn{n}}(x)=\sum_{k=0}^{\cn{n}}\frac{f^{(k)}(\ca{a})}{k!}(x-\ca{a})^k\)</p>
   </div></div>
   <div class="cols">
-    <div class="box nota step"><span class="k">Propriedade</span><div class="bc small">\(P_n\) e \(f\) têm o mesmo valor e as mesmas derivadas até à ordem \(n\) no ponto \(a\). Perto de \(a\), \(\ f(x)\approx P_n(x)\).</div></div>
+    <div class="box nota step"><span class="k">Propriedade</span><div class="bc small">\(P_{\cn{n}}\) e \(f\) têm o mesmo valor e as mesmas derivadas até à ordem \(\cn{n}\) no ponto \(\ca{a}\). Perto de \(\ca{a}\), \(\ f(x)\approx P_{\cn{n}}(x)\).</div></div>
     <div class="box def step"><span class="k">Polinómio de Mac-Laurin</span><div class="bc small">
-      Quando \(a=0\):
-      \(\displaystyle P_n(x)=f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\cdots+\frac{f^{(n)}(0)}{n!}x^n\)
+      Quando \(\ca{a}=\ca{0}\):
+      \(\displaystyle P_{\cn{n}}(x)=f(\ca{0})+f'(\ca{0})\,x+\frac{f''(\ca{0})}{2!}x^2+\cdots+\frac{f^{(\cn{n})}(\ca{0})}{\cn{n}!}x^{\cn{n}}\)
     </div></div>
   </div>
+  <p class="small muted" style="margin-top:.3em">Para calcular \(P_{\cn{n}}\) precisamos de três coisas: a função \(f\), o <span class="ta">ponto \(\ca{a}\)</span> e o <span class="tn">grau \(\cn{n}\)</span>.</p>
 </div>
 </section>
 
@@ -124,6 +158,56 @@ window.MathJax={
       </ul>
     </div>
   </div>
+</div>
+</section>
+
+<section class="slide" data-id="metodo" data-title="Método: calcular o polinómio de Taylor" data-sec="Método">
+<div class="wrap">
+  <h2>Método: polinómio de Taylor de grau \(\cn{n}\) centrado em \(x=\ca{a}\)</h2>
+  <div class="box nota"><span class="k">Dados</span><div class="bc small">A função \(f\), o ponto \(\ca{a}\) e o grau \(\cn{n}\).</div></div>
+  <div class="box def step"><span class="k">Passo 1 — Determinar as primeiras \(\cn{n}\) derivadas de \(f\)</span><div class="bc">
+    \(f'(x),\ f''(x),\ \dots,\ f^{(\cn{n})}(x)\)
+  </div></div>
+  <div class="box def step"><span class="k">Passo 2 — Calcular o valor de \(f\) e das derivadas no ponto \(x=\ca{a}\)</span><div class="bc">
+    \(f(\ca{a}),\ f'(\ca{a}),\ f''(\ca{a}),\ \dots,\ f^{(\cn{n})}(\ca{a})\)
+  </div></div>
+  <div class="box def step"><span class="k">Passo 3 — Substituir na fórmula do polinómio de Taylor</span><div class="bc">
+    \(\displaystyle P_{\cn{n}}(x)=f(\ca{a})+f'(\ca{a})(x-\ca{a})+\frac{f''(\ca{a})}{2!}(x-\ca{a})^2+\cdots+\frac{f^{(\cn{n})}(\ca{a})}{\cn{n}!}(x-\ca{a})^{\cn{n}}\)
+  </div></div>
+  <div class="box nota step"><span class="k">Cuidados</span><div class="bc small">Cada \(f^{(k)}(\ca{a})\) é dividido por \(k!\) (não por \(k\)); as potências são de \((x-\ca{a})\): por exemplo, se \(\ca{a}=\ca{-1}\), aparece \((x+1)\).</div></div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-metodo" data-title="Exemplo: aplicar o método" data-sec="Método">
+<div class="wrap">
+  <h2>Exemplo: \(f(x)=\sqrt x\), grau \(\cn{n}=\cn{2}\), centrado em \(\ca{a}=\ca{4}\)</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1.25fr">
+    <div class="box ex"><span class="k">Passo 1 — Derivadas</span><div class="bc small">
+      <p class="step">\(f(x)=\sqrt x=x^{\frac12}\)</p>
+      <p class="step">\(f'(x)=\frac12x^{-\frac12}=\dfrac{1}{2\sqrt x}\)</p>
+      <p class="step">\(f''(x)=-\frac14x^{-\frac32}=-\dfrac{1}{4x\sqrt x}\)</p>
+    </div></div>
+    <div class="box ex step"><span class="k">Passo 2 — Valores em \(\ca{a}=\ca{4}\)</span><div class="bc small">
+      <p class="step">\(f(\ca{4})=\sqrt{4}=2\)</p>
+      <p class="step">\(f'(\ca{4})=\dfrac{1}{2\cdot2}=\dfrac14\)</p>
+      <p class="step">\(f''(\ca{4})=-\dfrac{1}{4\cdot4\cdot2}=-\dfrac{1}{32}\)</p>
+    </div></div>
+    <div class="box ex step"><span class="k">Passo 3 — Substituir na fórmula</span><div class="bc small">
+      <p class="step">\(\displaystyle P_{\cn{2}}(x)=f(\ca{4})+f'(\ca{4})(x-\ca{4})+\frac{f''(\ca{4})}{2!}(x-\ca{4})^2\)</p>
+      <p class="step">\(\displaystyle =2+\frac14(x-\ca{4})+\frac{-\frac{1}{32}}{2}(x-\ca{4})^2\)</p>
+      <p class="step">\(\displaystyle =2+\frac{x-\ca{4}}{4}-\frac{(x-\ca{4})^2}{64}\)</p>
+    </div></div>
+  </div>
+  <div class="box exr step"><span class="k">Aplicação</span><div class="bc small">
+    \(\sqrt{4{,}1}=f(4{,}1)\approx P_{\cn{2}}(4{,}1)=2+\dfrac{0{,}1}{4}-\dfrac{0{,}01}{64}=\) <span class="revelar">\(2{,}0248437\ldots\)</span> &nbsp; <span class="muted">(valor exato: \(2{,}0248457\ldots\))</span>
+  </div></div>
+</div>
+</section>
+
+<section class="slide" data-id="exercicio-guiado-polinomio-de-taylor" data-title="Exercício guiado: polinómio de Taylor" data-sec="Método">
+<div class="wrap">
+  <h2>Exercício guiado: polinómio de Taylor</h2>
+  <div class="taylor-guiado"></div>
 </div>
 </section>
 
@@ -170,7 +254,7 @@ window.MathJax={
         \(\displaystyle\cos x\approx 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\)
       </div></div>
       <div class="box nota step"><span class="k">Observação</span><div class="bc small">O seno é ímpar e só tem potências ímpares; o cosseno é par e só tem potências pares.</div></div>
-      <div class="box exr step"><span class="k">Aplicação</span><div class="bc small">\(\sin(0{,}1)\approx0{,}1-\dfrac{0{,}1^3}{6}=\) <span class="revelar">\(0{,}099833\ldots\) (nove casas decimais corretas com mais um termo!)</span></div></div>
+      <div class="box exr step"><span class="k">Aplicação</span><div class="bc small">\(\sin(0{,}1)\approx0{,}1-\dfrac{0{,}1^3}{6}=\) <span class="revelar">\(0{,}099833\ldots\)</span><br><span class="muted">Com mais um termo, \(+\frac{0{,}1^5}{5!}\), já se obtêm nove casas decimais corretas.</span></div></div>
     </div>
   </div>
 </div>
@@ -180,7 +264,7 @@ window.MathJax={
 <div class="wrap">
   <h2>Exemplo 3 (exame 2022/23): \(f(x)=\ln x\) em torno de \(a=1\)</h2>
   <div class="cols">
-    <div class="box ex"><span class="k">(a) Derivadas</span><div class="bc small">
+    <div class="box ex"><span class="k">(a) Passos 1 e 2: derivadas e valores em \(\ca{a}=\ca{1}\)</span><div class="bc small">
       <table class="tab">
         <tr><th></th><th>\(f^{(k)}(x)\)</th><th>\(f^{(k)}(1)\)</th></tr>
         <tr><td>\(f\)</td><td>\(\ln x\)</td><td class="step">\(0\)</td></tr>
@@ -190,9 +274,9 @@ window.MathJax={
       </table>
     </div></div>
     <div>
-      <div class="box ex step"><span class="k">(b) Polinómio de grau 3</span><div class="bc small">
-        \(\displaystyle P_3(x)=0+1\,(x-1)+\frac{-1}{2!}(x-1)^2+\frac{2}{3!}(x-1)^3\)
-        <p class="center">\(\displaystyle =(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}\)</p>
+      <div class="box ex step"><span class="k">(b) Passo 3: polinómio de grau \(\cn{3}\)</span><div class="bc small">
+        \(\displaystyle P_{\cn{3}}(x)=0+1\,(x-\ca{1})+\frac{-1}{2!}(x-\ca{1})^2+\frac{2}{3!}(x-\ca{1})^3\)
+        <p class="center">\(\displaystyle =(x-\ca{1})-\frac{(x-\ca{1})^2}{2}+\frac{(x-\ca{1})^3}{3}\)</p>
       </div></div>
       <div class="box ex step"><span class="k">(c) Aproximação de \(f(1{,}1)=\ln(1{,}1)\)</span><div class="bc small">
         \(\displaystyle \ln(1{,}1)\approx P_3(1{,}1)=0{,}1-\frac{0{,}01}{2}+\frac{0{,}001}{3}=0{,}09533\ldots\)
@@ -206,12 +290,12 @@ window.MathJax={
 <section class="slide" data-id="exemplo-4-exame-2023-24" data-title="Exemplo 4 (exame 2023/24): f(x)=sin(3x)" data-sec="Exemplos">
 <div class="wrap">
   <h2>Exemplo 4 (exame 2023/24): \(f(x)=\sin(3x)\)</h2>
-  <div class="box exr"><span class="k">Enunciado</span><div class="bc small">(a) Calcule o polinómio de Mac-Laurin de grau 3 de \(f\). &nbsp; (b) Utilize-o para aproximar \(\sin(0{,}3)\).</div></div>
+  <div class="box exr"><span class="k">Enunciado</span><div class="bc small">(a) Calcule o polinómio de Mac-Laurin (\(\ca{a}=\ca{0}\)) de grau \(\cn{n}=\cn{3}\) de \(f\). &nbsp; (b) Utilize-o para aproximar \(\sin(0{,}3)\).</div></div>
   <div class="cols">
     <div class="box ex step"><span class="k">(a)</span><div class="bc small">
-      <p>\(f'(x)=3\cos(3x)\), \(\ f''(x)=-9\sin(3x)\), \(\ f'''(x)=-27\cos(3x)\)</p>
-      <p class="step">\(f(0)=0,\ f'(0)=3,\ f''(0)=0,\ f'''(0)=-27\)</p>
-      <p class="step center">\(\displaystyle P_3(x)=3x-\frac{27}{3!}x^3=3x-\frac92x^3\)</p>
+      <p><b>Passo 1:</b> \(f'(x)=3\cos(3x)\), \(\ f''(x)=-9\sin(3x)\), \(\ f'''(x)=-27\cos(3x)\)</p>
+      <p class="step"><b>Passo 2:</b> \(f(\ca{0})=0,\ f'(\ca{0})=3,\ f''(\ca{0})=0,\ f'''(\ca{0})=-27\)</p>
+      <p class="step"><b>Passo 3:</b> \(\displaystyle P_{\cn{3}}(x)=0+3x+\frac{0}{2!}x^2+\frac{-27}{3!}x^3=3x-\frac92x^3\)</p>
     </div></div>
     <div class="box ex step"><span class="k">(b)</span><div class="bc small">
       <p>\(\sin(0{,}3)=f(0{,}1)\), logo</p>
@@ -287,13 +371,6 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="exercicio-guiado-polinomio-de-taylor" data-title="Exercício guiado: polinómio de Taylor" data-sec="Exercícios">
-<div class="wrap">
-  <h2>Exercício guiado: polinómio de Taylor</h2>
-  <div class="taylor-guiado"></div>
-</div>
-</section>
-
 <section class="slide" data-id="perguntas-rapidas" data-title="Perguntas rápidas" data-sec="Exercícios">
 <div class="wrap">
   <h2>Perguntas rápidas</h2>
@@ -340,7 +417,7 @@ window.MathJax={
   <h2>Flashcards</h2>
   <div class="ctrl" style="margin:-.3em 0 .5em"><span class="small muted">Clica num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
   <div class="flashcards fc3" data-out="cards">
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Fórmula do polinómio de Taylor de grau \(n\) em torno de \(a\)</div></div><div class="fc-b"><div>\(\displaystyle P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Fórmula do polinómio de Taylor de grau \(\cn{n}\) em torno de \(\ca{a}\)</div></div><div class="fc-b"><div>\(\displaystyle P_{\cn{n}}(x)=\sum_{k=0}^{\cn{n}}\frac{f^{(k)}(\ca{a})}{k!}(x-\ca{a})^k\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o polinómio de Mac-Laurin?</div></div><div class="fc-b"><div>O polinómio de Taylor em torno de \(a=0\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(P_1(x)\) é…</div></div><div class="fc-b"><div>A reta tangente ao gráfico de \(f\) em \(a\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Mac-Laurin de grau 3 de \(e^x\)</div></div><div class="fc-b"><div>\(1+x+\frac{x^2}{2}+\frac{x^3}{6}\)</div></div></div></div>
@@ -358,10 +435,10 @@ window.MathJax={
   <h2>Resumo</h2>
   <div class="box def"><span class="k">Como calcular e usar o polinómio de Taylor</span><div class="bc">
     <ol>
-      <li>Calcular as derivadas \(f'(x), f''(x), \dots, f^{(n)}(x)\)</li>
-      <li>Substituir \(x=a\): \(f(a), f'(a), \dots, f^{(n)}(a)\)</li>
-      <li>Dividir cada \(f^{(k)}(a)\) por \(k!\) e escrever \(P_n(x)=\sum\frac{f^{(k)}(a)}{k!}(x-a)^k\)</li>
-      <li>Para aproximar um número: escrevê-lo como \(f(x_0)\), com \(x_0\) perto de \(a\), e calcular \(P_n(x_0)\)</li>
+      <li><strong>Passo 1:</strong> determinar as primeiras \(\cn{n}\) derivadas \(f'(x), f''(x), \dots, f^{(\cn{n})}(x)\)</li>
+      <li><strong>Passo 2:</strong> calcular \(f(\ca{a}), f'(\ca{a}), \dots, f^{(\cn{n})}(\ca{a})\)</li>
+      <li><strong>Passo 3:</strong> substituir em \(P_{\cn{n}}(x)=\sum_{k=0}^{\cn{n}}\frac{f^{(k)}(\ca{a})}{k!}(x-\ca{a})^k\) (dividir cada \(f^{(k)}(\ca{a})\) por \(k!\))</li>
+      <li><strong>Aproximar:</strong> escrever o número pedido como \(f(x_0)\), com \(x_0\) perto de \(\ca{a}\), e calcular \(P_{\cn{n}}(x_0)\)</li>
     </ol>
   </div></div>
 </div>
