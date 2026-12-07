@@ -342,7 +342,7 @@
         let k = 0; const passo = () => { this.n = k; sn.value = k; sn._v.textContent = k; this.draw(); if (k++ < 12) this.tim = setTimeout(passo, 650); };
         passo();
       }, 'primario');
-      this.arrastar = ([x]) => { this.xt = x; this.draw(); };
+      if (!c.semComparar) this.arrastar = ([x]) => { this.xt = x; this.draw(); };  // semComparar: sem ponto de teste nem erro
       this.desenha = () => {
         const o = F[this.fn], a = this.a, n = this.n;
         const cs = []; for (let k = 0; k <= n; k++) cs.push(o.d(k, a) / fact(k));
@@ -377,7 +377,7 @@
           this.exprAnt = exprTeX; clearTimeout(this.texT);
           this.texT = setTimeout(() => { if (window.SLIDES) SLIDES.setTeX(this.ex, `<span class="blue">—</span> ${exprTeX.split(' &nbsp; ')[0]} &nbsp; <span class="orange">—</span> ${exprTeX.split(' &nbsp; ')[1]}`); else this.ex.textContent = exprTeX; }, 160);
         }
-        this.vl.innerHTML = (txt ? txt.replace(/^ &nbsp;\|&nbsp; /, '') : '<span class="muted">Clica no gráfico para escolher um x e comparar f(x) com P<sub>n</sub>(x).</span>');
+        this.vl.innerHTML = c.semComparar ? '' : (txt ? txt.replace(/^ &nbsp;\|&nbsp; /, '') : '<span class="muted">Clica no gráfico para escolher um x e comparar f(x) com P<sub>n</sub>(x).</span>');
       };
     }
 
