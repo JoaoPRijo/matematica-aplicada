@@ -639,7 +639,7 @@ window.SLIDE_WIDGETS = Object.assign(window.SLIDE_WIDGETS || {}, { capa: { init(
   const mac = n => x => { let s = 0; for (let k = 1; k <= n; k += 2) s += ((k - 1) / 2 % 2 ? -1 : 1) * x ** k / fact(k); return s; };
   const graus = [1, 3, 5, 7, 9, 11, 13];
   let i = 0;
-  const mostra = () => { const n = graus[i]; P.setAttribute('d', pts(mac(n))); if (cap) cap.textContent = `Mac-Laurin de grau ${n} de sin x: perto de 0, quanto maior o grau, melhor a aproximação (no caso do seno, o intervalo onde ela é boa também aumenta).`; };
+  const mostra = () => { const n = graus[i]; P.setAttribute('d', pts(mac(n))); if (cap) cap.textContent = `Polinómio de Mac-Laurin de grau ${n} de sin x: perto de 0, quanto maior o grau, melhor a aproximação.`; };
   mostra();
   if (RM) return;
   let tm = 0;
