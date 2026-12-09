@@ -415,3 +415,6 @@ mjx-container .ta,mjx-container .tn,mjx-container .tc{stroke:none}
 .rs .quadro td,.rs .quadro th{text-align:center;padding:.15em .45em}
 .rs .quadro .seta{font-size:1.15em}
 .rs .quadro .small{font-size:.8em;color:var(--muted)}
+/* legenda do modo taylor: uma função por linha, amostra de cor (traço grosso) em vez de "—" */
+.tx-expr .tx-lin{display:flex;align-items:center;gap:.55em;margin:.1em 0}
+.tx-expr .tx-cor{display:inline-block;flex:none;width:1.6em;height:4px;border-radius:2px}

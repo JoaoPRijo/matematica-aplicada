@@ -376,7 +376,7 @@
         if (!this.ex || !this.ex.isConnected) { this.info.innerHTML = '<div class="tx-expr"></div><div class="tx-val"></div>'; this.ex = this.info.querySelector('.tx-expr'); this.vl = this.info.querySelector('.tx-val'); }
         if (exprTeX !== this.exprAnt) {
           this.exprAnt = exprTeX; clearTimeout(this.texT);
-          this.texT = setTimeout(() => { if (window.SLIDES) SLIDES.setTeX(this.ex, `<span class="blue">—</span> ${exprTeX.split(' &nbsp; ')[0]} &nbsp; <span class="orange">—</span> ${exprTeX.split(' &nbsp; ')[1]}`); else this.ex.textContent = exprTeX; }, 160);
+          this.texT = setTimeout(() => { if (window.SLIDES) SLIDES.setTeX(this.ex, `<div class="tx-lin"><span class="tx-cor" style="background:var(--blue)"></span>${exprTeX.split(' &nbsp; ')[0]}</div><div class="tx-lin"><span class="tx-cor" style="background:var(--accent)"></span>${exprTeX.split(' &nbsp; ')[1]}</div>`); else this.ex.textContent = exprTeX; }, 160);
         }
         this.vl.innerHTML = c.semComparar ? '' : (txt ? txt.replace(/^ &nbsp;\|&nbsp; /, '') : '<span class="muted">Clica no gráfico para escolher um x e comparar f(x) com P<sub>n</sub>(x).</span>');
       };
